@@ -160,8 +160,8 @@ function parseDisplayGoobert(goobert: DisplayGoobertData) {
     
     const newGoobert = {
         ...goobert,
-        ...accessories,
         ...appearance,
+        accessories: accessories,
         isDragged: false
     }
     return newGoobert as DisplayGoobert;

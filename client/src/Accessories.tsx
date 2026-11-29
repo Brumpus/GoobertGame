@@ -6,7 +6,7 @@ const TRANSPARENT = "images/goobert-parts/Transparent-BG.png";
 
 
 
-type AccessoryProps = {
+export type AccessoryProps = {
     x: number;
     y: number;
     

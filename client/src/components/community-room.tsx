@@ -4,6 +4,7 @@ import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
 import useServer, { encodeDisplayGoobert } from "../ServerContext";
 import { DisplayGoobert, SPRITE_SIZE } from "../Goobert";
+import { AccessoriesBack, AccessoriesFront, type AccessoryProps } from "../Accessories";
 export default function CommunityRoom(props: any) {
     const { doorRefs } = useGooberts();
     const { communityGooberts } = useServer();
@@ -281,7 +282,9 @@ function CommunityGoobert(props: DisplayGoobert) {
 
         >
             <div className="goobert-container">
-                <DisplayGoobert {...props} />
+                {/* <AccessoriesBack {...props.accessories as AccessoryProps} x={props.x} y={props.y} /> */}
+                <DisplayGoobert {...props} x={position.current.x} y={position.current.y} />
+                {/* <AccessoriesFront {...props.accessories as AccessoryProps} x={props.x} y={props.y} /> */}
             </div>
             {isVisible &&
             <div className="ui-goobert-name"> 
