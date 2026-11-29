@@ -4,6 +4,7 @@ import { WebSocket, WebSocketServer } from "ws";
 import { createGoobert, createAccount, deleteGoobert, deleteGraveyard, getSaveState, getUser, postToGraveyard, updateGoobert, updateGoobertProperty, updateUser, createUser } from "./data/dataProvider";
 import Database from "better-sqlite3";
 import { postAccount } from "./data/manipulate";
+import goobertTick from "./goobertTick";
 
 const PORT = process.env.PORT || 3000;
 
@@ -41,7 +42,7 @@ app.get("/users", async (request: Request, response: Response) => {
     const data = await getUser(pid);
     console.log(data);
     response.status(200).json(data);
-})
+});
 
 
 // ===== POST and PUT Gooberts
@@ -124,31 +125,101 @@ app.delete("/graveyard", async (request: Request, response: Response) =>{
 });
 
 
+
+
 // ===== WebSocket Connections =====
+
 wss.on("connection", (observer: WebSocket) => {
     console.log("User connected!");
     
     const pid = "pid" + new Date().getTime();
 
-    observer.send(encodeMessage("connect", pid));
-    observer.on("message", (message) => {
-        const data = message;
+    observer.send(encodeMessage("connect", {pid: pid, community: community.map(user => user.goobert)}));
+    observer.on("message", (message: string) => {
+        const data = JSON.parse(message);
+        parseMessage(data.type, data.data);
     })
     
 });
 const encodeMessage = (type: string, data: any) => {
-    return JSON.stringify({type: type, content: data});
+    return JSON.stringify({type: type, data: data});
 }
 
-const parseMessage = (messageType: string, data: any) => {
-    switch (messageType) {
-        case "":
-
+const parseMessage = (type: string, data: any) => {
+    switch (type) {
+        case "update-goobert":
+            updateCommunityGoobert({pid: data.pid, goobert: data.data});
         break;
-
+        case "remove-goobert":
+            removeCommunityGoobert({pid: data.pid, goobert: data.data});
+        break;
         default:
             break;
     }
+}
+
+// ===== WebSocket Updates =====
+
+export type DisplayGoobertData = {
+    name: string;
+    id: string;
+    
+    x: number;
+    y: number;
+
+    appearance: string;
+    accessories: string;
+
+    isDragged?: boolean;
+    waitTime?: number;
+    target?: {x: number, y: number} | null;
+}
+type CommunityUser = {
+    goobert: DisplayGoobertData,
+    pid: string
+}
+
+const interval = setInterval(() => {
+    for(let user of community) {
+        // console.log(user.goobert);
+        user.goobert = goobertTick(user.goobert);
+    }
+    wss.clients.forEach((client) => {
+        client.send(encodeMessage("update-gooberts", community.map(user => user.goobert)));
+    });
+}, 1000 / 60);
+
+const community: CommunityUser[] = [];
+const removeCommunityGoobert = ({pid, goobert}: CommunityUser) => {
+    for(let i = community.length - 1; i >= 0; i--) {
+        if(community[i].goobert.id == goobert.id) {
+            community.splice(i, 1);
+        }
+    }
+    wss.clients.forEach((client) => {
+        client.send(encodeMessage("update-gooberts", community.map(user => user.goobert)));
+    });
+}
+const updateCommunityGoobert = ({pid, goobert}: CommunityUser) => {
+    let created = false;
+    if(community.filter(user => user.goobert.id == goobert.id).length == 0) { // Goobert is not contained within community room
+        community.push({pid: pid, goobert: goobert});
+        console.log("New goobert in the community room!");
+        created = true;
+    } else {
+        for(let user of community) {
+            if(user.goobert.id == goobert.id) {
+                user.goobert = goobert;
+            }
+        }
+    }
+    wss.clients.forEach((client) => {
+        if(created) {
+            client.send(encodeMessage("create-goobert", goobert));
+        } else {
+            client.send(encodeMessage("update-goobert", goobert));
+        }
+    });
 }
 
 server.listen(PORT, () => {
@@ -164,12 +235,13 @@ function gracefulShutdown(signal: string) {
 
     // 2. Close the database once active requests finish
     try {
-      db.close();
-      console.log('Database connection closed.');
-      process.exit(0);
+        clearInterval(interval);
+        db.close();
+        console.log('Database connection closed.');
+        process.exit(0);
     } catch (err) {
-      console.error('Error closing database:', err);
-      process.exit(1);
+        console.error('Error closing database:', err);
+        process.exit(1);
     }
   });
 }

@@ -70,7 +70,7 @@ export default function Hub(props: any): React.JSX.Element {
                         alt="Follow the trail to the Graveyard"
                         id="graveyard-arrow"
                         title="Follow the trail to the Graveyard"
-                        ref={doorRefs.graveyard}
+                        ref={doorRefs.community}
                         onMouseEnter={(event) => {
                             event.stopPropagation();
                             graveyardHoverSound.play();
@@ -86,7 +86,7 @@ export default function Hub(props: any): React.JSX.Element {
                             });
                             graveyardHoverSound.play();
 
-                            load(rooms.graveyard);
+                            load(rooms.community);
                         }}
                     />
                 </div>

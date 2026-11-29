@@ -22,13 +22,17 @@ export const rooms = {
 	menu: "/",
 
 	hub: "/hub",
-	tree: "/tree",
 	gameRoom: "/game-room",
 	shop: "/shop",
-	dressingRoom: "/dressing-room",
 	bedroom: "/bedroom",
 	dungeon: "/dungeon",
+	
 	graveyard: "/graveyard",
+	community: "/community-room",
+
+	tree: "/tree",
+	dressingRoom: "/dressing-room",
+
 
 	snakeGame: "games/snake",
 	flappyGoobert: "games/flappy-goobert",
@@ -126,7 +130,8 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 				{
 					// Filter gooberts to only display the ones on the current room
 					gooberts.filter((goobert, i) => {
-						return goobert.room === room
+						return goobert.room === room && goobert.room != rooms.community 
+						// Don't show local gooberts in the community room 
 					}).map((goobert, i) => {
 						// Create a goobert for each object stored in this room
 						return (

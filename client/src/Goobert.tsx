@@ -9,13 +9,14 @@ import React, {
     type Ref
 } from "react";
 
-import useGooberts from "./GoobertContext";
+import useGooberts, { type GoobertAppearance, type GoobertStats } from "./GoobertContext";
 import { goobertClickSound } from "./components/audio";
 import { rooms } from "./App";
 import { getMutantAsset, MutantType } from "./Mutant";
 import { assetPath } from "./assetPath";
 
 import { AccessoriesBack, AccessoriesFront } from "./Accessories";
+import useServer, { encodeDisplayGoobert } from "./ServerContext";
 
 const BODY_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-bodies.png");
 const LEG_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-legs.png");
@@ -28,23 +29,11 @@ const DOOR_DISTANCE = 20;
 
 const AI_FPS = 60;
 
-export type Goobert = {
+export type DisplayGoobert = {
     name: string;
+    id: string;
     x: number;
     y: number;
-    room: string;
-    id: string;
-
-    isUi: boolean;
-    styleGoobert?: boolean;
-    className?: string;
-    isMutant: boolean;
-    mutantType?: MutantType;
-
-    fullness: number;
-    entertainment: number;
-    awakeness: number;
-    cleanliness: number;
 
     bodyType: number;
     bodyColor: number;
@@ -55,12 +44,25 @@ export type Goobert = {
     eyeExpression: number;
     mouthExpression: number;
 
+    accessories?: Accessories;
+    isDragged: boolean;
+}
+export type Accessories = {
     hatType?: number;
     hatStyle?: number;
     maskType?: number;
     maskStyle?: number;
     extraType?: number;
     extraStyle?: number;
+}
+export type Goobert = DisplayGoobert & Accessories & GoobertStats & {
+    room: string;
+
+    isUi: boolean;
+    styleGoobert?: boolean;
+    className?: string;
+    isMutant: boolean;
+    mutantType?: MutantType;
 
     eat?: Function;
     sleep?: Function;
@@ -95,6 +97,7 @@ export type Corpse = {
  * This helps prevent dragging from stopping or jumping unexpectedly.
  */
 export default function Goobert(props: Goobert): React.JSX.Element {
+    const { pid, sendMessage } = useServer();
     const position = useRef({
         x: props.x ?? 0,
         y: props.y ?? 0
@@ -109,17 +112,10 @@ export default function Goobert(props: Goobert): React.JSX.Element {
         x: props.x ?? 0,
         y: props.y ?? 0
     });
-    let [mouthExpression, setMouthExpression] = useState(props.mouthExpression);
-    let [eyeExpression, setEyeExpression] = useState(props.eyeExpression);
 
     const {
-        gooberts, 
-        
         updatePosition, 
         updateProp, 
-        updateStat, 
-        getGoobertById,
-        kill,
         doorRefs 
     
     } = useGooberts();
@@ -357,21 +353,6 @@ export default function Goobert(props: Goobert): React.JSX.Element {
         return true;
     };
 
-   // (Latest) Goobert positions
-   const goobertsRef = useRef(gooberts);
-   goobertsRef.current = gooberts;
-   // ===== MUTANT CATCHES GOOBERT =====//
-   useEffect(() => {
-    if (props.isUi || !props.isMutant) {
-        return;
-    }
-
-    const catchInterval = window.setInterval(() => {
-    }, 1000 / AI_FPS);
-    return () => window.clearInterval(catchInterval);
-   }, [props.isUi, props.isMutant, props.id, props.room, kill]);
-
-
 
    // =========== GOOBERT DRAGGING ===========
 
@@ -476,9 +457,14 @@ export default function Goobert(props: Goobert): React.JSX.Element {
         if (!Object.prototype.hasOwnProperty.call(rooms, destination)) {
             return;
         }
+        if(roomKey.includes("community") && props.isMutant) return;
 
+        
         updateProp(props.id, "room", rooms[destination]);
-
+        
+        if(roomKey.includes("community") && pid) {
+            sendMessage("update-goobert", encodeDisplayGoobert(props));
+        }
 
 
         // Spawn the Goobert within the visible destination area.
@@ -554,8 +540,39 @@ export default function Goobert(props: Goobert): React.JSX.Element {
                 draggable={false}
                 />
             ) : (
-                <>
-            
+                <DisplayGoobert 
+                    {...props}
+                />
+            )}
+
+                {(!props.isUi || props.styleGoobert) && <AccessoriesFront
+                    x={position.current.x ?? 0}
+                    y={position.current.y ?? 0}
+                    hatType={props.hatType ?? 0}
+                    hatStyle={props.hatStyle ?? 0}
+                    maskType={props.maskType ?? 0}
+                    maskStyle={props.maskStyle ?? 0}
+                    extraType={props.extraType ?? 0}
+                    extraStyle={props.extraStyle ?? 0}
+                />}
+        </div>
+    );
+}
+
+export function DisplayGoobert({accessories, ...props}: DisplayGoobert) {
+    return (
+        <>  
+            {accessories && <AccessoriesBack
+                x={props.x}
+                y={props.y ?? 0}
+                hatType={accessories.hatType ?? 0}
+                hatStyle={accessories.hatStyle ?? 0}
+                maskType={accessories.maskType ?? 0}
+                maskStyle={accessories.maskStyle ?? 0}
+                extraType={accessories.extraType ?? 0}
+                extraStyle={accessories.extraStyle ?? 0}
+            />}
+
             <img
                 src={LEG_SPRITE_SHEET}
                 draggable={false}
@@ -592,22 +609,16 @@ export default function Goobert(props: Goobert): React.JSX.Element {
                 }}
             />
 
-            
-                </>
-                 /*  <> // React Fragment - allows to group existing Goobert
-                 //             images together without creating another HTML element*/
-                )}
-
-                {(!props.isUi || props.styleGoobert) && <AccessoriesFront
-                    x={position.current.x ?? 0}
-                    y={position.current.y ?? 0}
-                    hatType={props.hatType ?? 0}
-                    hatStyle={props.hatStyle ?? 0}
-                    maskType={props.maskType ?? 0}
-                    maskStyle={props.maskStyle ?? 0}
-                    extraType={props.extraType ?? 0}
-                    extraStyle={props.extraStyle ?? 0}
-                />}
-        </div>
+            {(accessories) && <AccessoriesFront
+                x={props.x ?? 0}
+                y={props.y ?? 0}
+                hatType={accessories.hatType ?? 0}
+                hatStyle={accessories.hatStyle ?? 0}
+                maskType={accessories.maskType ?? 0}
+                maskStyle={accessories.maskStyle ?? 0}
+                extraType={accessories.extraType ?? 0}
+                extraStyle={accessories.extraStyle ?? 0}
+            />}
+        </>
     );
 }

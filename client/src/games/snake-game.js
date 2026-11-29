@@ -341,7 +341,7 @@ function eatApple() {
 
     const prevHead = snake.head;
     snake.head = newSquare;
-    setObjPosition(prevHead);
+    // setObjPosition(prevHead);
     setObjPosition(newSquare);
     updateImage(newSquare);
 

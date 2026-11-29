@@ -27,6 +27,18 @@ export type GoobertData = {
 
     sleeping: number;
 };
+export type DisplayGoobertData = {
+  name: string;
+  id: string;
+
+  x: number;
+  y: number;
+
+  appearance: string;
+  accessories: string;
+  
+  isDragged?: boolean;
+}
 export type CorpseData = {
     name: string;
     id: string;
@@ -157,34 +169,16 @@ export async function getState(pid: string, saveSlot: number) {
       slot: saveSlot.toString()
     });
     const response = await axios.get(`${filePath}/gooberts?${params.toString()}`, {
-    headers: {
-      Accept: "application/json"
+      headers: {
+        Accept: "application/json"
       }
     });
 
     // Get data from Server
     const data = await response.data;
     const gooberts: GoobertProps[] = data.gooberts ? data.gooberts.map((goobert: GoobertData) => {
-      const appearanceArray = goobert.appearance.split("_");
-      const appearanceProps = {
-        bodyType: parseInt(appearanceArray[0]!),
-        bodyColor: parseInt(appearanceArray[1]!),
-        legType: parseInt(appearanceArray[2]!),
-        legColor: parseInt(appearanceArray[3]!),
-        eyeType: parseInt(appearanceArray[4]!),
-        eyeExpression: parseInt(appearanceArray[5]!),
-        mouthType: parseInt(appearanceArray[6]!),
-        mouthExpression: parseInt(appearanceArray[7]!)
-      };
-      const accessoriesArray = goobert.accessories.split("_");
-      const accessoriesProps = {
-        hatType: parseInt(accessoriesArray[0]!),
-        hatStyle: parseInt(accessoriesArray[1]!),
-        maskType: parseInt(accessoriesArray[2]!),
-        maskStyle: parseInt(accessoriesArray[3]!),
-        extraType: parseInt(accessoriesArray[4]!),
-        extraStyle: parseInt(accessoriesArray[5]!)
-      };
+      const appearanceProps = parseAppearance(goobert.appearance);
+      const accessoriesProps = parseAccessories(goobert.accessories);
       delete (goobert as any).appearance;
       delete (goobert as any).accessories;
 
@@ -385,7 +379,7 @@ export async function deleteGraveyard(pid: string, saveSlot: number) {
   }
 }
 
-const getGoobertData = (goobert: Goobert) => {
+export const getGoobertData = (goobert: Goobert) => {
   const appearance = stringifyAppearance(goobert);
 
     const accessories = stringifyAccessories(goobert);
@@ -408,7 +402,36 @@ const getGoobertData = (goobert: Goobert) => {
       accessories: accessories
     };
 }
-const stringifyAppearance = (goobert: Goobert) => {
+export const parseAppearance = (appearance: string) => {
+  const appearanceArray = appearance.split("_");
+  const appearanceProps = {
+    bodyType: parseInt(appearanceArray[0]!),
+    bodyColor: parseInt(appearanceArray[1]!),
+    legType: parseInt(appearanceArray[2]!),
+    legColor: parseInt(appearanceArray[3]!),
+    eyeType: parseInt(appearanceArray[4]!),
+    eyeExpression: parseInt(appearanceArray[5]!),
+    mouthType: parseInt(appearanceArray[6]!),
+    mouthExpression: parseInt(appearanceArray[7]!)
+  };
+
+  return appearanceProps;
+}
+export const parseAccessories = (accessories: string) => {
+  const accessoriesArray = accessories.split("_");
+  const accessoriesProps = {
+    hatType: parseInt(accessoriesArray[0]!),
+    hatStyle: parseInt(accessoriesArray[1]!),
+    maskType: parseInt(accessoriesArray[2]!),
+    maskStyle: parseInt(accessoriesArray[3]!),
+    extraType: parseInt(accessoriesArray[4]!),
+    extraStyle: parseInt(accessoriesArray[5]!)
+  };
+
+  return accessoriesProps;
+}
+
+export const stringifyAppearance = (goobert: Goobert) => {
   return `
       ${goobert.bodyType}_
       ${goobert.bodyColor}_
@@ -420,8 +443,7 @@ const stringifyAppearance = (goobert: Goobert) => {
       ${goobert.mouthExpression}
     `.replace(/\s+/g, '');
 }
-
-const stringifyAccessories = (goobert: Goobert) => {
+export const stringifyAccessories = (goobert: Goobert) => {
   return `
     ${goobert.hatType}_
     ${goobert.hatStyle}_

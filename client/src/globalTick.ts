@@ -4,13 +4,14 @@ import { SPRITE_SIZE, type Corpse, type Goobert } from "./Goobert"
 import { arrived, randomTarget, step, type Bounds, type Point } from "./GoobertAI";
 import { MutantType } from "./Mutant";
 import { catchGoobert, chooseGoobert, findGoobert, getMutantSpeed } from "./MutantAI";
-import { sendKill, updateGoobert, updateGoobertProperty } from "./saveLoadGoobert";
+import { sendKill, stringifyAccessories, stringifyAppearance, updateGoobert, updateGoobertProperty, type DisplayGoobertData } from "./saveLoadGoobert";
 
 export type GameState = {
     gooberts: Goobert[],
     deadGooberts: Corpse[],
 
     pid?: string,
+    ws?: WebSocket,
     saveSlot?: number
 }
 const FPS = 60
@@ -27,7 +28,7 @@ let newDeadGooberts: Corpse[] = [];
  * 
  * @param gameState state of the game at the start of the loop
  */
-export const globalTick = ({ gooberts, deadGooberts, pid}: GameState): GameState => {
+export const globalTick = ({ gooberts, deadGooberts, pid, ws}: GameState): GameState => {
     newGooberts = [...gooberts];
     newDeadGooberts = [...deadGooberts];
 
@@ -38,7 +39,7 @@ export const globalTick = ({ gooberts, deadGooberts, pid}: GameState): GameState
     }
 
     for(let goobert of newGooberts) {
-        goobert = goobertTick(goobert);
+        goobert = goobertTick(goobert, ws, pid);
     }
 
     return {gooberts: newGooberts, deadGooberts: newDeadGooberts};
@@ -67,7 +68,7 @@ function getMutationType(goobert: Goobert): MutantType {
 
 const drainGooberts = (pid: string | undefined) => {
     newGooberts = newGooberts.map(goobert => {
-        if (goobert.isMutant) {
+        if (goobert.isMutant || goobert.room == rooms.community) { // Do not drain community room gooberts
             return goobert;
         }
         
@@ -162,7 +163,7 @@ const getWanderBounds = (goobert: Goobert): Bounds => {
         maxY: Math.max(0, innerHeight - SPRITE_SIZE)
     };
 };
-function goobertTick(goobert: Goobert): Goobert {
+function goobertTick(goobert: Goobert, ws: WebSocket | undefined, pid: string | undefined): Goobert {
     // MUTANT AI TO CHASE GOOBERTS
     if (goobert.isMutant) {
         if(!goobert.mutantType) goobert.mutantType = getMutationType(goobert);

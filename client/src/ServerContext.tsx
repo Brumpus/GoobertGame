@@ -1,12 +1,14 @@
 import React, { useEffect } from "react";
 import { createContext, useContext, useState } from "react";
-import type { Goobert } from "./Goobert";
-import { createUser, saveGoobertToDatabase } from "./saveLoadGoobert";
+import type { Goobert, DisplayGoobert } from "./Goobert";
+import { createUser, type DisplayGoobertData, parseAccessories, parseAppearance, saveGoobertToDatabase, stringifyAccessories, stringifyAppearance } from "./saveLoadGoobert";
 
 type ServerContextType = {
     pid: string;
+    communityGooberts: DisplayGoobert[];
 
     saveGoobert: (goobert: Goobert) => void;
+    sendMessage: (type: string, data: any) => void;
 }
 const ServerContext = createContext< ServerContextType | null>(null);
 
@@ -15,6 +17,10 @@ export function ServerProvider({ children }: any) {
     const [pid, setPid] = useState("");
     const [ws, setWs] = useState<WebSocket>();
     const [initialized, setInitialized] = useState(false);
+    const [communityGooberts, setCommunityGooberts] = useState<DisplayGoobert[]>([]);
+    const [localGoobert, setLocalGoobert] = useState<Goobert>();
+
+    (window as any).communityGooberts = communityGooberts;
 
     // 1. Initialize the connection
     if(!initialized) {
@@ -36,23 +42,6 @@ export function ServerProvider({ children }: any) {
             console.log('Connected to server');
         };
 
-        ws.onmessage = (message) => {
-            const data = JSON.parse(message.data);
-            switch (data.type) {
-                case "connect":
-                    if(localStorage.getItem("pid") == undefined) {
-                        setPid(data.content);
-                        localStorage.setItem("pid", data.content);
-                        createUser(data.content);
-                    } else {
-                        setPid(localStorage.getItem("pid") as string);
-                    }
-                break;
-                default:
-                    break;
-            }
-        };
-
         ws.onclose = () => {
             
         };
@@ -67,9 +56,56 @@ export function ServerProvider({ children }: any) {
         };
     }, [ws]);
 
+    useEffect(() => {
+        if(!ws) return;
+        ws.onmessage = (message) => {
+            const data = JSON.parse(message.data);
+            switch (data.type) {
+                case "connect":
+                    if(localStorage.getItem("pid") == undefined) {
+                        setPid(data.data.pid);
+                        localStorage.setItem("pid", data.content);
+                        createUser(data.data.pid);
+                    } else {
+                        setPid(localStorage.getItem("pid") as string);
+                    }
+
+                    setCommunityGooberts(data.data.community.map((goobertData: DisplayGoobertData) => {
+                        if(localGoobert && goobertData.id == localGoobert.id) return;
+                        return parseDisplayGoobert(goobertData);
+                    }));
+                break;
+                case "create-goobert":
+                    setCommunityGooberts(prev => {
+                        return [...prev, parseDisplayGoobert(data.data)];
+                    });
+                break;
+                case "update-goobert":
+                    if(communityGooberts.filter(goobert => goobert.id == data.data.id).length == 0) return;
+                    setCommunityGooberts(communityGooberts.map(goobert => {
+                        if(goobert.id != data.data.id) return goobert;
+
+                        return parseDisplayGoobert(data.data);
+                    }));
+                break;
+                case "update-gooberts":
+                    if(data.data.length == 0) return;
+                    setCommunityGooberts(data.data.map((goobert: DisplayGoobertData) => {
+                        return parseDisplayGoobert(goobert);
+                    }));
+                break;
+                default:
+                    break;
+            }
+        };
+    }, [communityGooberts]);
+
+
+
     const sendMessage = (type: string, data: any) => {
+        console.log("Sending message...");
         if (ws && initialized) {
-            ws.send(JSON.stringify({type: type, data: data}));
+            ws.send(JSON.stringify({type: type, data: {pid: pid, data: data}}));
         }
     };
 
@@ -82,7 +118,9 @@ export function ServerProvider({ children }: any) {
     return (
         <ServerContext.Provider value={{
             pid,
-            saveGoobert 
+            saveGoobert,
+            sendMessage,
+            communityGooberts
         }} >
             {children}
         </ServerContext.Provider>
@@ -95,4 +133,36 @@ export default function useServer() {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
   return context;
+}
+
+
+export function encodeDisplayGoobert(goobert: Goobert | DisplayGoobert) {
+    const data: DisplayGoobertData = {
+        name: goobert.name,
+        id: goobert.id,
+        x: goobert.x / window.innerWidth,
+        y: goobert.y / window.innerHeight,
+        appearance: stringifyAppearance(goobert as Goobert),
+        accessories: stringifyAccessories(goobert as Goobert),
+        isDragged: goobert.isDragged
+    }
+    return data;
+}
+function parseDisplayGoobert(goobert: DisplayGoobertData) {
+    const appearance = parseAppearance(goobert.appearance);
+    const accessories = parseAccessories(goobert.accessories);
+    delete (goobert as any).appearance;
+    delete (goobert as any).accessories;
+
+    goobert.x = goobert.x * window.innerWidth;
+    goobert.y = goobert.y * window.innerHeight;
+
+    
+    const newGoobert = {
+        ...goobert,
+        ...accessories,
+        ...appearance,
+        isDragged: false
+    }
+    return newGoobert as DisplayGoobert;
 }

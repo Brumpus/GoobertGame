@@ -4,8 +4,8 @@ import { rooms } from "./App";
 import { MutantType } from "./Mutant";
 import { deleteGoobert, deleteGraveyard, getState, getUserByPid, saveAccessories, saveGoobertToDatabase, updateGoobert, updateGoobertProperty, updateUser } from "./saveLoadGoobert";
 import { goobertDeathRattle } from "./components/audio";
-import useServer from "./ServerContext";
-import { globalTick } from "./globalTick";
+import useServer, { encodeDisplayGoobert } from "./ServerContext";
+import { type GameState, globalTick } from "./globalTick";
 
 export type GoobertAppearance = {
     bodyType: number;
@@ -99,6 +99,7 @@ type doorRefs = {
     menu: RefObject<HTMLImageElement | null>,
     dungeon: RefObject<HTMLImageElement | null>,
     graveyard: RefObject<HTMLImageElement | null>,
+    community: RefObject<HTMLImageElement | null>,
 
     gameRoomHub: RefObject<HTMLImageElement | null>,
     bedroomHub: RefObject<HTMLImageElement | null>,
@@ -106,6 +107,7 @@ type doorRefs = {
     menuHub: RefObject<HTMLDivElement | null>,
     dungeonHub: RefObject<HTMLImageElement | null>,
     graveyardHub: RefObject<HTMLImageElement | null>,
+    communityHub: RefObject<HTMLImageElement | null>
 }
 const GoobertContext = createContext<GoobertContextType | null>(null);
 
@@ -137,8 +139,8 @@ export function GoobertProvider({ children }: any) {
     (window as any).deadGooberts = deadGooberts;
 
     
-    let { pid } = useServer();
-    const gameData = useRef({ gooberts, deadGooberts, pid });
+    let { pid, sendMessage } = useServer();
+    const gameData = useRef<GameState>({ gooberts, deadGooberts, pid });
     
     // ==== CENTRALIZED Goobert STAT UPDATES ====
 
@@ -183,7 +185,7 @@ export function GoobertProvider({ children }: any) {
             ...gameData.current,
             gooberts: gooberts,
             deadGooberts: deadGooberts,
-            pid: pid
+            pid: pid,
         };
     }, [gooberts, deadGooberts, pid])
     useEffect(() => {
@@ -360,7 +362,12 @@ export function GoobertProvider({ children }: any) {
             newGoobert.x = Math.floor(Math.random() * window.innerWidth);
             newGoobert.y = Math.floor(Math.random() * window.innerHeight);
 
-                newGoobert.isMutant = newGoobert.fullness <= 0 || newGoobert.awakeness <= 0 || newGoobert.cleanliness <= 0 || newGoobert.entertainment <= 0;
+            newGoobert.isMutant = 
+                newGoobert.fullness <= 0 || newGoobert.awakeness <= 0 || newGoobert.cleanliness <= 0 || newGoobert.entertainment <= 0;
+
+            if(newGoobert.room == rooms.community) {
+                sendMessage("update-goobert", encodeDisplayGoobert(newGoobert));
+            }
 
             return newGoobert;
         });
@@ -484,13 +491,15 @@ export function GoobertProvider({ children }: any) {
         menu: useRef<HTMLImageElement>(null),
         dungeon: useRef<HTMLImageElement>(null),
         graveyard: useRef<HTMLImageElement>(null),
+        community: useRef<HTMLImageElement>(null),
 
         gameRoomHub: useRef<HTMLImageElement>(null),
         bedroomHub: useRef<HTMLImageElement>(null),
         shopHub: useRef<HTMLImageElement>(null),
         menuHub: useRef<HTMLDivElement>(null),
         dungeonHub: useRef<HTMLImageElement>(null),
-        graveyardHub: useRef<HTMLImageElement>(null)
+        graveyardHub: useRef<HTMLImageElement>(null),
+        communityHub: useRef<HTMLImageElement>(null)
     }
 
     // Render goobert context provider
