@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { createContext, useContext, useState } from "react";
 import type { Goobert, DisplayGoobert } from "./Goobert";
-import { createUser, type DisplayGoobertData, parseAccessories, parseAppearance, saveGoobertToDatabase, stringifyAccessories, stringifyAppearance } from "./saveLoadGoobert";
+import { createUser, type DisplayGoobertData, getUserByPid, parseAccessories, parseAppearance, saveGoobertToDatabase, stringifyAccessories, stringifyAppearance } from "./saveLoadGoobert";
 
 type ServerContextType = {
     pid: string;
@@ -58,7 +58,7 @@ export function ServerProvider({ children }: any) {
 
     useEffect(() => {
         if(!ws) return;
-        ws.onmessage = (message) => {
+        ws.onmessage = async (message) => {
             const data = JSON.parse(message.data);
             switch (data.type) {
                 case "connect":
@@ -67,7 +67,11 @@ export function ServerProvider({ children }: any) {
                         localStorage.setItem("pid", data.content);
                         createUser(data.data.pid);
                     } else {
-                        setPid(localStorage.getItem("pid") as string);
+                        const pid = localStorage.getItem("pid") as string;
+                        setPid(pid);
+                        if(!await getUserByPid(pid)) {
+                            createUser(pid);
+                        }
                     }
 
                     setCommunityGooberts(data.data.community.map((goobertData: DisplayGoobertData) => {
