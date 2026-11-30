@@ -210,3 +210,11 @@ export const graveyardWind = new Howl({
     loop: true,
     volume: 0.4
 });
+
+/*=====CLUB GOOBERT MUSIC=====*/
+
+export const clubGoobertMusic = new Howl({
+    src: [assetPath("audio/music/friday-night.mp3")],
+    loop: true,
+    volume: 0.2
+});

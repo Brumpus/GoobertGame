@@ -9,7 +9,7 @@ import GoobertElement, { type Goobert } from "./Goobert";
 import UIGoobertCard from "./components/ui-script";
 
 import { BrowserRouter, useNavigate, useLocation } from "react-router";
-import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind } from "./components/audio";
+import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic } from "./components/audio";
 import PageController from "./PageController";
 import useGooberts, { GoobertProvider } from "./GoobertContext";
 import { assetPath } from "./assetPath";
@@ -83,9 +83,11 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
                     ? dungeonDashMusic
                     : location.pathname === rooms.graveyard
                         ? graveyardWind
-                        : hubMusic;
+						: location.pathname === rooms.community
+							? clubGoobertMusic
+							: hubMusic;
 
-            [indexMusic, hubMusic, dungeonDashMusic, graveyardWind].forEach(track => {
+            [indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic].forEach(track => {
                 if (track !== selectedMusic) {
                     track.stop();
                 }
@@ -104,7 +106,7 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 		document.addEventListener("click", handleInteraction, { once: true });
 
 		// If music has already started, switch tracks when navigating.
-		if (indexMusic.playing() || hubMusic.playing() || dungeonDashMusic.playing() || graveyardWind.playing()) {
+		if (indexMusic.playing() || hubMusic.playing() || dungeonDashMusic.playing() || graveyardWind.playing() || clubGoobertMusic.playing()) {
 			playRoomMusic();
 		}
 

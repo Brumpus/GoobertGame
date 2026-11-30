@@ -5,38 +5,40 @@ import useGooberts from "../GoobertContext";
 import useServer, { encodeDisplayGoobert } from "../ServerContext";
 import { DisplayGoobert, SPRITE_SIZE } from "../Goobert";
 import { AccessoriesBack, AccessoriesFront, type AccessoryProps } from "../Accessories";
+import "../styles/community-room.css"
 export default function CommunityRoom(props: any) {
     const { doorRefs } = useGooberts();
     const { communityGooberts } = useServer();
 
 
-
-
     return (
-        <main>
-            {/* EXIT TO HUB */}
-            <div className="exit-controls" ref={doorRefs.bedroomHub}>
-                <button 
-                    className="exit-button" 
-                    // Play the door click sound before returning to the Hub.
-                    onClick={() => {
-                        doorOpenSound.play();
-                        load(rooms.hub);
-                    }}>
+        <main id="club" className="club-goobert">
+            <div>
+                {/* EXIT TO HUB */}
+                <div className="exit-controls" ref={doorRefs.bedroomHub}>
+                    <button 
+                        className="exit-button" 
+                        // Play the door click sound before returning to the Hub.
+                        onClick={() => {
+                            doorOpenSound.play();
+                            load(rooms.hub);
+                        }}>
 
-                    <span>BACK TO HUB</span>
-                </button>
-            </div>
+                        <span>BACK TO HUB</span>
+                    </button>
+                </div>
 
 
-            <div id="community-gooberts">
-                {
-                    communityGooberts.map(goobert =>
-                       <CommunityGoobert {...goobert} key={goobert.id} />
-                    )
-                }
+                <div id="community-gooberts">
+                    {
+                        communityGooberts.map(goobert =>
+                        <CommunityGoobert {...goobert} key={goobert.id} />
+                        )
+                    }
+                </div>
             </div>
         </main>
+
     );
 }
 function CommunityGoobert(props: DisplayGoobert) {
