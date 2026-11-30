@@ -1,0 +1,5 @@
+.club-goobert {
+    background-image: url(../images/backgrounds/ClubGoobert.webp);
+    image-rendering: pixelated;
+    background-position: bottom;
+}
