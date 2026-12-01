@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, type PointerEvent } from "react";
+import React, { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
 import { doorOpenSound, goobertClickSound } from "./audio";
 import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
@@ -51,6 +51,7 @@ export default function CommunityRoom(props: any) {
 function Chat() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [text, setText] = useState<string>('');
+    const {sendMessage} = useServer();
 
     const handleToggle = () => {
         setIsVisible((prev) => !prev);
@@ -64,7 +65,6 @@ function Chat() {
         },
     ]);
 
-    const [inputValue, setInputValue] = useState<string>('');
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
     // Auto-scroll to the latest message
@@ -72,19 +72,31 @@ function Chat() {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
 
-    const handleSendMessage = (e: React.SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        if (!inputValue.trim()) return;
+    const handleSendMessage = () => {
+        console.log("Sending message");
+        if (!text.trim()) return;
 
+        sendMessage("chat", text); //ADD SERVER STUFF PARSEMESSAGE AND SERVERCONTEXT GOTTA SEND THE MESSAGE TO ALL USERS!!!
         const newMessage: Message = {
-        id: Date.now().toString(),
-        text: inputValue.trim(),
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            id: Date.now().toString(),
+            text: text.trim(),
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
+        console.log(newMessage);
 
         setMessages((prev) => [...prev, newMessage]);
-        setInputValue('');
+        setText('');
     };
+
+    const handleKeyDown = (Daniel: KeyboardEvent) => {
+            if(Daniel.key == "Enter") {
+                handleSendMessage();
+            }
+    
+            // Don't allow number inputs so as to keep ids accurate
+            if("0123456789".includes(Daniel.key)) Daniel.preventDefault();
+        }
+    
     
     return (
         <div className="chat">
@@ -102,22 +114,23 @@ function Chat() {
                                 </div>
                             ))}
                         </div>
-                        <form className="messenger input-group">
+                        <div className="messenger input-group">
                             <input
                                 className="chat-messager"
                                 type="text"
                                 value={text}
                                 onChange={(e) => setText(e.target.value)}
                                 placeholder="  Say something!"
+                                onKeyDown={handleKeyDown}
                             /> 
                             <button 
                                 type="submit" 
                                 disabled={!text.trim()}
                                 className="btn btn-primary"
-                                onClick={() => (handleSendMessage)}>
+                                onClick={handleSendMessage}>
                                     <i className="bi bi-send-fill"></i>
                                 </button>
-                        </form>
+                        </div>
                     </div>
                 )}
             </div>
