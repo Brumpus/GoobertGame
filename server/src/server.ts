@@ -154,9 +154,7 @@ const parseMessage = (type: string, data: any) => {
             removeCommunityGoobert({pid: data.pid, goobert: data.data});
         break;
         case "chat":
-            console.log(data)
             wss.clients.forEach((observer: WebSocket) => {
-                console.log(data)
                 observer.send(encodeMessage("chat", data));
                 });    
         break;

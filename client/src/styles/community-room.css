@@ -42,17 +42,26 @@
     border-radius: 0.5rem;
     bottom: anchor(top);
     margin-bottom: 10px;
-    overflow-y: auto;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     overflow-x: hidden;
 }
 
 .message-time {
     position: absolute;
-    right: 1em;
+    right: 0em;
     color: rgb(100 100 100);
 }
 
+.chat-user-name {
+    color: yellow;
+}
+
+.message-row {
+    position: relative;
+    overflow-wrap: anywhere;
+    left: 10px;
+}
+
 .message {
-    left: 1em;
+    overflow-wrap: break-word;
 }
