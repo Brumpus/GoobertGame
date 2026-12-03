@@ -6,8 +6,8 @@ import useServer, { encodeDisplayGoobert } from "../ServerContext";
 import { DisplayGoobert, SPRITE_SIZE } from "../Goobert";
 import "../styles/community-room.css"
 
-interface Message {
-    id: string;
+export interface Message {
+    // id: string;
     text: string;
     timestamp: string;
 }
@@ -51,19 +51,14 @@ export default function CommunityRoom(props: any) {
 function Chat() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [text, setText] = useState<string>('');
-    const {sendMessage} = useServer();
+    const {sendMessage, messages} = useServer();
+
 
     const handleToggle = () => {
         setIsVisible((prev) => !prev);
     };
 
-    const [messages, setMessages] = useState<Message[]>([
-        {
-        id: '1',
-        text: 'Welcome to Club Goobert! Please chat respectfully',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        },
-    ]);
+    
 
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
@@ -76,15 +71,14 @@ function Chat() {
         console.log("Sending message");
         if (!text.trim()) return;
 
-        sendMessage("chat", text); //ADD SERVER STUFF PARSEMESSAGE AND SERVERCONTEXT GOTTA SEND THE MESSAGE TO ALL USERS!!!
         const newMessage: Message = {
-            id: Date.now().toString(),
+            // id: Date.now().toString(),
             text: text.trim(),
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' , second: '2-digit'}),
         };
-        console.log(newMessage);
+        sendMessage("chat", newMessage); //ADD SERVER STUFF PARSEMESSAGE AND SERVERCONTEXT GOTTA SEND THE MESSAGE TO ALL USERS!!!
 
-        setMessages((prev) => [...prev, newMessage]);
+        
         setText('');
     };
 
@@ -92,9 +86,6 @@ function Chat() {
             if(Daniel.key == "Enter") {
                 handleSendMessage();
             }
-    
-            // Don't allow number inputs so as to keep ids accurate
-            if("0123456789".includes(Daniel.key)) Daniel.preventDefault();
         }
     
     
@@ -109,7 +100,7 @@ function Chat() {
                     <div>
                         <div className="messages">
                             {messages.map((msg) => (
-                                <div key={msg.id}>
+                                <div key={msg.timestamp}>
                                     <div className="message">&nbsp;{msg.text} <span className="message-time">{msg.timestamp}</span></div>
                                 </div>
                             ))}
