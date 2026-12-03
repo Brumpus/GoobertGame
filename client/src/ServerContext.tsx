@@ -2,10 +2,12 @@ import React, { useEffect } from "react";
 import { createContext, useContext, useState } from "react";
 import type { Goobert, DisplayGoobert } from "./Goobert";
 import { createUser, type DisplayGoobertData, getUserByPid, parseAccessories, parseAppearance, saveGoobertToDatabase, stringifyAccessories, stringifyAppearance } from "./saveLoadGoobert";
+import type { Message } from "./components/community-room";
 
 type ServerContextType = {
     pid: string;
     communityGooberts: DisplayGoobert[];
+    messages: Message[];
 
     saveGoobert: (goobert: Goobert) => void;
     sendMessage: (type: string, data: any) => void;
@@ -30,6 +32,14 @@ export function ServerProvider({ children }: any) {
     useEffect(() => {
         if(localStorage.getItem("pid")) setPid(localStorage.getItem("pid")!);
     }, []);
+
+    const [messages, setMessages] = useState<Message[]>([
+            {
+            // id: '1',
+            text: 'Welcome to Club Goobert! Please chat respectfully',
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+            },
+        ]);
     
 
     useEffect(() => {
@@ -96,6 +106,10 @@ export function ServerProvider({ children }: any) {
                         return parseDisplayGoobert(goobert);
                     }));
                 break;
+                case "chat":
+                    console.log(data.data)
+                    setMessages((prev) => [...prev, data.data.data]);
+                break;
                 default:
                     break;
             }
@@ -121,7 +135,8 @@ export function ServerProvider({ children }: any) {
             pid,
             saveGoobert,
             sendMessage,
-            communityGooberts
+            communityGooberts,
+            messages
         }} >
             {children}
         </ServerContext.Provider>
