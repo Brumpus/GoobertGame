@@ -1,45 +1,133 @@
-import React, { useEffect, useRef, useState, type PointerEvent } from "react";
+import React, { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
 import { doorOpenSound, goobertClickSound } from "./audio";
 import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
 import useServer, { encodeDisplayGoobert } from "../ServerContext";
 import { DisplayGoobert, SPRITE_SIZE } from "../Goobert";
 import "../styles/community-room.css"
+
+export interface Message {
+    // id: string;
+    text: string;
+    timestamp: string;
+}
+
 export default function CommunityRoom(props: any) {
     const { doorRefs } = useGooberts();
     const { communityGooberts } = useServer();
+    
 
 
     return (
         <main id="club" className="club-goobert">
-            <div>
-                {/* EXIT TO HUB */}
-                <div className="exit-controls" ref={doorRefs.bedroomHub}>
-                    <button 
-                        className="exit-button" 
-                        // Play the door click sound before returning to the Hub.
-                        onClick={() => {
-                            doorOpenSound.play();
-                            load(rooms.hub);
-                        }}>
+            {/* EXIT TO HUB */}
+            <div className="exit-controls" ref={doorRefs.bedroomHub}>
+                <button 
+                    className="exit-button" 
+                    // Play the door click sound before returning to the Hub.
+                    onClick={() => {
+                        doorOpenSound.play();
+                        load(rooms.hub);
+                    }}>
 
-                        <span>BACK TO HUB</span>
-                    </button>
-                </div>
-
-
-                <div id="community-gooberts">
-                    {
-                        communityGooberts.map(goobert =>
-                        <CommunityGoobert {...goobert} key={goobert.id} />
-                        )
-                    }
-                </div>
+                    <span>BACK TO HUB</span>
+                </button>
             </div>
+
+
+            <div id="community-gooberts">
+                {
+                    communityGooberts.map(goobert =>
+                    <CommunityGoobert {...goobert} key={goobert.id} />
+                    )
+                }
+            </div>
+            <Chat />
         </main>
 
     );
 }
+
+function Chat() {
+    const [isVisible, setIsVisible] = useState<boolean>(false);
+    const [text, setText] = useState<string>('');
+    const {sendMessage, messages} = useServer();
+
+
+    const handleToggle = () => {
+        setIsVisible((prev) => !prev);
+    };
+
+    
+
+    const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+    // Auto-scroll to the latest message
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [messages]);
+
+    const handleSendMessage = () => {
+        console.log("Sending message");
+        if (!text.trim()) return;
+
+        const newMessage: Message = {
+            // id: Date.now().toString(),
+            text: text.trim(),
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' , second: '2-digit'}),
+        };
+        sendMessage("chat", newMessage); //ADD SERVER STUFF PARSEMESSAGE AND SERVERCONTEXT GOTTA SEND THE MESSAGE TO ALL USERS!!!
+
+        
+        setText('');
+    };
+
+    const handleKeyDown = (Daniel: KeyboardEvent) => {
+            if(Daniel.key == "Enter") {
+                handleSendMessage();
+            }
+        }
+    
+    
+    return (
+        <div className="chat">
+                <button className="btn btn-danger message-btn" id="chat-button" type="button" onClick={handleToggle}>
+                    {isVisible ? 'Hide Chat' : 'Open Chat'}
+                </button>
+
+                {/* 3. Conditionally render the textbox */}
+                {isVisible && (
+                    <div>
+                        <div className="messages">
+                            {messages.map((msg) => (
+                                <div key={msg.timestamp} className="row">
+                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="messenger input-group">
+                            <input
+                                className="chat-messager"
+                                type="text"
+                                value={text}
+                                onChange={(e) => setText(e.target.value)}
+                                placeholder="  Say something!"
+                                onKeyDown={handleKeyDown}
+                            /> 
+                            <button 
+                                type="submit" 
+                                disabled={!text.trim()}
+                                className="btn btn-primary"
+                                onClick={handleSendMessage}>
+                                    <i className="bi bi-send-fill"></i>
+                                </button>
+                        </div>
+                    </div>
+                )}
+            </div>
+    )
+}
+
 function CommunityGoobert(props: DisplayGoobert) {
     const [isDragged, setDragged] = useState(false);
     const dragStartRef = useRef({pointerX: 0, pointerY: 0, x: 0, y: 0});
