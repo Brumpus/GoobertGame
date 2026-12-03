@@ -100,13 +100,6 @@ function Chat() {
                 {/* 3. Conditionally render the textbox */}
                 {isVisible && (
                     <div>
-                        <div className="messages">
-                            {messages.map((msg) => (
-                                <div key={msg.timestamp} className="row">
-                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
-                                </div>
-                            ))}
-                        </div>
                         <div className="messenger input-group">
                             <input
                                 className="chat-messager"
@@ -123,6 +116,13 @@ function Chat() {
                                 onClick={handleSendMessage}>
                                     <i className="bi bi-send-fill"></i>
                                 </button>
+                        </div>
+                        <div className="messages">
+                            {messages.map((msg) => (
+                                <div key={msg.timestamp} className="row">
+                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 )}
