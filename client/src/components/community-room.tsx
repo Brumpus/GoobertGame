@@ -100,8 +100,8 @@ function Chat() {
                     <div>
                         <div className="messages">
                             {messages.map((msg) => (
-                                <div key={msg.timestamp}>
-                                    <div className="message">&nbsp;{msg.text} <span className="message-time">{msg.timestamp}</span></div>
+                                <div key={msg.timestamp} className="row">
+                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
                                 </div>
                             ))}
                         </div>

@@ -43,6 +43,8 @@
     bottom: anchor(top);
     margin-bottom: 10px;
     overflow-y: auto;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
 }
 
 .message-time {
