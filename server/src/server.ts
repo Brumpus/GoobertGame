@@ -3,7 +3,6 @@ import http from "http";
 import { WebSocket, WebSocketServer } from "ws";
 import { createGoobert, createAccount, deleteGoobert, deleteGraveyard, getSaveState, getUser, postToGraveyard, updateGoobert, updateGoobertProperty, updateUser, createUser } from "./data/dataProvider";
 import Database from "better-sqlite3";
-import { postAccount } from "./data/manipulate";
 import goobertTick from "./goobertTick";
 
 const PORT = process.env.PORT || 3000;
@@ -40,7 +39,6 @@ app.get("/users", async (request: Request, response: Response) => {
     const pid = pidString as string;
 
     const data = await getUser(pid);
-    console.log(data);
     response.status(200).json(data);
 });
 
@@ -132,17 +130,25 @@ app.delete("/graveyard", async (request: Request, response: Response) =>{
 wss.on("connection", (observer: WebSocket) => {
     console.log("User connected!");
     
-    const pid = "pid" + new Date().getTime();
-
-    observer.send(encodeMessage("connect", {pid: pid, community: community.map(user => user.goobert)}));
+    let pid = "pid" + new Date().getTime();
+    
+    observer.send(encodeMessage("connect", {pid: pid, community: community.map(user => user.goobert)}));    
     observer.on("message", (message: string) => {
         const data = JSON.parse(message);
+        pid = data.data.pid; // Update pid if user already has one
         parseMessage(data.type, data.data);
-    })
+    });
+    observer.on("close", () => {
+        removeGoobertByPid(pid);
+    });
+
     
 });
 const encodeMessage = (type: string, data: any) => {
     return JSON.stringify({type: type, data: data});
+}
+const sendMessage = (user: WebSocket, type: string, data: any) => {
+    user.send(encodeMessage(type, data));
 }
 
 const parseMessage = (type: string, data: any) => {
@@ -152,6 +158,10 @@ const parseMessage = (type: string, data: any) => {
         break;
         case "remove-goobert":
             removeCommunityGoobert({pid: data.pid, goobert: data.data});
+        break;
+        case "disconnect":
+            console.log("Disconnecting...", data);
+            removeCommunityGoobert({pid: data, goobert: data});
         break;
         default:
             break;
@@ -168,6 +178,7 @@ export type DisplayGoobertData = {
     y: number;
 
     appearance: string;
+    initAppearance: string;
     accessories: string;
 
     isDragged?: boolean;
@@ -176,7 +187,7 @@ export type DisplayGoobertData = {
 }
 type CommunityUser = {
     goobert: DisplayGoobertData,
-    pid: string
+    pid: string,
 }
 
 const interval = setInterval(() => {
@@ -189,10 +200,10 @@ const interval = setInterval(() => {
     });
 }, 1000 / 60);
 
-const community: CommunityUser[] = [];
+export const community: CommunityUser[] = [];
 const removeCommunityGoobert = ({pid, goobert}: CommunityUser) => {
     for(let i = community.length - 1; i >= 0; i--) {
-        if(community[i].goobert.id == goobert.id) {
+        if(community[i].goobert.id == goobert.id || community[i].pid == pid) {
             community.splice(i, 1);
         }
     }
@@ -200,16 +211,28 @@ const removeCommunityGoobert = ({pid, goobert}: CommunityUser) => {
         client.send(encodeMessage("update-gooberts", community.map(user => user.goobert)));
     });
 }
+const removeGoobertByPid = (pid: string) => {
+    console.log("Removing goobert");
+    for(let i = community.length - 1; i >= 0; i--) {
+        if(community[i].pid == pid) {
+            community.splice(i, 1);
+        }
+    }
+    wss.clients.forEach((client) => {
+        client.send(encodeMessage("update-gooberts", community.map(user => user.goobert)));
+    });
+}
+
 const updateCommunityGoobert = ({pid, goobert}: CommunityUser) => {
     let created = false;
     if(community.filter(user => user.goobert.id == goobert.id).length == 0) { // Goobert is not contained within community room
-        community.push({pid: pid, goobert: goobert});
+        community.push({pid: pid, goobert: {...goobert, initAppearance: goobert.appearance}});
         console.log("New goobert in the community room!");
         created = true;
     } else {
         for(let user of community) {
             if(user.goobert.id == goobert.id) {
-                user.goobert = goobert;
+                user.goobert = {...goobert, initAppearance: user.goobert.initAppearance};
             }
         }
     }

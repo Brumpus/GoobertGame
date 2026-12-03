@@ -250,6 +250,7 @@ of each other.*/
     z-index: 10;
     pointer-events: none;
 }
-.goobert-container > .ui-goobert-name {
+.goobert > .ui-goobert-name {
     top: 70px;
+    left: 35px;
 }

@@ -18,7 +18,6 @@ export function ServerProvider({ children }: any) {
     const [ws, setWs] = useState<WebSocket>();
     const [initialized, setInitialized] = useState(false);
     const [communityGooberts, setCommunityGooberts] = useState<DisplayGoobert[]>([]);
-    const [localGoobert, setLocalGoobert] = useState<Goobert>();
 
     (window as any).communityGooberts = communityGooberts;
 
@@ -43,7 +42,7 @@ export function ServerProvider({ children }: any) {
         };
 
         ws.onclose = () => {
-            
+            sendMessage("disconnect", null);
         };
 
         ws.onerror = (error) => {
@@ -75,7 +74,6 @@ export function ServerProvider({ children }: any) {
                     }
 
                     setCommunityGooberts(data.data.community.map((goobertData: DisplayGoobertData) => {
-                        if(localGoobert && goobertData.id == localGoobert.id) return;
                         return parseDisplayGoobert(goobertData);
                     }));
                 break;
@@ -93,7 +91,7 @@ export function ServerProvider({ children }: any) {
                     }));
                 break;
                 case "update-gooberts":
-                    if(data.data.length == 0) return;
+                    sendMessage("ping", pid);
                     setCommunityGooberts(data.data.map((goobert: DisplayGoobertData) => {
                         return parseDisplayGoobert(goobert);
                     }));
@@ -107,7 +105,6 @@ export function ServerProvider({ children }: any) {
 
 
     const sendMessage = (type: string, data: any) => {
-        console.log("Sending message...");
         if (ws && initialized) {
             ws.send(JSON.stringify({type: type, data: {pid: pid, data: data}}));
         }
@@ -155,7 +152,9 @@ export function encodeDisplayGoobert(goobert: Goobert | DisplayGoobert) {
 function parseDisplayGoobert(goobert: DisplayGoobertData) {
     const appearance = parseAppearance(goobert.appearance);
     const accessories = parseAccessories(goobert.accessories);
+    // console.log(accessories, goobert.accessories);
     delete (goobert as any).appearance;
+    delete (goobert as any).initAppearance;
     delete (goobert as any).accessories;
 
     goobert.x = goobert.x * window.innerWidth;

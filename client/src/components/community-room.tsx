@@ -6,6 +6,7 @@ import useServer, { encodeDisplayGoobert } from "../ServerContext";
 import { DisplayGoobert, SPRITE_SIZE } from "../Goobert";
 import { AccessoriesBack, AccessoriesFront, type AccessoryProps } from "../Accessories";
 import "../styles/community-room.css"
+import { eyeEmotions } from "../globalTick";
 export default function CommunityRoom(props: any) {
     const { doorRefs } = useGooberts();
     const { communityGooberts } = useServer();
@@ -48,6 +49,11 @@ function CommunityGoobert(props: DisplayGoobert) {
     const position = useRef({x: props.x, y: props.y});
     const { sendMessage } = useServer();
     const { doorRefs, gooberts, updateProp } = useGooberts();
+    const [eyeExpression, setEyeExpression] = useState(0);
+
+    useEffect(() => {
+        setEyeExpression(props.eyeExpression);
+    }, [])
 
     useEffect(() => {
         position.current = {x: props.x, y: props.y};
@@ -72,7 +78,7 @@ function CommunityGoobert(props: DisplayGoobert) {
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
-        sendMessage("update-goobert", encodeDisplayGoobert({...props, isDragged: true}));
+        sendMessage("update-goobert", encodeDisplayGoobert({...props, ...props.accessories, eyeExpression: eyeEmotions.alarmed, isDragged: true}));
 
         setDragged(true);
         movedRef.current = false;
@@ -112,7 +118,7 @@ function CommunityGoobert(props: DisplayGoobert) {
         );
 
         sendMessage("update-goobert", encodeDisplayGoobert(
-            {...props, isDragged: true, x: position.current.x, y: position.current.y}
+            {...props, ...props.accessories, isDragged: true, x: position.current.x, y: position.current.y}
         ));
     };
 
@@ -139,7 +145,7 @@ function CommunityGoobert(props: DisplayGoobert) {
         if (!isDragged) return;
 
         setDragged(false);
-        sendMessage("update-goobert", encodeDisplayGoobert({...props, isDragged: false}));
+        sendMessage("update-goobert", encodeDisplayGoobert({...props, eyeExpression: eyeExpression, ...props.accessories, isDragged: false}));
 
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
             event.currentTarget.releasePointerCapture(event.pointerId);
@@ -273,7 +279,7 @@ function CommunityGoobert(props: DisplayGoobert) {
 
 
     return (
-        <div className="goobert-container" style={{
+        <div className="goobert" style={{
                 left: position.current.x,
                 top: position.current.y,
                 overflow: "visible"
@@ -283,11 +289,11 @@ function CommunityGoobert(props: DisplayGoobert) {
             onPointerUp={handlePointerUp}
 
         >
+            <AccessoriesBack {...props.accessories as AccessoryProps} />
             <div className="goobert-container">
-                {/* <AccessoriesBack {...props.accessories as AccessoryProps} x={props.x} y={props.y} /> */}
-                <DisplayGoobert {...props} x={position.current.x} y={position.current.y} />
-                {/* <AccessoriesFront {...props.accessories as AccessoryProps} x={props.x} y={props.y} /> */}
+                <DisplayGoobert {...props} x={0} y={0} />
             </div>
+            <AccessoriesFront {...props.accessories as AccessoryProps} />
             {isVisible &&
             <div className="ui-goobert-name"> 
                 {props.name} 

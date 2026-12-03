@@ -6,11 +6,7 @@ const TRANSPARENT = "images/goobert-parts/Transparent-BG.png";
 
 
 
-export type AccessoryProps = {
-    x: number;
-    y: number;
-    
-
+export type AccessoryProps = {    
     hatType: number;
     hatStyle: number;
     maskType: number;
@@ -27,9 +23,9 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
         <div
             className="accessory-front-container"
             style={{
-                position: "fixed",
-                left: `${props.x}px`,
-                top: `${props.y}px`
+                position: "relative",
+                // left: `${props.x}px`,
+                // top: `${props.y}px`
             }}
         >
             {/* Masks */}
@@ -37,13 +33,15 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
                 src={TRANSPARENT}
                 style={{
                     backgroundImage: `url(./images/accessories/masks.png)`,
-                    position: "fixed",
+                    position: "absolute",
                     height: "96px",
                     width: "128px",
-                    left: `${props.x - 32}px`,
-                    top: `${props.y -32}px`,
+                    left: `${- 32}px`,
+                    top: `${-32}px`,
                     backgroundPositionX: `${props.maskStyle * -128}px`,
-                    backgroundPositionY: `${props.maskType * -96}px`
+                    backgroundPositionY: `${props.maskType * -96}px`,
+                    gridRow: 0,
+                    gridColumn: 0
                 }}
             />
 
@@ -52,11 +50,11 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
                 src={TRANSPARENT}
                 style={{
                     backgroundImage: `url(./images/accessories/hats-front.png)`,
-                    position: "fixed",
+                    position: "absolute",
                     height: "96px",
                     width: "128px",
-                    left: `${props.x - 32}px`,
-                    top: `${props.y -32}px`,
+                    left: `${- 32}px`,
+                    top: `${-32}px`,
                     backgroundPositionX: `${props.hatStyle * -128}px`,
                     backgroundPositionY: `${props.hatType * -96}px`
                 }}
@@ -67,11 +65,11 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
                 src={TRANSPARENT}
                 style={{
                     backgroundImage: `url(./images/accessories/extra-front.png)`,
-                    position: "fixed",
+                    position: "absolute",
                     height: "96px",
                     width: "128px",
-                    left: `${props.x - 32}px`,
-                    top: `${props.y -32}px`,
+                    left: `${- 32}px`,
+                    top: `${-32}px`,
                     backgroundPositionX: `${props.extraStyle * -128}px`,
                     backgroundPositionY: `${props.extraType * -96}px`
                 }}
@@ -90,9 +88,9 @@ function AccessoriesBack(props: AccessoryProps) : React.JSX.Element {
         <div
             className="accessory-back-container"
             style={{
-                position: "fixed",
-                left: `${props.x}px`,
-                top: `${props.y}px`
+                position: "relative",
+                // left: `${props.x}px`,
+                // top: `${props.y}px`
             }}
         >
             {/* Extra */}
@@ -100,11 +98,11 @@ function AccessoriesBack(props: AccessoryProps) : React.JSX.Element {
                 src={TRANSPARENT}
                 style={{
                     backgroundImage: `url(./images/accessories/extra-back.png)`,
-                    position: "fixed",
+                    position: "absolute",
                     height: "96px",
                     width: "128px",
-                    left: `${props.x - 32}px`,
-                    top: `${props.y -32}px`,
+                    left: `${ - 32}px`,
+                    top: `${ -32}px`,
                     backgroundPositionX: `${props.extraStyle * -128}px`,
                     backgroundPositionY: `${props.extraType * -96}px`
                 }}
@@ -115,11 +113,11 @@ function AccessoriesBack(props: AccessoryProps) : React.JSX.Element {
                 src={TRANSPARENT}
                 style={{
                     backgroundImage: `url(./images/accessories/hats-back.png)`,
-                    position: "fixed",
+                    position: "absolute",
                     height: "96px",
                     width: "128px",
-                    left: `${props.x - 32}px`,
-                    top: `${props.y -32}px`,
+                    left: `${ - 32}px`,
+                    top: `${ -32}px`,
                     backgroundPositionX: `${props.hatStyle * -128}px`,
                     backgroundPositionY: `${props.hatType * -96}px`
                 }}
