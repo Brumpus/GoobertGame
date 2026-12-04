@@ -19,6 +19,15 @@ export const hubMusic = new Howl({
     volume: 0.4
 });
 
+/*=====MINIGAME MUSIC=====*/
+
+// Background music played during arcade minigames.
+export const minigameMusic = new Howl({
+    src: [assetPath("audio/music/moodmode-game-music.mp3")],
+    loop: true,
+    volume: 0.2
+});
+
 //-----------//
 // Index SFX //
 //-----------//
