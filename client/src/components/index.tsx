@@ -5,20 +5,26 @@ import { indexClickSound, indexHoverSound } from "./audio";
 import Credits from "./credits";
 import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
-import { getUserByPid } from "../saveLoadGoobert";
+import { getUserByPid, deleteSaveSlot } from "../saveLoadGoobert";
 import useServer from "../ServerContext";
 
 /*
  * Gooberts Main Menu
  * React switches between Menu and Credits without reloading.
- * All audio is handled by components/audio.js using Howler.js.
+ * All audio is handled by components/audio.ts using Howler.js.
  */
 
 export default function MainMenu(): React.JSX.Element {
     let [screen, setScreen] = useState("menu");
     let { doorRefs, loadSlot, newGame } = useGooberts();
     let { pid } = useServer();
+
     const [initialized, setInitialized] = useState("");
+    const [selectedDeleteSlot, setSelectedDeleteSlot] = useState<number | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState("");
+
+    /*=====MENU NAVIGATION=====*/
 
     // Open the Credits screen.
     let showCredits = () => {
@@ -34,9 +40,15 @@ export default function MainMenu(): React.JSX.Element {
 
     let { gooberts } = useGooberts();
 
+    /*=====RETRIEVE SAVE STATUS=====*/
+
     useEffect(() => {
         getUserByPid(pid).then((data) => {
             const initialized = data?.initialized;
+
+            // Debug save slot status.
+            console.log("Save slot status:", initialized);
+
             if (initialized)
                 setInitialized(initialized);
         });
@@ -62,10 +74,50 @@ export default function MainMenu(): React.JSX.Element {
         return true;
     }
 
+    /*=====SAVE SLOT DELETION=====*/
+
+    async function confirmDeleteSave() {
+
+        // Verify that a save slot has been selected.
+        if (selectedDeleteSlot === null || isDeleting) {
+            return;
+        }
+
+        setIsDeleting(true);
+        setDeleteError("");
+
+        try {
+            const updatedStatus = await deleteSaveSlot(pid, selectedDeleteSlot);
+
+            if (typeof updatedStatus === "string") {
+
+                // Remove the local backup of the deleted save.
+                localStorage.removeItem("slot" + selectedDeleteSlot);
+
+                // Update the save selector.
+                setInitialized(updatedStatus);
+
+                // Close the confirmation popup.
+                setSelectedDeleteSlot(null);
+
+            } else {
+                setDeleteError("Unable to delete save. Please try again.");
+            }
+
+        } catch (error) {
+            console.log(error);
+            setDeleteError("Unable to delete save. Please try again.");
+
+        } finally {
+            setIsDeleting(false);
+        }
+    }
+
     return (
         <>
-            {/* Can't click on the main menu when a confirmation screen is up */}
-            <main className={`${screen.includes("confirm") ? "no-select" : ""} main-menu`}>
+            {/* Prevent interaction while a confirmation popup is open */}
+            <main className={`${screen.includes("confirm") || selectedDeleteSlot !== null ? "no-select" : ""} main-menu`}>
+
                 {screen.includes("menu") ? (
                     <>
                         {/* Animated Gooberts logo */}
@@ -82,12 +134,15 @@ export default function MainMenu(): React.JSX.Element {
 
                         {/* Continue Game */}
                         <div className="row justify-content-center my-3">
-                            <div className="col-10 col-md-6 col-lg-3" ref={doorRefs.menuHub}>
+                            <div
+                                className="col-10 col-md-6 col-lg-3"
+                                ref={doorRefs.menuHub}
+                            >
                                 <button
                                     className={
                                         `btn btn-continue menu-button w-100
-                                        ${!initialized || parseInt(initialized) == 0 ? "no-select" : ""}
-                                    `}
+                                        ${!initialized || parseInt(initialized) == 0 ? "no-select" : ""}`
+                                    }
                                     id="continue"
                                     onMouseEnter={() => indexHoverSound.play()}
                                     onClick={() => {
@@ -96,6 +151,7 @@ export default function MainMenu(): React.JSX.Element {
                                     }}
                                 >
                                     Continue Game
+
                                     {gooberts.filter((goobert) => goobert.room == rooms.menu).length > 0 &&
                                         <div className="hint">
                                             <br />
@@ -135,81 +191,100 @@ export default function MainMenu(): React.JSX.Element {
                         {/* Game save state selectors */}
                         {screen.includes("load") &&
                             <div id="save-selector">
-                                <div
+
+                                {/* Close save selector */}
+                                <button
+                                    type="button"
                                     id="close-selector"
-                                    onClick={() => setScreen("menu")}
+                                    aria-label="Close save selector"
+                                    onMouseEnter={() => indexHoverSound.play()}
+                                    onClick={() => {
+                                        indexClickSound.play();
+                                        setScreen("menu");
+                                    }}
                                 >
-                                    x
-                                </div>
+                                    X
+                                </button>
 
-                                {/* Save Slot 1 */}
-                                <div className={
-                                    `selector-option
-                                    ${screen.includes("new") || initialized.charAt(0) != "0" ? "" : "no-select"}`
-                                }
-                                onClick={() => {
-                                    // Wait until the server returns a valid save status.
-                                    if (!isSaveStatusValid()) {
-                                        return;
-                                    }
+                                {/* Save selector title */}
+                                <h2 className="save-selector-title">
+                                    {screen.includes("new") ? "New Game" : "Continue Game"}
+                                </h2>
 
-                                    // New game selector
-                                    if (screen.includes("new")) {
-                                        setScreen("menu-load-new-confirm-1");
-                                    } else if (initialized.charAt(0) === "1") {
-                                        // Continue game selector
-                                        loadSlot(1);
-                                        load(rooms.hub);
-                                    }
-                                }}>
-                                    Save Slot 1
-                                </div>
+                                {/* Generate all three save slots */}
+                                {[1, 2, 3].map((slot) => (
+                                    <div className="save-slot-row" key={slot}>
 
-                                {/* Save Slot 2 */}
-                                <div className={
-                                    `selector-option
-                                    ${screen.includes("new") || initialized.charAt(1) != "0" ? "" : "no-select"}`
-                                }
-                                onClick={() => {
-                                    // Wait until the server returns a valid save status.
-                                    if (!isSaveStatusValid()) {
-                                        return;
-                                    }
+                                        {/* Save slot */}
+                                        <div
+                                            className={
+                                                `selector-option
+                                                ${screen.includes("new") ||
+                                                initialized.charAt(slot - 1) === "1"
+                                                    ? ""
+                                                    : "no-select"}`
+                                            }
+                                            onMouseEnter={() => indexHoverSound.play()}
+                                            onClick={() => {
 
-                                    // New game selector
-                                    if (screen.includes("new")) {
-                                        setScreen("menu-load-new-confirm-2");
-                                    } else if (initialized.charAt(1) === "1") {
-                                        // Continue game selector
-                                        loadSlot(2);
-                                        load(rooms.hub);
-                                    }
-                                }}>
-                                    Save Slot 2
-                                </div>
+                                                // Wait for valid save information.
+                                                if (!isSaveStatusValid()) {
+                                                    return;
+                                                }
 
-                                {/* Save Slot 3 */}
-                                <div className={
-                                    `selector-option
-                                    ${screen.includes("new") || initialized.charAt(2) != "0" ? "" : "no-select"}`
-                                }
-                                onClick={() => {
-                                    // Wait until the server returns a valid save status.
-                                    if (!isSaveStatusValid()) {
-                                        return;
-                                    }
+                                                indexClickSound.play();
 
-                                    // New game selector
-                                    if (screen.includes("new")) {
-                                        setScreen("menu-load-new-confirm-3");
-                                    } else if (initialized.charAt(2) === "1") {
-                                        // Continue game selector
-                                        loadSlot(3);
-                                        load(rooms.hub);
-                                    }
-                                }}>
-                                    Save Slot 3
-                                </div>
+                                                // New game selector.
+                                                if (screen.includes("new")) {
+                                                    setScreen("menu-load-new-confirm-" + slot);
+
+                                                } else if (initialized.charAt(slot - 1) === "1") {
+
+                                                    // Continue game selector.
+                                                    loadSlot(slot);
+                                                    load(rooms.hub);
+                                                }
+                                            }}
+                                        >
+                                            Save Slot {slot}
+
+                                            {/* Display whether the save slot is empty */}
+                                            {isSaveStatusValid() &&
+                                                initialized.charAt(slot - 1) === "0" &&
+                                                <span className="empty-save-label">
+                                                    Empty
+                                                </span>
+                                            }
+                                        </div>
+
+                                        {/* Delete save button */}
+                                        {screen === "menu-load" &&
+                                            initialized.charAt(slot - 1) === "1" &&
+
+                                            <button
+                                                type="button"
+                                                className="delete-save-button"
+                                                title={"Delete Save Slot " + slot}
+                                                aria-label={"Delete Save Slot " + slot}
+                                                onMouseEnter={() => indexHoverSound.play()}
+                                                onClick={() => {
+                                                    indexClickSound.play();
+                                                    setDeleteError("");
+                                                    setSelectedDeleteSlot(slot);
+                                                }}
+                                            >
+                                                X
+                                            </button>
+                                        }
+
+                                        {/* Maintain alignment for empty save slots */}
+                                        {screen === "menu-load" &&
+                                            initialized.charAt(slot - 1) !== "1" &&
+                                            <div className="delete-save-placeholder" />
+                                        }
+
+                                    </div>
+                                ))}
                             </div>
                         }
                     </>
@@ -224,13 +299,30 @@ export default function MainMenu(): React.JSX.Element {
             {/* New Game confirmation popup */}
             {screen.includes("new-confirm") &&
                 <div id="selector-confirm">
-                    Are you sure?
-                    <br />
+
+                    {/* Check whether the selected save is occupied */}
+                    {initialized.charAt(parseInt(screen.slice(-1)) - 1) === "1" ? (
+                        <>
+                            Overwrite Save Slot {screen.slice(-1)}?
+
+                            <p className="delete-warning">
+                                All existing progress in this save will be permanently deleted.
+                            </p>
+                        </>
+                    ) : (
+                        <>
+                            Start New Game?
+
+                            <p className="delete-warning">
+                                Create a new game in Save Slot {screen.slice(-1)}.
+                            </p>
+                        </>
+                    )}
 
                     <button
                         className="button confirm yes"
-                        onClick={() => {
-                            newGame(parseInt(screen.slice(-1)));
+                        onClick={async () => {
+                            await newGame(parseInt(screen.slice(-1)));
                             load(rooms.hub);
                         }}
                     >
@@ -243,6 +335,42 @@ export default function MainMenu(): React.JSX.Element {
                     >
                         No
                     </button>
+
+                </div>
+            }
+
+            {/* Delete save confirmation popup */}
+            {selectedDeleteSlot !== null &&
+                <div id="selector-confirm" className="delete-confirm">
+
+                    Delete Save Slot {selectedDeleteSlot}?
+
+                    <p className="delete-warning">
+                        All progress in this save will be permanently deleted.
+                    </p>
+
+                    {deleteError &&
+                        <p className="delete-warning">
+                            {deleteError}
+                        </p>
+                    }
+
+                    <button
+                        className="button confirm yes"
+                        disabled={isDeleting}
+                        onClick={confirmDeleteSave}
+                    >
+                        {isDeleting ? "Deleting..." : "Yes"}
+                    </button>
+
+                    <button
+                        className="button confirm no"
+                        disabled={isDeleting}
+                        onClick={() => setSelectedDeleteSlot(null)}
+                    >
+                        No
+                    </button>
+
                 </div>
             }
         </>

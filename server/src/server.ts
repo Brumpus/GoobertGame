@@ -4,6 +4,7 @@ import { WebSocket, WebSocketServer } from "ws";
 import { createGoobert, createAccount, deleteGoobert, deleteGraveyard, getSaveState, getUser, postToGraveyard, updateGoobert, updateGoobertProperty, updateUser, createUser } from "./data/dataProvider";
 import Database from "better-sqlite3";
 import goobertTick from "./goobertTick";
+import { removeSaveSlot } from "./data/manipulate";
 
 const PORT = process.env.PORT || 3000;
 
@@ -45,8 +46,8 @@ app.get("/users", async (request: Request, response: Response) => {
 
 // ===== POST and PUT Gooberts
 app.post("/gooberts", async (request: Request, response: Response) =>{
-    console.log("Creating a goobert...");
     const req = await JSON.parse(request.body.body);
+    console.log("Creating " + req.data.name + " in Save Slot " + req.saveSlot);
     const data = await createGoobert(req);
 
     response.status(201).json(data);
@@ -55,7 +56,7 @@ app.put("/gooberts", async (request: Request, response: Response) =>{
     const req = await JSON.parse(request.body.body);
     let data: any;
     if(req.data.goobertId != undefined) { // Update one stat
-        console.log("Updating " + req.data.goobertId + " " + req.data.stat + " to " + req.data.value);
+        console.log("[Slot " + req.saveSlot + "] Updating " + req.data.goobertId + " " + req.data.stat + " to " + req.data.value);
         data = await updateGoobertProperty(req);
     } else { // Update all stats
         console.log("Updating " + req.data.id + ".");
@@ -122,7 +123,46 @@ app.delete("/graveyard", async (request: Request, response: Response) =>{
     response.status(201).json(data);
 });
 
+/*=====DELETE SAVE SLOT=====*/
 
+app.delete("/saves", (request: Request, response: Response) => {
+
+    const pid = request.query.pid;
+    const slot = Number(request.query.slot);
+
+    // Validate the player ID
+    if (typeof pid !== "string" || pid.trim() === "") {
+        response.status(400).json({message: "Invalid player ID"});
+        return;
+    }
+
+    // Validate the selected save slot
+    if (!Number.isInteger(slot) || slot < 1 || slot > 3) {
+        response.status(400).json({message: "Invalid save slot"});
+        return;
+    }
+
+    try {
+        // Delete the selected save slot
+        const initialized = removeSaveSlot(pid, slot);
+
+        console.log("Deleted Save Slot " + slot + " for " + pid);
+        console.log("Updated save status: " + initialized);
+
+        // Return the updated save status
+        response.status(200).json({
+            message: "Save slot deleted successfully",
+            initialized: initialized
+        });
+
+    } catch (error) {
+        console.error("Failed to delete save slot:", error);
+
+        response.status(500).json({
+            message: "Failed to delete save slot"
+        });
+    }
+});
 
 
 // ===== WebSocket Connections =====
