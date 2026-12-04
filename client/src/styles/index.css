@@ -167,20 +167,56 @@
     transform: none;
 }
 
-/* Credits text */
+/* Credits Typography */
+
+/* Main title */
 .credits-scroll h1 {
     font-size: 3rem;
     margin-bottom: 3rem;
 }
 
+/* Section headings */
 .credits-scroll h2 {
     font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
     margin: 3rem 0 1.5rem;
+    border: none;
+    text-decoration: none;
 }
 
+/* Subheadings */
+.credits-scroll h3 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    text-decoration: underline;
+    text-decoration-color: #ffffff;
+    text-underline-offset: 1.5px;
+    text-decoration-thickness: 2px;
+    margin: 1.75rem 0 0.5rem;
+}
+
+/* Names and attributions */
 .credits-scroll p {
     font-size: 1.4rem;
-    margin-bottom: 1rem;
+    margin: 0.5rem 0 1rem;
+    line-height: 1.4;
+}
+
+/*=====DEVELOPMENT TEAM=====*/
+.team-member {
+    position: relative;
+    text-align: center;
+}
+
+.team-role {
+    position: absolute;
+    left: calc(50% + 60px);
+    top: calc(50% + 3px);
+    transform: translateY(-50%);
+    color: rgb(255, 255, 255);
+    font-size: 0.75em;
+    white-space: nowrap;
 }
 
 
@@ -234,59 +270,251 @@ body {
 .hint {
     font-size: small;
 }
+/*=====SAVE SELECTOR=====*/
+
 #save-selector {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    background: #ff5c8a;
-    border: 2px solid;
-    border-radius: 1em;
-    padding: 1em;
-    width: 30%;
-    min-width: 20em;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    margin: auto;
 
-    /* Keep above gooberts */
-    z-index: 10;
-}
-#selector-confirm {
-    background-color: blue;
-    width: fit-content;
-    padding: 1em;
-    border: 2px solid black;
+    width: 420px;
+    max-width: 90vw;
+    height: fit-content;
+    box-sizing: border-box;
+
+    background-color: #FF5C8A;
+    border: 4px solid black;
     border-radius: 1em;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    padding: 1.5em;
+
+    font-family: 'Pixelify Sans', sans-serif;
+    color: white;
+
     z-index: 10;
 }
-.yes {
-    background-color: green;
+
+/*=====SAVE SELECTOR TITLE=====*/
+
+.save-selector-title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 0.75em;
+    text-shadow: 2px 2px black;
 }
-.no {
-    background-color: red;
+
+/*=====SAVE SLOT ROWS=====*/
+
+.save-slot-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
 }
-.confirm {
-    margin: 1em;
+
+.save-slot-row:last-child {
+    margin-bottom: 0;
 }
+
+/*=====SAVE SLOT BUTTONS=====*/
+
+.selector-option {
+    flex: 1;
+    min-width: 0;
+
+    background-color: #FFD43B;
+    color: white;
+
+    border: 3px solid black;
+    border-radius: 8px;
+    padding: 15px;
+
+    font-size: 1.5rem;
+    text-align: center;
+    text-shadow: 1px 2px black;
+
+    cursor: pointer;
+}
+
+.selector-option:hover {
+    background-color: #ffd53b88;
+}
+
+/*=====DISABLED SAVE SLOTS=====*/
 
 .no-select {
     pointer-events: none;
 }
-#continue.no-select, .selector-option.no-select {
-    background: #c75172;
+
+#continue.no-select,
+.selector-option.no-select {
+    background-color: #C75172;
 }
-.selector-option {
-    height: fit-content;
+
+.selector-option.no-select {
+    color: #E8B1C1;
+    text-shadow: none;
+}
+
+/*=====EMPTY SAVE LABEL=====*/
+
+.empty-save-label {
+    display: block;
+    font-size: 1rem;
+    margin-top: 2px;
+}
+
+/*=====DELETE SAVE BUTTON=====*/
+
+.delete-save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-color: #FF5C8A;
+    color: white;
+
+    border: 3px solid black;
+    border-radius: 6px;
+
     cursor: pointer;
-    padding: 1em 0 1em 0;
-    position: relative;
-    border-bottom: 1px solid black;
 }
+
+.delete-save-button:hover {
+    background-color: #C75172;
+}
+
+/* Reserve space when a save is empty. */
+.delete-save-placeholder {
+    width: 44px;
+    flex-shrink: 0;
+}
+
+/*=====CLOSE SELECTOR=====*/
+
 #close-selector {
     position: absolute;
-    left: 0.5em;
-    top: 0;
+    top: 10px;
+    right: 10px;
+
+    width: 30px;
+    height: 30px;
+
+    background-color: #C75172;
+    color: white;
+
+    border: 2px solid black;
+    border-radius: 5px;
+
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.2rem;
     cursor: pointer;
+}
+
+#close-selector:hover {
+    background-color: #FF922B;
+}
+
+/*=====CONFIRMATION POPUP=====*/
+
+#selector-confirm {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+
+    width: 340px;
+    max-width: 90vw;
+    height: fit-content;
+    box-sizing: border-box;
+
+    background-color: #1f1f1fda;
+    color: white;
+
+    border: 3px solid black;
+    border-radius: 1em;
+    padding: 1.25em;
+
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.8rem;
+    text-align: center;
+    text-shadow: 1px 2px black;
+
+    z-index: 20;
+}
+
+/*=====CONFIRMATION BUTTONS=====*/
+
+.yes {
+    background-color: #51CF66;
+}
+
+.no {
+    background-color: #FF5C8A;
+}
+
+.confirm {
+    margin: 15px 8px 0;
+    min-width: 80px;
+
+    color: white;
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.2rem;
+
+    border: 2px solid black;
+    border-radius: 5px;
+    padding: 8px 15px;
+
+    cursor: pointer;
+    text-shadow: 1px 1px black;
+}
+
+.confirm:hover {
+    filter: brightness(0.9);
+}
+
+.confirm:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/*=====DELETE WARNING=====*/
+
+.delete-warning {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+/*=====MOBILE SAVE SELECTOR=====*/
+
+@media (max-width: 480px) {
+
+    #save-selector {
+        padding: 1em;
+    }
+
+    .save-selector-title {
+        font-size: 1.6rem;
+    }
+
+    .selector-option {
+        font-size: 1.3rem;
+        padding: 12px;
+    }
+
+    #selector-confirm {
+        font-size: 1.5rem;
+    }
+
+    .delete-warning {
+        font-size: 1rem;
+    }
 }

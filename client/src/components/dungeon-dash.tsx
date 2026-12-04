@@ -47,6 +47,7 @@ type GameState = {
     platforms: Platform[];
     nextPlatformY: number;
     monsterY: number;
+    monsterActive: boolean;
     status: GameStatus;
 };
 
@@ -81,7 +82,7 @@ function createPlatform(previous: Platform, height: number): Platform {
         width,
         origin: x,
         phase: Math.random() * Math.PI * 2,
-        moving: height > 250 && Math.random() < 0.20 + difficulty * 0.35,
+        moving: Math.random() < 0.50 + difficulty * 0.65,
         speed: 1.2 + difficulty * 1.4,
         range: 24 + difficulty * 26
     };
@@ -119,6 +120,7 @@ function newGame(): GameState {
         platforms,
         nextPlatformY: height,
         monsterY: -90,
+        monsterActive: false,
         status: "playing"
     };
 }
@@ -305,12 +307,15 @@ export default function DungeonDash() {
                     for (const platform of game.platforms) {
                         const top = platform.y + PLATFORM_HEIGHT;
                         const crossed = previousBottom >= top && game.y <= top;
-                        const overlaps = game.x + PLAYER_SIZE - 8 > platform.x &&
-                            game.x + 8 < platform.x + platform.width;
+                        const overlaps = game.x + PLAYER_SIZE - 8 > platform.x && game.x + 8 < platform.x + platform.width;
 
                         if (crossed && overlaps) {
                             game.y = top;
                             game.vy = BOUNCE;
+
+                            // Activate the Monstrosity after the first completed jump.
+                            game.monsterActive = true;
+
                             dungeonDashJumpSound.play();
                             break;
                         }
@@ -351,16 +356,13 @@ export default function DungeonDash() {
 
                 /*=====MONSTROSITY PURSUIT=====*/
 
-                // The monster follows the camera and closes in slightly at higher levels.
-                // Its visible image and collision boundary share the same world position.
-                const difficulty = difficultyAt(game.best);
-                const chaseDistance = 355 - difficulty * 65;
-                const desiredMonsterY = game.best - chaseDistance;
+                // The monster continuously climbs after the first completed jump.
+                if (game.monsterActive) {
+                    const difficulty = difficultyAt(game.best);
+                    const chaseSpeed = 90 + difficulty * 70;
 
-                game.monsterY = Math.max(
-                    game.monsterY,
-                    Math.min(desiredMonsterY, game.monsterY + (170 + difficulty * 85) * dt)
-                );
+                    game.monsterY += chaseSpeed * dt;
+                }
 
                 /*=====WIN AND LOSS CONDITIONS=====*/
 
@@ -375,8 +377,8 @@ export default function DungeonDash() {
                     }
                 } else if (
                     game.y < game.camera - 60 ||
-                    game.y < game.monsterY + 75
-                ) {
+                    (game.monsterActive && game.y < game.monsterY + 40)
+                ){
                     game.status = "lost";
                     setStatus("lost");
                     gameOverSound.play();
@@ -435,7 +437,7 @@ export default function DungeonDash() {
                 // Collision detection uses monsterY, not the clamped display position.
                 const visibleY = Math.max(HEIGHT * 0.65, Math.min(HEIGHT * 0.82, screenY));
                 monsterRef.current.style.top = `${(visibleY / HEIGHT) * 100}%`;
-                monsterRef.current.style.display = "block";
+                monsterRef.current.style.display = game.monsterActive ? "block" : "none";
             }
 
             if (game.status === "playing") {
@@ -578,6 +580,7 @@ export default function DungeonDash() {
                             className="dash-monster"
                             src={assetPath("images/dungeon-dash/monstrocity-goobert.gif")}
                             alt="The pursuing monstrosity"
+                            style={{ display: "none" }}
                         />
 
                         {status !== "playing" && (
