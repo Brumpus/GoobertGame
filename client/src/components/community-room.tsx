@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
+import React, { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent, type ReactElement } from "react";
 import { doorOpenSound, goobertClickSound } from "./audio";
 import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
@@ -54,6 +54,7 @@ function Chat() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [text, setText] = useState<string>('');
     const {sendMessage, messages} = useServer();
+    const messagesRef = useRef<HTMLDivElement>(null);
 
 
     const handleToggle = () => {
@@ -85,10 +86,17 @@ function Chat() {
     };
 
     const handleKeyDown = (Daniel: KeyboardEvent) => {
-            if(Daniel.key == "Enter") {
-                handleSendMessage();
-            }
+        if(Daniel.key == "Enter") {
+            handleSendMessage();
         }
+    }
+
+    useEffect(() => {
+        const container = messagesRef.current;
+        if(container) {
+            container.scrollTop = container.scrollHeight;
+        }
+    }, [messages]);
     
     
     return (
@@ -117,9 +125,12 @@ function Chat() {
                                     <i className="bi bi-send-fill"></i>
                                 </button>
                         </div>
-                        <div className="messages">
-                            {messages.map((msg) => (
-                                <div key={msg.timestamp} className="row">
+                        <div 
+                            className="messages"
+                            ref={messagesRef}
+                        >
+                            {messages.map((msg, i) => (
+                                <div key={i} className="row">
                                     <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
                                 </div>
                             ))}
