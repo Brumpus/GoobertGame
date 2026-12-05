@@ -227,3 +227,23 @@ export const clubGoobertMusic = new Howl({
     loop: true,
     volume: 0.2
 });
+
+/*=====GOOBERT SNORE=====*/
+
+// Snoring sound played while a Goobert is sleeping.
+export const goobertSnoreSound = new Howl({
+    src: [assetPath("audio/sfx/goobert-snore.mp3")],
+    loop: true,
+    volume: 0.3
+});
+
+/*=====MUTANT CLICK=====*/
+
+/*=====MUTANT CLICK=====*/
+
+// Sound played when clicking a mutated Goobert.
+export const mutantClickSound = new Howl({
+    src: [assetPath("audio/sfx/mutant-click.ogg")],
+    html5: true,
+    volume: 0.7,
+});

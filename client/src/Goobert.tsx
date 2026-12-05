@@ -10,7 +10,7 @@ import React, {
 } from "react";
 
 import useGooberts, { type GoobertAppearance, type GoobertStats } from "./GoobertContext";
-import { goobertClickSound } from "./components/audio";
+import { goobertClickSound, mutantClickSound } from "./components/audio";
 import { rooms } from "./App";
 import { getMutantAsset, MutantType } from "./Mutant";
 import { assetPath } from "./assetPath";
@@ -365,7 +365,13 @@ export default function Goobert(props: Goobert): React.JSX.Element {
     */
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
         if (props.sleeping > 0) {
-            goobertClickSound.play();
+            // Play the appropriate sound when waking a Goobert.
+            if (props.isMutant) {
+                mutantClickSound.play();
+            } else {
+                goobertClickSound.play();
+            }
+
             updateProp(props.id, "sleeping", 0);
         }
         if (props.isUi) return;
@@ -425,8 +431,14 @@ export default function Goobert(props: Goobert): React.JSX.Element {
         }
 
         if (!movedRef.current) {
-            // Play the Goobert click sound
-            goobertClickSound.play();
+
+            // Play the appropriate click sound.
+            if (props.isMutant) {
+                mutantClickSound.play();
+            } else {
+                goobertClickSound.play();
+            }
+
             if(props.onGoobertSelected) props.onGoobertSelected();
             return;
         }
