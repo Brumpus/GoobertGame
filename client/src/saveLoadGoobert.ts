@@ -379,6 +379,33 @@ export async function deleteGraveyard(pid: string, saveSlot: number) {
   }
 }
 
+/*=====DELETE SAVE SLOT=====*/
+
+export async function deleteSaveSlot(pid: string, saveSlot: number) {
+
+    const params = new URLSearchParams({
+        pid: pid,
+        slot: saveSlot.toString()
+    });
+
+    try {
+        const response = await axios.delete(
+            `${filePath}/saves?${params.toString()}`, {
+                headers: {
+                    Accept: "application/json"
+                }
+            }
+        );
+
+        // Return the updated save status from the server
+        return response.data.initialized;
+
+    } catch (error) {
+        console.log("Failed to delete save slot:", error);
+        return undefined;
+    }
+}
+
 export const getGoobertData = (goobert: Goobert) => {
   const appearance = stringifyAppearance(goobert);
 

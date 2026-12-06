@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
+import React, { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent, type ReactElement } from "react";
 import { doorOpenSound, goobertClickSound } from "./audio";
 import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
 import useServer, { encodeDisplayGoobert } from "../ServerContext";
 import { DisplayGoobert, SPRITE_SIZE } from "../Goobert";
+import { AccessoriesBack, AccessoriesFront, type AccessoryProps } from "../Accessories";
 import "../styles/community-room.css"
+import { eyeEmotions } from "../globalTick";
 
 export interface Message {
     user: string;
@@ -69,6 +71,7 @@ function Chat() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [text, setText] = useState<string>('');
     const {sendMessage, messages} = useServer();
+    const messagesRef = useRef<HTMLDivElement>(null);
 
 
     const handleToggle = () => {
@@ -90,10 +93,17 @@ function Chat() {
     };
 
     const handleKeyDown = (Daniel: KeyboardEvent) => {
-            if(Daniel.key == "Enter") {
-                handleSendMessage();
-            }
+        if(Daniel.key == "Enter") {
+            handleSendMessage();
         }
+    }
+
+    useEffect(() => {
+        const container = messagesRef.current;
+        if(container) {
+            container.scrollTop = container.scrollHeight;
+        }
+    }, [messages]);
     
     
     return (
@@ -125,6 +135,16 @@ function Chat() {
                                     <i className="bi bi-send-fill"></i>
                                 </button>
                         </div>
+                        <div 
+                            className="messages"
+                            ref={messagesRef}
+                        >
+                            {messages.map((msg, i) => (
+                                <div key={i} className="row">
+                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 )}
             </div>
@@ -138,6 +158,11 @@ function CommunityGoobert(props: DisplayGoobert) {
     const position = useRef({x: props.x, y: props.y});
     const { sendMessage } = useServer();
     const { doorRefs, gooberts, updateProp } = useGooberts();
+    const [eyeExpression, setEyeExpression] = useState(0);
+
+    useEffect(() => {
+        setEyeExpression(props.eyeExpression);
+    }, [])
 
     useEffect(() => {
         position.current = {x: props.x, y: props.y};
@@ -162,7 +187,7 @@ function CommunityGoobert(props: DisplayGoobert) {
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
-        sendMessage("update-goobert", encodeDisplayGoobert({...props, isDragged: true}));
+        sendMessage("update-goobert", encodeDisplayGoobert({...props, ...props.accessories, eyeExpression: eyeEmotions.alarmed, isDragged: true}));
 
         setDragged(true);
         movedRef.current = false;
@@ -202,7 +227,7 @@ function CommunityGoobert(props: DisplayGoobert) {
         );
 
         sendMessage("update-goobert", encodeDisplayGoobert(
-            {...props, isDragged: true, x: position.current.x, y: position.current.y}
+            {...props, ...props.accessories, isDragged: true, x: position.current.x, y: position.current.y}
         ));
     };
 
@@ -229,7 +254,7 @@ function CommunityGoobert(props: DisplayGoobert) {
         if (!isDragged) return;
 
         setDragged(false);
-        sendMessage("update-goobert", encodeDisplayGoobert({...props, isDragged: false}));
+        sendMessage("update-goobert", encodeDisplayGoobert({...props, eyeExpression: eyeExpression, ...props.accessories, isDragged: false}));
 
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
             event.currentTarget.releasePointerCapture(event.pointerId);
@@ -363,7 +388,7 @@ function CommunityGoobert(props: DisplayGoobert) {
 
 
     return (
-        <div className="goobert-container" style={{
+        <div className="goobert" style={{
                 left: position.current.x,
                 top: position.current.y,
                 overflow: "visible"
@@ -373,9 +398,11 @@ function CommunityGoobert(props: DisplayGoobert) {
             onPointerUp={handlePointerUp}
 
         >
+            <AccessoriesBack {...props.accessories as AccessoryProps} />
             <div className="goobert-container">
-                <DisplayGoobert {...props} />
+                <DisplayGoobert {...props} x={0} y={0} />
             </div>
+            <AccessoriesFront {...props.accessories as AccessoryProps} />
             {isVisible &&
             <div className="ui-goobert-name"> 
                 {props.name} 

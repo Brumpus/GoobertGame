@@ -9,7 +9,7 @@ import GoobertElement, { type Goobert } from "./Goobert";
 import UIGoobertCard from "./components/ui-script";
 
 import { BrowserRouter, useNavigate, useLocation } from "react-router";
-import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic } from "./components/audio";
+import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic, minigameMusic } from "./components/audio";
 import PageController from "./PageController";
 import useGooberts, { GoobertProvider } from "./GoobertContext";
 import { assetPath } from "./assetPath";
@@ -26,7 +26,7 @@ export const rooms = {
 	shop: "/shop",
 	bedroom: "/bedroom",
 	dungeon: "/dungeon",
-	
+
 	graveyard: "/graveyard",
 	community: "/community-room",
 
@@ -72,27 +72,49 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 			setUiGoobert(getGoobertById(uiGoobert.id))	
 	}, [gooberts])
 
+	/*=====BACKGROUND MUSIC CONTROLLER=====*/
+
 	// Keep background music synchronized with the current room.
 	useEffect(() => {
+
 		const playRoomMusic = () => {
+
+			// Check whether the player is in the main menu.
 			const isMenu = location.pathname === "/" || location.pathname === "";
 
+			// Check whether the player is playing an arcade minigame.
+			const isMinigame =
+				location.pathname === rooms.frogoobert ||
+				location.pathname === rooms.feastFest;
+
+			// Select the appropriate music for the current room.
 			const selectedMusic = isMenu
-                ? indexMusic
-                : location.pathname === rooms.dungeonDash
-                    ? dungeonDashMusic
-                    : location.pathname === rooms.graveyard
-                        ? graveyardWind
+				? indexMusic
+				: location.pathname === rooms.dungeonDash
+					? dungeonDashMusic
+					: location.pathname === rooms.graveyard
+						? graveyardWind
 						: location.pathname === rooms.community
 							? clubGoobertMusic
-							: hubMusic;
+							: isMinigame
+								? minigameMusic
+								: hubMusic;
 
-            [indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic].forEach(track => {
-                if (track !== selectedMusic) {
-                    track.stop();
-                }
-            });
+			// Stop all music except the selected track.
+			[
+				indexMusic,
+				hubMusic,
+				dungeonDashMusic,
+				graveyardWind,
+				clubGoobertMusic,
+				minigameMusic
+			].forEach(track => {
+				if (track !== selectedMusic) {
+					track.stop();
+				}
+			});
 
+			// Prevent the same music from playing multiple times.
 			if (!selectedMusic.playing()) {
 				selectedMusic.play();
 			}
@@ -106,13 +128,21 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 		document.addEventListener("click", handleInteraction, { once: true });
 
 		// If music has already started, switch tracks when navigating.
-		if (indexMusic.playing() || hubMusic.playing() || dungeonDashMusic.playing() || graveyardWind.playing() || clubGoobertMusic.playing()) {
+		if (
+			indexMusic.playing() ||
+			hubMusic.playing() ||
+			dungeonDashMusic.playing() ||
+			graveyardWind.playing() ||
+			clubGoobertMusic.playing() ||
+			minigameMusic.playing()
+		) {
 			playRoomMusic();
 		}
 
 		return () => {
 			document.removeEventListener("click", handleInteraction);
 		};
+
 	}, [location.pathname]);
 
 	// Define the load function to load a room and re-render the page

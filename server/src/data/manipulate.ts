@@ -175,3 +175,48 @@ export const remove = (user_slot: string, id: string) => {
 export const removeGraveyard = (user_slot: string) => {
     deleteGraveyard.run(user_slot);
 }
+
+/*=====DELETE SAVE SLOT=====*/
+
+export const removeSaveSlot = db.transaction(
+    (pid: string, saveSlot: number) => {
+
+        // Validate the selected save slot
+        if (!Number.isInteger(saveSlot) || saveSlot < 1 || saveSlot > 3) {
+            throw new Error("Invalid save slot");
+        }
+
+        // Retrieve the player
+        const user = getUser(pid)[0] as UserData | undefined;
+
+        if (!user) {
+            throw new Error("User not found");
+        }
+
+        // Verify that the selected save slot is occupied
+        if (user.initialized.charAt(saveSlot - 1) !== "1") {
+            throw new Error("Save slot is empty");
+        }
+
+        const user_slot = pid + "_slot" + saveSlot;
+
+        // Delete living Gooberts from the selected save
+        db.prepare(`
+            DELETE FROM gooberts
+            WHERE user_slot = ?
+        `).run(user_slot);
+
+        // Delete deceased Gooberts from the selected save
+        removeGraveyard(user_slot);
+
+        // Mark the selected save slot as empty
+        const slots = user.initialized.split("");
+        slots[saveSlot - 1] = "0";
+
+        // Update the user's save status
+        initializeUser(pid, slots.join(""));
+
+        // Return the updated save status
+        return slots.join("");
+    }
+);
