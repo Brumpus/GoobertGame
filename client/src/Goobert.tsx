@@ -15,6 +15,7 @@ import { rooms } from "./App";
 import { getMutantAsset, MutantType } from "./Mutant";
 import { assetPath } from "./assetPath";
 
+import ThoughtBubble from "./components/thought-bubble";
 import { AccessoriesBack, AccessoriesFront } from "./Accessories";
 import useServer, { encodeDisplayGoobert } from "./ServerContext";
 
@@ -510,51 +511,70 @@ export default function Goobert(props: Goobert): React.JSX.Element {
     };
 
     return (
+        /*
+         * Wraps Goobert sprite and thought bubbles, allowing
+         * bubbles to appear above Gooberts without interfering
+         * with sprite rendering or movement. 
+         */ 
         <div
-            className={`goobert-container ${props.className ?? ""}`}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerCancel}
+            className="goobert-wrapper"
             style={{
-                left: `${position.current.x}px`,
-                top: `${position.current.y}px`,
-                touchAction: "none"
+                left:`${position.current.x}px`,
+                top:`${position.current.y}px`
             }}
         >
-            {(!props.isUi || props.styleGoobert) && <AccessoriesBack
-                x={position.current.x ?? 0}
-                y={position.current.y ?? 0}
-                hatType={props.hatType ?? 0}
-                hatStyle={props.hatStyle ?? 0}
-                maskType={props.maskType ?? 0}
-                maskStyle={props.maskStyle ?? 0}
-                extraType={props.extraType ?? 0}
-                extraStyle={props.extraStyle ?? 0}
-            />}
-            
-            <img/>
-            {props.isMutant && props.mutantType !== undefined ? (
-                <img
-                src={getMutantAsset(props.mutantType)}
-                draggable={false}
-                />
-            ) : (
-                <DisplayGoobert 
-                    {...props}
-                />
+            {/* Displays thoughts above Gooberts, does not include
+                Mutants and Gooberts rendered in the UI */}
+            {!props.isUi && !props.isMutant && (
+                <ThoughtBubble />
             )}
 
-                {(!props.isUi || props.styleGoobert) && <AccessoriesFront
-                    x={position.current.x ?? 0}
-                    y={position.current.y ?? 0}
-                    hatType={props.hatType ?? 0}
-                    hatStyle={props.hatStyle ?? 0}
-                    maskType={props.maskType ?? 0}
-                    maskStyle={props.maskStyle ?? 0}
-                    extraType={props.extraType ?? 0}
-                    extraStyle={props.extraStyle ?? 0}
-                />}
+            <div
+                className={`goobert-container ${props.className ?? ""}`}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                style={{
+                    touchAction: "none"
+                }}
+            >
+                {(!props.isUi || props.styleGoobert) && ( 
+                    <AccessoriesBack
+                        x={position.current.x ?? 0}
+                        y={position.current.y ?? 0}
+                        hatType={props.hatType ?? 0}
+                        hatStyle={props.hatStyle ?? 0}
+                        maskType={props.maskType ?? 0}
+                        maskStyle={props.maskStyle ?? 0}
+                        extraType={props.extraType ?? 0}
+                        extraStyle={props.extraStyle ?? 0}
+                    />
+                )}
+            
+                <img/>
+                {props.isMutant && props.mutantType !== undefined ? (
+                    <img
+                        src={getMutantAsset(props.mutantType)}
+                        draggable={false}
+                    />
+                ) : (
+                    <DisplayGoobert {...props} />
+                )}
+
+                {(!props.isUi || props.styleGoobert) && (
+                    <AccessoriesFront
+                        x={position.current.x ?? 0}
+                        y={position.current.y ?? 0}
+                        hatType={props.hatType ?? 0}
+                        hatStyle={props.hatStyle ?? 0}
+                        maskType={props.maskType ?? 0}
+                        maskStyle={props.maskStyle ?? 0}
+                        extraType={props.extraType ?? 0}
+                        extraStyle={props.extraStyle ?? 0}
+                    />
+                )}
+            </div>
         </div>
     );
 }
