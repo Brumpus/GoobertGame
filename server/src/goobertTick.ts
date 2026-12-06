@@ -1,5 +1,5 @@
 import { arrived, Bounds, Point, randomTarget, step } from "./GoobertAI";
-import { DisplayGoobertData } from "./server";
+import { community, DisplayGoobertData } from "./server";
 
 export const GOOBERT_VELOCITY = 0.005; 
 const SPRITE_SIZE = 64 / 1920;
@@ -52,6 +52,8 @@ const move = (goobert: DisplayGoobertData, newX: number, newY: number) => {
     goobert.x = boundedX 
     goobert.y = boundedY;
 
+    handleEmotion(goobert.id);
+
     return true;
 };
 
@@ -64,3 +66,117 @@ const getWanderBounds = (goobert: DisplayGoobertData): Bounds => {
         maxY: Math.max(0, 1 - SPRITE_SIZE)
     };
 };
+
+
+const handleEmotion = (id: string) => {
+    const newGooberts = community.map(user => user.goobert);
+    const goobert = newGooberts.find(other => other.id === id);
+    if(!goobert) return;
+    goobert.appearance = goobert.initAppearance;
+    const appearance = parseAppearance(goobert.appearance);
+    if(!appearance) return;
+
+    // Goobert gets excited when another friendly Goobert is in the same room
+    if (community.length > 1) {
+        appearance.eyeExpression = (eyeEmotions.excited);
+        appearance.mouthExpression = (mouthEmotions.happy);
+    }
+
+    if (goobert.isDragged) {
+        appearance.eyeExpression = eyeEmotions.alarmed;
+    }
+
+    // if(
+    //     (goobert.awakeness + goobert.cleanliness + 
+    //         goobert.entertainment + goobert.fullness) / 4 > 60
+    // ) {
+    //     // Fairly well taken care of
+    //     appearance.mouthExpression = (mouthEmotions.happy);
+    // }
+
+    // if(
+    //     (goobert.awakeness + goobert.cleanliness + 
+    //         goobert.entertainment + goobert.fullness) / 4 > 90
+    // ) {
+    //     // Very well taken care of
+    //     appearance.eyeExpression = (eyeEmotions.excited);
+    // }
+    
+    // if(goobert.awakeness < 20) {
+    //     // Tired
+    //     appearance.eyeExpression = (eyeEmotions.judgemental);
+    // }
+
+    // if(
+    //     (goobert.awakeness + goobert.cleanliness + 
+    //         appearance.entertainment + goobert.fullness) / 4 < 20
+    // ) {
+    //     // Neglected
+    //     appearance.mouthExpression = (mouthEmotions.angry);
+    //     appearance.eyeExpression = (eyeEmotions.angry);
+    // }
+
+
+    // Goobert becomes angry when very hungry
+    // if (goobert.fullness < 20) {
+    //     appearance.eyeExpression = (eyeEmotions.angry);
+    //     appearance.mouthExpression = (mouthEmotions.angry);
+    // }
+
+    goobert.appearance = stringifyAppearance(appearance);
+}
+
+type Appearance = {
+    bodyType: number;
+    bodyColor: number;
+    legType: number;
+    legColor: number;
+    eyeType: number;
+    eyeExpression: number;
+    mouthType: number;
+    mouthExpression: number;
+}
+export const parseAppearance = (appearance: string) => {
+    if(!appearance) return;
+    const appearanceArray = appearance.split("_");
+    const appearanceProps = {
+    bodyType: parseInt(appearanceArray[0]!),
+    bodyColor: parseInt(appearanceArray[1]!),
+    legType: parseInt(appearanceArray[2]!),
+    legColor: parseInt(appearanceArray[3]!),
+    eyeType: parseInt(appearanceArray[4]!),
+    eyeExpression: parseInt(appearanceArray[5]!),
+    mouthType: parseInt(appearanceArray[6]!),
+    mouthExpression: parseInt(appearanceArray[7]!)
+    };
+
+    return appearanceProps;
+}
+export const stringifyAppearance = (goobert: Appearance) => {
+  return `
+      ${goobert.bodyType}_
+      ${goobert.bodyColor}_
+      ${goobert.legType}_
+      ${goobert.legColor}_
+      ${goobert.eyeType}_
+      ${goobert.eyeExpression}_
+      ${goobert.mouthType}_
+      ${goobert.mouthExpression}
+    `.replace(/\s+/g, '');
+}
+
+
+// ====== GOOBERT EMOTIONS ======
+// EYE EMOTIONS:
+// 0 > Neutral; 1 > Judgemental/Bored; 2 > Bored/Sad/Tired;
+// 3 > Sad; 4 > Angry; 5 > Excited; 6 > Alarmed
+enum eyeEmotions {
+    neutral, judgemental, bored, sad, angry, excited, alarmed
+}
+
+// MOUTH EMOTIONS:
+// 0 > Neutral; 1 > Slightly Open; 2 > Open;
+// 3 > Sad; 4 > Angry; 5 > Happy
+enum mouthEmotions {
+    neutral, partOpen, fullOpen, sad, angry, happy
+}
