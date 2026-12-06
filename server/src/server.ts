@@ -3,8 +3,8 @@ import http from "http";
 import { WebSocket, WebSocketServer } from "ws";
 import { createGoobert, createAccount, deleteGoobert, deleteGraveyard, getSaveState, getUser, postToGraveyard, updateGoobert, updateGoobertProperty, updateUser, createUser } from "./data/dataProvider";
 import Database from "better-sqlite3";
-import { postAccount } from "./data/manipulate";
 import goobertTick from "./goobertTick";
+import { removeSaveSlot } from "./data/manipulate";
 
 const PORT = process.env.PORT || 3000;
 
@@ -40,15 +40,14 @@ app.get("/users", async (request: Request, response: Response) => {
     const pid = pidString as string;
 
     const data = await getUser(pid);
-    console.log(data);
     response.status(200).json(data);
 });
 
 
 // ===== POST and PUT Gooberts
 app.post("/gooberts", async (request: Request, response: Response) =>{
-    console.log("Creating a goobert...");
     const req = await JSON.parse(request.body.body);
+    console.log("Creating " + req.data.name + " in Save Slot " + req.saveSlot);
     const data = await createGoobert(req);
 
     response.status(201).json(data);
@@ -57,7 +56,7 @@ app.put("/gooberts", async (request: Request, response: Response) =>{
     const req = await JSON.parse(request.body.body);
     let data: any;
     if(req.data.goobertId != undefined) { // Update one stat
-        console.log("Updating " + req.data.goobertId + " " + req.data.stat + " to " + req.data.value);
+        console.log("[Slot " + req.saveSlot + "] Updating " + req.data.goobertId + " " + req.data.stat + " to " + req.data.value);
         data = await updateGoobertProperty(req);
     } else { // Update all stats
         console.log("Updating " + req.data.id + ".");
@@ -124,7 +123,46 @@ app.delete("/graveyard", async (request: Request, response: Response) =>{
     response.status(201).json(data);
 });
 
+/*=====DELETE SAVE SLOT=====*/
 
+app.delete("/saves", (request: Request, response: Response) => {
+
+    const pid = request.query.pid;
+    const slot = Number(request.query.slot);
+
+    // Validate the player ID
+    if (typeof pid !== "string" || pid.trim() === "") {
+        response.status(400).json({message: "Invalid player ID"});
+        return;
+    }
+
+    // Validate the selected save slot
+    if (!Number.isInteger(slot) || slot < 1 || slot > 3) {
+        response.status(400).json({message: "Invalid save slot"});
+        return;
+    }
+
+    try {
+        // Delete the selected save slot
+        const initialized = removeSaveSlot(pid, slot);
+
+        console.log("Deleted Save Slot " + slot + " for " + pid);
+        console.log("Updated save status: " + initialized);
+
+        // Return the updated save status
+        response.status(200).json({
+            message: "Save slot deleted successfully",
+            initialized: initialized
+        });
+
+    } catch (error) {
+        console.error("Failed to delete save slot:", error);
+
+        response.status(500).json({
+            message: "Failed to delete save slot"
+        });
+    }
+});
 
 
 // ===== WebSocket Connections =====
@@ -132,17 +170,25 @@ app.delete("/graveyard", async (request: Request, response: Response) =>{
 wss.on("connection", (observer: WebSocket) => {
     console.log("User connected!");
     
-    const pid = "pid" + new Date().getTime();
-
-    observer.send(encodeMessage("connect", {pid: pid, community: community.map(user => user.goobert)}));
+    let pid = "pid" + new Date().getTime();
+    
+    observer.send(encodeMessage("connect", {pid: pid, community: community.map(user => user.goobert)}));    
     observer.on("message", (message: string) => {
         const data = JSON.parse(message);
+        pid = data.data.pid; // Update pid if user already has one
         parseMessage(data.type, data.data);
-    })
+    });
+    observer.on("close", () => {
+        removeGoobertByPid(pid);
+    });
+
     
 });
 const encodeMessage = (type: string, data: any) => {
     return JSON.stringify({type: type, data: data});
+}
+const sendMessage = (user: WebSocket, type: string, data: any) => {
+    user.send(encodeMessage(type, data));
 }
 
 const parseMessage = (type: string, data: any) => {
@@ -152,6 +198,16 @@ const parseMessage = (type: string, data: any) => {
         break;
         case "remove-goobert":
             removeCommunityGoobert({pid: data.pid, goobert: data.data});
+        break;
+        case "disconnect":
+            console.log("Disconnecting...", data);
+            removeCommunityGoobert({pid: data, goobert: data});
+        case "chat":
+            console.log(data)
+            wss.clients.forEach((observer: WebSocket) => {
+                console.log(data)
+                observer.send(encodeMessage("chat", data));
+                });    
         break;
         default:
             break;
@@ -168,6 +224,7 @@ export type DisplayGoobertData = {
     y: number;
 
     appearance: string;
+    initAppearance: string;
     accessories: string;
 
     isDragged?: boolean;
@@ -176,7 +233,7 @@ export type DisplayGoobertData = {
 }
 type CommunityUser = {
     goobert: DisplayGoobertData,
-    pid: string
+    pid: string,
 }
 
 const interval = setInterval(() => {
@@ -189,10 +246,10 @@ const interval = setInterval(() => {
     });
 }, 1000 / 60);
 
-const community: CommunityUser[] = [];
+export const community: CommunityUser[] = [];
 const removeCommunityGoobert = ({pid, goobert}: CommunityUser) => {
     for(let i = community.length - 1; i >= 0; i--) {
-        if(community[i].goobert.id == goobert.id) {
+        if(community[i].goobert.id == goobert.id || community[i].pid == pid) {
             community.splice(i, 1);
         }
     }
@@ -200,16 +257,28 @@ const removeCommunityGoobert = ({pid, goobert}: CommunityUser) => {
         client.send(encodeMessage("update-gooberts", community.map(user => user.goobert)));
     });
 }
+const removeGoobertByPid = (pid: string) => {
+    console.log("Removing goobert");
+    for(let i = community.length - 1; i >= 0; i--) {
+        if(community[i].pid == pid) {
+            community.splice(i, 1);
+        }
+    }
+    wss.clients.forEach((client) => {
+        client.send(encodeMessage("update-gooberts", community.map(user => user.goobert)));
+    });
+}
+
 const updateCommunityGoobert = ({pid, goobert}: CommunityUser) => {
     let created = false;
     if(community.filter(user => user.goobert.id == goobert.id).length == 0) { // Goobert is not contained within community room
-        community.push({pid: pid, goobert: goobert});
+        community.push({pid: pid, goobert: {...goobert, initAppearance: goobert.appearance}});
         console.log("New goobert in the community room!");
         created = true;
     } else {
         for(let user of community) {
             if(user.goobert.id == goobert.id) {
-                user.goobert = goobert;
+                user.goobert = {...goobert, initAppearance: user.goobert.initAppearance};
             }
         }
     }

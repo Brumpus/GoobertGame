@@ -1,11 +1,38 @@
-import React from "react";
-import { doorOpenSound } from "./audio";
+import React, { useEffect } from "react";
+import { doorOpenSound, goobertSnoreSound } from "./audio";
 import { load, rooms } from "../App";
 import "../styles/bedroom.css";
 import useGooberts from "../GoobertContext";
 
 export default function Bedroom() {
-    let { doorRefs } = useGooberts();
+    let { doorRefs, gooberts } = useGooberts();
+
+    /* Goobert Snoring */
+
+    // Check if at least one Goobert is sleeping in the bedroom.
+    const isSleeping = gooberts.some(goobert =>
+        goobert.room === rooms.bedroom &&
+        goobert.sleeping > 0 &&
+        !goobert.isDragged &&
+        !goobert.isMutant
+    );
+
+    // Control the snoring sound based on sleeping Gooberts.
+    useEffect(() => {
+        if (isSleeping) {
+            if (!goobertSnoreSound.playing()) {
+                goobertSnoreSound.play();
+            }
+        } else {
+            goobertSnoreSound.stop();
+        }
+
+        // Stop snoring when leaving the bedroom.
+        return () => {
+            goobertSnoreSound.stop();
+        };
+    }, [isSleeping]);
+
     return(
         <main className="bedroom">
             {/* BEDROOM WALL */}

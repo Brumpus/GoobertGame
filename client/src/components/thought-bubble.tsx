@@ -30,37 +30,26 @@ export default function ThoughtBubble() {
     const [currentThought, setCurrentThought] = useState<string | null>(null);
 
     useEffect(() => {
-        let showTimer: ReturnType<typeof setTimeout>;
-        let hideTimer: ReturnType<typeof setTimeout>;
 
-        const showThought = () => {
-            setCurrentThought(getRandomThought());
+        if (currentThought === null) {
+            const timer = setTimeout(() => {
+                setCurrentThought(getRandomThought());
+            }, 10000 + Math.random() * 10000);
 
-            const displayThoughtTime = 3000 + Math.random() * 2000;
-
-            hideTimer = setTimeout(() => {
+            return () => clearTimeout(timer);
+        } else {
+            const timer = setTimeout(() => {
                 setCurrentThought(null);
-                nextThought();
-            }, displayThoughtTime);
-        };
+            }, 3000 + Math.random() * 2000);
 
-        const nextThought = () => {
-            const waitTime = 10000 + Math.random() * 10000;
-
-            showTimer = setTimeout(showThought, waitTime);
-        };
-        nextThought();
-
-        return () => {
-            clearTimeout(showTimer);
-            clearTimeout(hideTimer);
-        };
-    }, [])
+            return () => clearTimeout(timer);
+        }
+    }, [currentThought]);
 
     if (currentThought === null) {
         return null;
     }
-
+    
     return (
         <div className="thought-bubble">
             {currentThought}

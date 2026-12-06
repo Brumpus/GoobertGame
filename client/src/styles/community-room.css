@@ -3,3 +3,56 @@
     image-rendering: pixelated;
     background-position: bottom;
 }
+
+.message-btn{
+    position: fixed;
+    bottom: 5px;
+    z-index: 1000;
+    anchor-name: --my-button;
+    left: 10px;
+}
+
+.messenger {
+    position: fixed;
+    position-anchor: --my-button;
+    bottom: anchor(top);
+    padding-bottom: 5px;
+    left: 10px;
+}
+
+.chat-messager {
+    width: 35%;
+    color: whitesmoke;
+    background-color: rgba( 0, 0, 0, 0.5);
+    border: none;
+    border-radius: 0.25rem;
+    anchor-name: --my-textbar;
+}
+
+.messages {
+    position: fixed;
+    position-anchor: --my-textbar;
+    left: 10px;
+    width: 37.1%;
+    height: 30%;
+    color: whitesmoke;
+    background-color: rgba( 0, 0, 0, 0.5);
+    border-color: black;
+    border-width: 10px;
+    border-radius: 0.5rem;
+    bottom: anchor(top);
+    margin-bottom: 10px;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+}
+
+.message-time {
+    position: absolute;
+    right: 1em;
+    color: rgb(100 100 100);
+}
+
+.message {
+    left: 1em;
+}

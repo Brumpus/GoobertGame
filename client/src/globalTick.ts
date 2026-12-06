@@ -116,14 +116,14 @@ const drainGooberts = (pid: string | undefined) => {
 // EYE EMOTIONS:
 // 0 > Neutral; 1 > Judgemental/Bored; 2 > Bored/Sad/Tired;
 // 3 > Sad; 4 > Angry; 5 > Excited; 6 > Alarmed
-enum eyeEmotions {
+export enum eyeEmotions {
     neutral, judgemental, bored, sad, angry, excited, alarmed
 }
 
 // MOUTH EMOTIONS:
 // 0 > Neutral; 1 > Slightly Open; 2 > Open;
 // 3 > Sad; 4 > Angry; 5 > Happy
-enum mouthEmotions {
+export enum mouthEmotions {
     neutral, partOpen, fullOpen, sad, angry, happy
 }
 
@@ -225,7 +225,7 @@ function goobertTick(goobert: Goobert, ws: WebSocket | undefined, pid: string | 
         
     return goobert;
 }
-const handleEmotion = (id: string) => {
+export const handleEmotion = (id: string) => {
     const goobert = newGooberts.find(other => other.id === id);
     if(!goobert) return;
 

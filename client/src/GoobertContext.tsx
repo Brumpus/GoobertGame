@@ -138,7 +138,6 @@ export function GoobertProvider({ children }: any) {
     const [deadGooberts, killGooberts] = useState<Corpse[]>([]);
     (window as any).deadGooberts = deadGooberts;
 
-    
     let { pid, sendMessage } = useServer();
     const gameData = useRef<GameState>({ gooberts, deadGooberts, pid });
     

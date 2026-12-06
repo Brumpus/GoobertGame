@@ -346,11 +346,24 @@ img {
     height: 64px;
     overflow: hidden;
     display: grid;
-    z-index: 4;
+    /* z-index: 4; */
     cursor: pointer;
     touch-action: none;
     user-select: none;
 }
+.goobert {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    z-index: 4;
+    display: grid;
+    overflow: visible;
+}
+.accessory-front-container, .accessory-back-container {
+    grid-row: 1;
+    grid-column: 1;
+}
+
 
 /* ==== GOOBERT BODY PART LAYERS ==== */
 .goobert-container img {

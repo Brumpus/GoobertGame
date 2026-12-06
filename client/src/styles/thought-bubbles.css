@@ -2,8 +2,8 @@
 
 .thought-bubble {
     position: absolute;
-    bottom: 85px;
-    left: 50%;
+    bottom: 80px;
+    left: 32px;
     transform: translateX(-50%);
 
     /* MAIN THOUGHT BUBBLE */
