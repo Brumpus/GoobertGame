@@ -59,7 +59,7 @@ function Message() {
                     <div className="message col-10"> <span className="chat-user-name">{msg.user}:
                         </span>&nbsp;{msg.text}</div>
                     <div className="message-time col-2">{msg.timestamp}</div>
-                </div> //make each message its own element in its own function thing 
+                </div>
             ))}
         </div>
     )
@@ -74,15 +74,6 @@ function Chat() {
     const handleToggle = () => {
         setIsVisible((prev) => !prev);
     };
-
-    
-
-    // const messagesEndRef = useRef<HTMLDivElement | null>(null);
-
-    // // // Auto-scroll to the latest message
-    // // useEffect(() => {
-    // //     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    // // }, [messages]);
 
     const handleSendMessage = () => {
         if (!text.trim()) return;
@@ -115,14 +106,6 @@ function Chat() {
                 {isVisible && (
                     <div>
                         <Message />
-                        {/* <div className="messages">
-                            {messages.map((msg, i) => (
-                                <div key={i} className="row message-row">
-                                    <div className="message col-10"> <span className="chat-user-name"> &nbsp;{msg.user}</span>: {msg.text}</div>
-                                    <div className="message-time col-2">{msg.timestamp}</div>
-                                </div> //make each message its own element in its own function thing 
-                            ))}
-                        </div> */}
                         <div className="messenger input-group">
                             <input
                                 className="chat-messager"
@@ -130,7 +113,9 @@ function Chat() {
                                 value={text}
                                 onChange={(e) => setText(e.target.value)}
                                 placeholder="  Say something!"
-                                onKeyDown={handleKeyDown}
+                                onKeyDown={() => {
+                                    handleKeyDown
+                                }}
                             /> 
                             <button 
                                 type="submit" 
