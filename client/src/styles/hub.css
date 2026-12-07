@@ -474,7 +474,7 @@ img {
     scale: 2;
     image-rendering: pixelated;
 
-    background-image: url("../images/hub/hamburger-menu-options.png");
+    background-image: url("../images/hub/hamburger-menu-options.webp");
 }
 .hub .burger-close-button img {
     background-position-x: -130px;

@@ -28,7 +28,7 @@ export default function Hub(props: any): React.JSX.Element {
                     <div className="open-burger-menu">
                         <img 
                         className="burger-background"
-                        src={assetPath("images/hub/hamburger-outline.png")}/>
+                        src={assetPath("images/hub/hamburger-outline.webp")}/>
                     <button
                         type="button"
                         className="burger-close-button"
@@ -37,7 +37,7 @@ export default function Hub(props: any): React.JSX.Element {
                             console.log("Closed Burger Menu");
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
                     </button>
 
                     <button
@@ -47,7 +47,7 @@ export default function Hub(props: any): React.JSX.Element {
                             console.log("Opened Profile");
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
                     </button>
 
                     <button
@@ -59,7 +59,7 @@ export default function Hub(props: any): React.JSX.Element {
                             console.log("Called All Gooberts");
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
                     </button>
 
                     <button
@@ -70,7 +70,7 @@ export default function Hub(props: any): React.JSX.Element {
                             load(rooms.community);
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
                     </button>
 
                     <button
@@ -81,7 +81,7 @@ export default function Hub(props: any): React.JSX.Element {
                             load(rooms.graveyard);
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
                     </button>
 
                     <button
@@ -92,7 +92,7 @@ export default function Hub(props: any): React.JSX.Element {
                             load(rooms.menu);
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
                     </button>
 
                     </div>
@@ -105,7 +105,7 @@ export default function Hub(props: any): React.JSX.Element {
                             console.log("Opened Burger Menu");
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
 
                     </button>
                 )}
