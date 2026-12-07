@@ -425,3 +425,81 @@ img {
         height: 56px;
     }
 }
+
+/*=====HAMBURGER MENU=====*/
+.hub .burger-close-button, .hub .burger-open-button {
+    top: 20px;
+}
+.hub .burger-profile-button {
+    top: 70px;
+}
+.hub .burger-call-button {
+    top: 120px;
+}
+.hub .burger-club-button {
+    top: 170px;
+}
+.hub .burger-graveyard-button {
+    top: 220px;
+}
+.hub .burger-exit-button {
+    top: 270px;
+}
+
+.hub .hamburger-menu-container button {
+    position: absolute;
+    left: 80px;
+    z-index: 10;
+
+    display: flex;
+    align-items: left;
+    justify-content: left;
+
+    width: 200px;
+    height: 76px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    cursor: pointer;
+}
+.hub .hamburger-menu-container button img {
+    width: 130px;
+    height: 15px;
+    scale: 2;
+    image-rendering: pixelated;
+
+    background-image: url("../images/hub/hamburger-menu-options.png");
+}
+.hub .burger-close-button img {
+    background-position-x: -130px;
+}
+.hub .burger-profile-button img {
+    background-position-x: -260px;
+}
+.hub .burger-call-button img {
+    background-position-x: -390px;
+}
+.hub .burger-club-button img {
+    background-position-x: -520px;
+}
+.hub .burger-graveyard-button img {
+    background-position-x: -650px;
+}
+.hub .burger-exit-button img {
+    background-position-x: -780px;
+}
+
+.hub .burger-background {
+    scale: 2;
+    position: absolute;
+    
+    top: 85px;
+    left: 45px;
+    z-index: 10;
+}
