@@ -13,6 +13,7 @@ and navigate to different rooms.
 */
 export default function Hub(props: any): React.JSX.Element {
     let { doorRefs, summonGoobertsToHub } = useGooberts();
+    let [ hamburgerToggle, setBurger ] = useState(false);
 
     // Controls whether the exit confirmation popup is visible.
     const [showExitConfirmation, setShowExitConfirmation] = useState(false);
@@ -20,6 +21,97 @@ export default function Hub(props: any): React.JSX.Element {
 
     return (
         <main id="main" className="hub">
+            
+            {/*=====HAMBURGER MENU===== */}
+            <div className="hamburger-menu-container">
+                {(hamburgerToggle) ? (
+                    <div className="open-burger-menu">
+                        <img 
+                        className="burger-background"
+                        src={assetPath("images/hub/hamburger-outline.png")}/>
+                    <button
+                        type="button"
+                        className="burger-close-button"
+                        onClick={() => {
+                            setBurger(false);
+                            console.log("Closed Burger Menu");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-profile-button"
+                        onClick={() => {
+                            console.log("Opened Profile");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-call-button"
+                        onClick={() => {
+                            bellRingSound.play();
+                            summonGoobertsToHub();
+                            console.log("Called All Gooberts");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-club-button"
+                        onClick={() => {
+                            console.log("Went to the Clurb");
+                            load(rooms.community);
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-graveyard-button"
+                        onClick={() => {
+                            console.log("Went to the Graveyard");
+                            load(rooms.graveyard);
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-exit-button"
+                        onClick={() => {
+                            console.log("Exited the game");
+                            load(rooms.menu);
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+                    </button>
+
+                    </div>
+                ) : (
+                    <button
+                        type="button"
+                        className="burger-open-button"
+                        onClick={() => {
+                            setBurger(true);
+                            console.log("Opened Burger Menu");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.png")}/>
+
+                    </button>
+                )}
+
+            </div>
+
 
             {/*=====SUMMONING BELL=====*/}
             <button
