@@ -269,3 +269,10 @@ export const shopMusic = new Howl({
     loop: true,
     volume: 0.4
 });
+
+/*=========arcade MUSIC================*/
+export const arcadeMusic = new Howl({
+    src: [assetPath("audio/music/goobercade.mp3")],
+    loop: true,
+    volume: 0.4
+});

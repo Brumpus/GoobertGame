@@ -9,7 +9,7 @@ import GoobertElement, { type Goobert } from "./Goobert";
 import UIGoobertCard from "./components/ui-script";
 
 import { BrowserRouter, useNavigate, useLocation } from "react-router";
-import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic, minigameMusic, pipegameMusic, goobertLullaby, shopMusic } from "./components/audio";
+import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic, minigameMusic, pipegameMusic, goobertLullaby, shopMusic, arcadeMusic } from "./components/audio";
 import PageController from "./PageController";
 import useGooberts, { GoobertProvider } from "./GoobertContext";
 import { assetPath } from "./assetPath";
@@ -106,7 +106,9 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 										? goobertLullaby
 											:location.pathname === rooms.shop
 											?shopMusic
-												:hubMusic;
+												:location.pathname === rooms.gameRoom
+												?arcadeMusic
+													:hubMusic;
 
 			// Stop all music except the selected track.
 			[
@@ -118,7 +120,8 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 				minigameMusic,
 				pipegameMusic,
 				goobertLullaby,
-				shopMusic
+				shopMusic,
+				arcadeMusic
 			].forEach(track => {
 				if (track !== selectedMusic) {
 					track.stop();
@@ -148,7 +151,8 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 			minigameMusic.playing() ||
 			pipegameMusic.playing()||
 			goobertLullaby.playing()||
-			shopMusic.playing()
+			shopMusic.playing()||
+			arcadeMusic.playing()
 		) {
 			playRoomMusic();
 		}
