@@ -6,7 +6,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
 
 #content {
-    background-image: url("../images/index/hills-background.gif");
+    background-image: url("../images/index/hills-background.webp");
 
     /* Do not repeat the image */
     background-repeat: no-repeat;

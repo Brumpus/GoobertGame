@@ -2,10 +2,10 @@ import { assetPath } from "./assetPath";
 
 import React from "react";
 
-const SLEEP_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-tired.gif");
-const DIRTY_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-dirty.gif");
-const BORED_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-bored.png");
-const HUNGRY_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-hungry.gif");
+const SLEEP_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-tired.webp");
+const DIRTY_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-dirty.webp");
+const BORED_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-bored.webp");
+const HUNGRY_MUTANT_ASSET = assetPath("images/goobert-parts/mutant-hungry.webp");
 
 export enum MutantType {SLEEPLESS, DIRTY, BORED, HUNGRY}
 

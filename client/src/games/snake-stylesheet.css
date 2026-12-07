@@ -19,7 +19,7 @@ body {
 }
 .apple {
     position: absolute;
-    background-image: url("../images/games/apple.png");
+    background-image: url("../images/games/apple.webp");
     background-size: 400px 480px;
     /* background-color: red; */
     width: 50px;
@@ -33,12 +33,12 @@ body {
 
     transform-origin: center center;
 
-    /* background-image: url("../images/games/snake.png"); */
+    /* background-image: url("../images/games/snake.webp"); */
 }
 .eyes {
     position: absolute;
     z-index: 2;
-    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.webp");
 }
 .mouth {
     position: absolute;
@@ -46,7 +46,7 @@ body {
     top: 0.5em;
     z-index: 2;
 
-    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.webp");
 }
 
 #main {

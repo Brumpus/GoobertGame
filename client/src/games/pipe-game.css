@@ -29,31 +29,33 @@ body {
 .shower-goobert{
     position: relative;
     filter: drop-shadow(5px 15px 18px #070a0bc4);
+    bottom: -256px;
 }
 
 .shower-water {
     position: relative;
     opacity: 0.7;
-    z-index: 200;
+    z-index: 1000;
     height: 256px;
     width: 64px;
-    left: -32px;
-    bottom: -128px;
+    left: 30px;
+    bottom: -64px;
 }
 
 .shower-head {
     position: relative;
     width: 64px;
-    top: -32px;
-    right: -32px;
+    margin-left: 30px;
     filter: drop-shadow(5px 15px 18px #070a0bc4);
+    top: 64px;
 }
 
 .shower {
     position: relative;
+    width: 138px;
     background-image: url(../images/games/showerBackground.webp);
 }
 
 .shower-floor {
-
+    position: relative;
 }

@@ -128,10 +128,10 @@ function newGame(): GameState {
 /*=====GOOBERT APPEARANCE=====*/
 
 const imageSources = {
-    legs: assetPath("images/goobert-parts/208-tamagotchi-legs.png"),
-    body: assetPath("images/goobert-parts/208-tamagotchi-bodies.png"),
-    mouth: assetPath("images/goobert-parts/208-tamagotchi-mouths.png"),
-    eyes: assetPath("images/goobert-parts/208-tamagotchi-eyes.png")
+    legs: assetPath("images/goobert-parts/208-tamagotchi-legs.webp"),
+    body: assetPath("images/goobert-parts/208-tamagotchi-bodies.webp"),
+    mouth: assetPath("images/goobert-parts/208-tamagotchi-mouths.webp"),
+    eyes: assetPath("images/goobert-parts/208-tamagotchi-eyes.webp")
 };
 
 function drawGoobert(
@@ -578,7 +578,7 @@ export default function DungeonDash() {
                         <img
                             ref={monsterRef}
                             className="dash-monster"
-                            src={assetPath("images/dungeon-dash/monstrocity-goobert.gif")}
+                            src={assetPath("images/dungeon-dash/monstrocity-goobert.webp")}
                             alt="The pursuing monstrosity"
                             style={{ display: "none" }}
                         />

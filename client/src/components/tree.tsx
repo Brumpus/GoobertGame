@@ -25,7 +25,7 @@ const limits: Record<Feature, number> = {
     mouthType: 11
 };
 
-// Each fruit uses a 64x64 section of fruit-buttons.png.
+// Each fruit uses a 64x64 section of fruit-buttons.webp.
 // The sprite sheet contains six fruits arranged horizontally.
 const apples: {
     feature: Feature;

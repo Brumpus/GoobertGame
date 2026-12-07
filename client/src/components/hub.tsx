@@ -33,7 +33,7 @@ export default function Hub(props: any): React.JSX.Element {
                 }}
             >
                 <img
-                    src={assetPath("images/hub/bell.png")}
+                    src={assetPath("images/hub/bell.webp")}
                     alt=""
                     className="hub-bell-image"
                 />
@@ -57,7 +57,7 @@ export default function Hub(props: any): React.JSX.Element {
                 style={{ cursor: "pointer" }}
             >
                 <img
-                    src={assetPath("images/hub/gooberts_tree.png")}
+                    src={assetPath("images/hub/gooberts_tree.webp")}
                     alt="CUSTOMIZE GOOBERT"
                     className="pixelated-tree"
                     id="goobert-tree"
@@ -109,7 +109,7 @@ export default function Hub(props: any): React.JSX.Element {
 
             {/* Game Room door */}
             <div className="game-door-container">
-                <img src={assetPath("images/hub/game-door.png")} alt="GAME" id="game-door"
+                <img src={assetPath("images/hub/game-door.webp")} alt="GAME" id="game-door"
 
                 ref={doorRefs.gameRoom}
                 
@@ -124,7 +124,7 @@ export default function Hub(props: any): React.JSX.Element {
 
             {/* Shop door */}
             <div className="shop-door-container">
-                <img src={assetPath("images/hub/shop-door.png")} alt="SHOP" id="shop-door"
+                <img src={assetPath("images/hub/shop-door.webp")} alt="SHOP" id="shop-door"
 
                 ref={doorRefs.shop}
                 
@@ -139,7 +139,7 @@ export default function Hub(props: any): React.JSX.Element {
 
             {/* Return to main menu door */}
             <div className="leave-door-container">
-                <img src={assetPath("images/hub/leave-door.png")} alt="LEAVE" id="leave-door"
+                <img src={assetPath("images/hub/leave-door.webp")} alt="LEAVE" id="leave-door"
 
                 ref={doorRefs.menu}
 

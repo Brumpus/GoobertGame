@@ -344,13 +344,13 @@ export default function Pipelined() {
                 <img src="../images/games/showerHead.webp" alt="" className="shower-head"/>
                 {gameWon ? (
                     <img src="../images/games/WaterAnim.webp" alt="" className="shower-water"/>
-                ) : (
+                    ) : (
                     <img src="../images/games/WaterAnim.webp" alt="" className="shower-water" style={{
                         opacity: 0.0,
                     }}/>
-                )
+                    )
                 
-            }
+                }
                 <GoobertElement 
                     {...gameGoobert!}
                     isUi={true}
