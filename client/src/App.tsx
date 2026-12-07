@@ -9,11 +9,13 @@ import GoobertElement, { type Goobert } from "./Goobert";
 import UIGoobertCard from "./components/ui-script";
 
 import { BrowserRouter, useNavigate, useLocation } from "react-router";
-import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic, minigameMusic } from "./components/audio";
+import { indexMusic, hubMusic, dungeonDashMusic, graveyardWind, clubGoobertMusic, minigameMusic, pipegameMusic, goobertLullaby, shopMusic } from "./components/audio";
 import PageController from "./PageController";
 import useGooberts, { GoobertProvider } from "./GoobertContext";
 import { assetPath } from "./assetPath";
 import useServer, { ServerProvider } from "./ServerContext";
+import Bedroom from "./components/bedroom";
+import Shop from "./components/shop";
 
 export type Room = {
 	room: React.JSX.Element
@@ -98,7 +100,13 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 							? clubGoobertMusic
 							: isMinigame
 								? minigameMusic
-								: hubMusic;
+									: location.pathname === rooms.pipeGame
+									? pipegameMusic
+										:location.pathname === rooms.bedroom
+										? goobertLullaby
+											:location.pathname === rooms.shop
+											?shopMusic
+												:hubMusic;
 
 			// Stop all music except the selected track.
 			[
@@ -107,7 +115,10 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 				dungeonDashMusic,
 				graveyardWind,
 				clubGoobertMusic,
-				minigameMusic
+				minigameMusic,
+				pipegameMusic,
+				goobertLullaby,
+				shopMusic
 			].forEach(track => {
 				if (track !== selectedMusic) {
 					track.stop();
@@ -134,7 +145,10 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 			dungeonDashMusic.playing() ||
 			graveyardWind.playing() ||
 			clubGoobertMusic.playing() ||
-			minigameMusic.playing()
+			minigameMusic.playing() ||
+			pipegameMusic.playing()||
+			goobertLullaby.playing()||
+			shopMusic.playing()
 		) {
 			playRoomMusic();
 		}

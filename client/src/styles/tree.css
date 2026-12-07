@@ -17,7 +17,7 @@
     top: 0;
     transform: translateX(-50%);
 
-    background-image: url("../images/tree/tree-background.png");
+    background-image: url("../images/tree/tree-background.webp");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -47,19 +47,19 @@
 }
 
 .tree-legs {
-    background-image: url("../images/goobert-parts/208-tamagotchi-legs.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-legs.webp");
 }
 
 .tree-body {
-    background-image: url("../images/goobert-parts/208-tamagotchi-bodies.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-bodies.webp");
 }
 
 .tree-mouth {
-    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.webp");
 }
 
 .tree-eyes {
-    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.webp");
 }
 
 /* ==== CUSTOMIZATION FRUITS ==== */
@@ -82,14 +82,14 @@
     pointer-events: auto;
 }
 
-/* Display individual fruits from fruit-buttons.png */
+/* Display individual fruits from fruit-buttons.webp */
 .tree-fruit-sprite {
     display: block;
     width: 100%;
     height: 100%;
 
     /* Six 64x64 fruits arranged horizontally */
-    background-image: url("../images/tree/fruit-buttons.png");
+    background-image: url("../images/tree/fruit-buttons.webp");
     background-repeat: no-repeat;
     background-size: 600% 100%;
 
@@ -403,7 +403,7 @@
     width: 100%;
     height: 100%;
 
-    background-image: url("../images/tree/randomize-button.png");
+    background-image: url("../images/tree/randomize-button.webp");
     background-repeat: no-repeat;
     background-size: 600% 100%;
 
@@ -436,7 +436,7 @@
     width: 100%;
     height: 100%;
 
-    background-image: url("../images/tree/save-button.png");
+    background-image: url("../images/tree/save-button.webp");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;

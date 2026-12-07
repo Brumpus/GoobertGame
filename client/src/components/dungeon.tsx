@@ -77,7 +77,7 @@ export default function Dungeon() {
                             onClick={openSelector}
                         >
                             <img
-                                src={assetPath("images/dungeon-dash/dungeon-dash-machine.png")}
+                                src={assetPath("images/dungeon-dash/dungeon-dash-machine.webp")}
                                 alt="Dungeon Dash arcade machine"
                             />
                         </button>

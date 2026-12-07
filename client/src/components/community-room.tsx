@@ -108,7 +108,7 @@ function Chat() {
     
     return (
         <div className="chat">
-                <button className="btn btn-danger message-btn" id="chat-button" type="button" onClick={handleToggle}>
+                <button className={`btn ${isVisible ? 'btn-danger': 'btn-warning'} message-btn`} id="chat-button" type="button" onClick={handleToggle}>
                     {isVisible ? 'Hide Chat' : 'Open Chat'}
                 </button>
 
@@ -123,9 +123,7 @@ function Chat() {
                                 value={text}
                                 onChange={(e) => setText(e.target.value)}
                                 placeholder="  Say something!"
-                                onKeyDown={() => {
-                                    handleKeyDown
-                                }}
+                                onKeyDown={handleKeyDown}
                             /> 
                             <button 
                                 type="submit" 
@@ -134,16 +132,6 @@ function Chat() {
                                 onClick={handleSendMessage}>
                                     <i className="bi bi-send-fill"></i>
                                 </button>
-                        </div>
-                        <div 
-                            className="messages"
-                            ref={messagesRef}
-                        >
-                            {messages.map((msg, i) => (
-                                <div key={i} className="row">
-                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
-                                </div>
-                            ))}
                         </div>
                     </div>
                 )}

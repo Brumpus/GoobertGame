@@ -124,7 +124,7 @@ export default function MainMenu(): React.JSX.Element {
                         <div className="row">
                             <div className="col text-center">
                                 <img
-                                    src="images/index/Gooberts_Logo_text.gif"
+                                    src="images/index/Gooberts_Logo_text.webp"
                                     alt="Gooberts"
                                     id="game-title"
                                     className="img-fluid"

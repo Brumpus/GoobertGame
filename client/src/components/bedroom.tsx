@@ -74,7 +74,7 @@ export default function Bedroom() {
                         title="Click Here to sleep!"
                     >
                         <img 
-                            src="images/bedroom/GoobBedWeb.png" 
+                            src="images/bedroom/GoobBedWeb.webp" 
                             alt="" 
                         />
                     </button>
@@ -85,7 +85,7 @@ export default function Bedroom() {
                         title="Click Here to sleep!"
                     >
                         <img 
-                            src="images/bedroom/GoobBedWeb.png" 
+                            src="images/bedroom/GoobBedWeb.webp" 
                             alt="" 
                         />
                     </button>
@@ -96,7 +96,7 @@ export default function Bedroom() {
                         title="Click Here to sleep!"
                     >
                         <img 
-                            src="images/bedroom/GoobBedWeb.png" 
+                            src="images/bedroom/GoobBedWeb.webp" 
                             alt="" 
                         />
                     </button>
@@ -107,7 +107,7 @@ export default function Bedroom() {
                         title="Click Here to sleep!"
                     >
                         <img 
-                            src="images/bedroom/GoobBedWeb.png" 
+                            src="images/bedroom/GoobBedWeb.webp" 
                             alt="" 
                         />
                     </button>

@@ -27,7 +27,7 @@
 }
 
 #card-frame-back, #card-frame-front {
-    background-image: url(../images/ui/ui-frame.png);
+    background-image: url(../images/ui/ui-frame.webp);
     position: absolute;
     top: 0;
     left: 0;
@@ -67,25 +67,25 @@ desired sprite in the sheet (-64px for each spot moved).
 Z-index refers to the order in which they're layered on top
 of each other.*/
 #ui-goobert-legs {
-    background-image: url(../images/goobert-parts/208-tamagotchi-legs.png);
+    background-image: url(../images/goobert-parts/208-tamagotchi-legs.webp);
     background-position-x: 0px;
     background-position-y: 0px;
     z-index: 1;
 }
 #ui-goobert-body {
-    background-image: url(../images/goobert-parts/208-tamagotchi-bodies.png);
+    background-image: url(../images/goobert-parts/208-tamagotchi-bodies.webp);
     background-position-x: 0px;
     background-position-y: 0px;
     z-index: 2;
 }
 #ui-goobert-mouth {
-    background-image: url(../images/goobert-parts/208-tamagotchi-mouths.png);
+    background-image: url(../images/goobert-parts/208-tamagotchi-mouths.webp);
     background-position-x: 0px;
     background-position-y: 0px;
     z-index: 3;
 }
 #ui-goobert-eyes {
-    background-image: url(../images/goobert-parts/208-tamagotchi-eyes.png);
+    background-image: url(../images/goobert-parts/208-tamagotchi-eyes.webp);
     background-position-x: 0px;
     background-position-y: 0px;
     z-index: 4;
@@ -111,7 +111,7 @@ of each other.*/
     left: 1.65em;
     width: 46px;
     height: 11px;
-    background-image: url(../images/ui/ui-bars.png);
+    background-image: url(../images/ui/ui-bars.webp);
     image-rendering: crisp-edges;
 }
 
@@ -151,7 +151,7 @@ of each other.*/
     left: 0.55em;
     width: 11px;
     height: 11px;
-    background-image: url(../images/ui/UI-Icons.png);
+    background-image: url(../images/ui/UI-Icons.webp);
     image-rendering: crisp-edges;
 }
 
@@ -179,7 +179,7 @@ of each other.*/
     top: 0;
     width: 15px;
     height: 15px;
-    background-image: url(../images/ui/ui-x-button.png);
+    background-image: url(../images/ui/ui-x-button.webp);
     background-position-x: 0px;
     image-rendering: crisp-edges;
     cursor: pointer;

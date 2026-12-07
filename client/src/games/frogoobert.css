@@ -121,10 +121,10 @@
     image-rendering: pixelated;
     background-repeat: no-repeat;
 }
-.frogoobert-legs { background-image: url("../images/goobert-parts/208-tamagotchi-legs.png"); }
-.frogoobert-body { background-image: url("../images/goobert-parts/208-tamagotchi-bodies.png"); }
-.frogoobert-mouth { background-image: url("../images/goobert-parts/208-tamagotchi-mouths.png"); }
-.frogoobert-eyes { background-image: url("../images/goobert-parts/208-tamagotchi-eyes.png"); }
+.frogoobert-legs { background-image: url("../images/goobert-parts/208-tamagotchi-legs.webp"); }
+.frogoobert-body { background-image: url("../images/goobert-parts/208-tamagotchi-bodies.webp"); }
+.frogoobert-mouth { background-image: url("../images/goobert-parts/208-tamagotchi-mouths.webp"); }
+.frogoobert-eyes { background-image: url("../images/goobert-parts/208-tamagotchi-eyes.webp"); }
 
 /* ==== GAME OVER ==== */
 .frogoobert-gameover {

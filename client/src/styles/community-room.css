@@ -2,6 +2,7 @@
     background-image: url(../images/backgrounds/ClubGoobert.webp);
     image-rendering: pixelated;
     background-position: bottom;
+    background-size: cover;
 }
 
 .message-btn{
@@ -58,6 +59,7 @@
 
 .message-row {
     position: relative;
+    border-bottom: 1px solid rgba(31, 28, 28, 0.616);
     overflow-wrap: anywhere;
     left: 10px;
 }
