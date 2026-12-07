@@ -5,6 +5,7 @@ import { arrived, randomTarget, step, type Bounds, type Point } from "./GoobertA
 import { MutantType } from "./Mutant";
 import { catchGoobert, chooseGoobert, findGoobert, getMutantSpeed } from "./MutantAI";
 import { sendKill, stringifyAccessories, stringifyAppearance, updateGoobert, updateGoobertProperty, type DisplayGoobertData } from "./saveLoadGoobert";
+import { calculateStatDrain, saveLastActive } from "./OfflineProgress";
 
 export type GameState = {
     gooberts: Goobert[],
@@ -67,24 +68,36 @@ function getMutationType(goobert: Goobert): MutantType {
 }
 
 const drainGooberts = (pid: string | undefined) => {
+    const saveRequests: Promise<boolean>[] = [];
     newGooberts = newGooberts.map(goobert => {
         if (goobert.isMutant || goobert.room == rooms.community) { // Do not drain community room gooberts
             return goobert;
         }
-        
+
+        // Convertinfg the existing drain interval from frames to milliseconds.
+        const elapsedMs = (DRAIN_TIME / FPS) * 1000;
+
+        // Calculate stat loss using our seven day depletion rate.
+        // By doing this it keeps the onlien and offline depletion consistent.
+        const drain = calculateStatDrain(elapsedMs);
+
+        // Decrease each stat while preventing negative values.
+        // The online statss can still reach 0, allowing normal mutations.
         const updated = {
             ...goobert,
-            fullness: Math.max(0, goobert.fullness - Math.floor(Math.random() * 3)),
-            awakeness: Math.max(0, goobert.awakeness - Math.floor(Math.random() * 3)),
-            cleanliness: Math.max(0, goobert.cleanliness - Math.floor(Math.random() * 3)),
-            entertainment: Math.max(0, goobert.entertainment - Math.floor(Math.random() * 3))
+            fullness: Math.max(0, goobert.fullness - drain),
+            awakeness: Math.max(0, goobert.awakeness - drain),
+            cleanliness: Math.max(0, goobert.cleanliness - drain),
+            entertainment: Math.max(0, goobert.entertainment - drain)
         };
         const saveSlot = localStorage.getItem("currentSlot");
         if(saveSlot && pid) {
-            updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "fullness", goobert.fullness);
-            updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "awakeness", goobert.awakeness);
-            updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "entertainment", goobert.entertainment);
-            updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "cleanliness", goobert.cleanliness);
+            saveRequests.push(
+                updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "fullness", updated.fullness),
+                updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "awakeness", updated.awakeness),
+                updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "entertainment", updated.entertainment),
+                updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "cleanliness", updated.cleanliness)
+            );
         }
         
         const depleted = (
@@ -103,7 +116,9 @@ const drainGooberts = (pid: string | undefined) => {
             
             const saveSlot = localStorage.getItem("currentSlot");
             if(saveSlot && pid) {
-                updateGoobert(pid, parseInt(saveSlot), newGoobert);
+                saveRequests.push(
+                    updateGoobert(pid, parseInt(saveSlot), newGoobert)
+                );
             }
 
             return newGoobert;
@@ -111,6 +126,16 @@ const drainGooberts = (pid: string | undefined) => {
         
         return updated;
     });
+
+    const saveSlot = localStorage.getItem("currentSlot");
+    if (pid && saveSlot && saveRequests.length > 0) {
+        Promise.all(saveRequests).then(results => {
+            const allSaved = results.every(results => results === true);
+            if (allSaved) {
+                saveLastActive(pid, parseInt(saveSlot));
+            }
+        });
+    }
 }
 // ====== GOOBERT EMOTIONS ======
 // EYE EMOTIONS:

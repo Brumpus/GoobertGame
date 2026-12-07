@@ -292,7 +292,7 @@ export async function sendKill(pid: string, saveSlot: number, goobert: Goobert) 
   }
 }
 export async function updateGoobertProperty(pid: string, saveSlot: number, goobertId: string, stat: string, value: number | string) {
-    if(!validProperties.includes(stat)) return;
+    if(!validProperties.includes(stat)) return false;
     const data = {
       goobertId: goobertId,
       stat: stat,
@@ -312,8 +312,11 @@ export async function updateGoobertProperty(pid: string, saveSlot: number, goobe
       body: json
     });
 
+    return true;
+
   } catch(error) {
     console.log(error);
+    return false;
   }
 }
 export async function updateGoobert(pid: string, saveSlot: number, goobert: Goobert) {
@@ -332,8 +335,13 @@ export async function updateGoobert(pid: string, saveSlot: number, goobert: Goob
       body: json
     });
 
+    // Lets the caller know that the server accepted the update.
+    return true;
+
   } catch(error) {
     console.log(error);
+    // Reports a failed request so it doesnt reset the activity timestamp after an unsuccessful save.
+    return false;
   }
 }
 export const saveAccessories = async (pid: string, saveSlot: number, goobert: Goobert) => {

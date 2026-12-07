@@ -6,6 +6,7 @@ import { deleteGoobert, deleteGraveyard, getState, getUserByPid, saveAccessories
 import { goobertDeathRattle } from "./components/audio";
 import useServer, { encodeDisplayGoobert } from "./ServerContext";
 import { type GameState, globalTick } from "./globalTick";
+import { applyOfflineProgress, getElapsedTime, saveLastActive } from "./OfflineProgress";
 
 export type GoobertAppearance = {
     bodyType: number;
@@ -353,6 +354,11 @@ export function GoobertProvider({ children }: any) {
             return;
         }
 
+        // Get the ampount of time since the player last played.
+        // Each of the player and save slot has its own saved timeastamp.
+        // If no timestamp exists, no offline depletion is applied.
+        const elapsedMs = pid ? getElapsedTime(pid, saveSlot) : 0;
+
         let newGooberts = data.gooberts.map(goobert => {
             let newGoobert: Goobert = renderGoobert(goobert.name, goobert.room);
             // Populate saved properties
@@ -364,6 +370,11 @@ export function GoobertProvider({ children }: any) {
             newGoobert.isMutant = 
                 newGoobert.fullness <= 0 || newGoobert.awakeness <= 0 || newGoobert.cleanliness <= 0 || newGoobert.entertainment <= 0;
 
+                // Apply stat depletion from time spent offline.
+                // This skips mutants and Gooberts in the community room.
+                // Normal Goobs wont drop below 1 from offline depletion.
+                newGoobert = applyOfflineProgress(newGoobert, elapsedMs);
+
             if(newGoobert.room == rooms.community) {
                 sendMessage("update-goobert", encodeDisplayGoobert(newGoobert));
             }
@@ -371,6 +382,35 @@ export function GoobertProvider({ children }: any) {
             return newGoobert;
         });
         
+        // Save the updates stat before displaying the loaded Gooberts.
+        if (pid) {
+            let allSaved = true;
+
+            // Only dave Gooberts affect by offiline deleption.
+            if (elapsedMs > 0) {
+                for (const goobert of newGooberts) {
+
+                    // Mutant and community Gooberts were not depleted.
+                    if (goobert.isMutant || goobert.room === rooms.community) {
+                        continue;
+                    }
+
+                    // Waitng for the server to finish saving each Goobert.
+                    const saved = await updateGoobert(pid, saveSlot, goobert);
+
+                    if (!saved) {
+                        allSaved = false;
+                    }
+                }
+            }
+
+            // Reset the timestamp only IF all the save requests succeeded.
+            if (allSaved) {
+                saveLastActive(pid, saveSlot);
+            }
+        }
+
+
         gameData.current.gooberts = newGooberts;
         setGooberts(newGooberts);
         if(data.deadGooberts) {
@@ -393,6 +433,10 @@ export function GoobertProvider({ children }: any) {
         if(!pid)
             pid = localStorage.getItem("pid") ?? "";
         if(pid.length > 0) {
+
+            // Resets the activity timestamp when starting a new game.
+            // Prevents old offline time from affecting the new Gooberts.
+            saveLastActive(pid, slot);
             const s = (await getUserByPid(pid))?.initialized;
             if(s) {
                 const initialized = s.substring(0, slot - 1) + "1" + s.substring(slot);
