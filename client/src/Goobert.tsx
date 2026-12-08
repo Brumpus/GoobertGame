@@ -544,9 +544,13 @@ export default function Goobert(props: Goobert): React.JSX.Element {
             onPointerCancel={handlePointerCancel}
         >
             {!props.isUi && !props.isMutant && (
-                <ThoughtBubble />
+                <ThoughtBubble 
+                    fullness={props.fullness}
+                    awakeness={props.awakeness}
+                    entertainment={props.entertainment}
+                    cleanliness={props.cleanliness}/>
             )}
-            
+
             {(!props.isUi || props.styleGoobert) && <AccessoriesBack
                 hatType={props.hatType ?? 0}
                 hatStyle={props.hatStyle ?? 0}
