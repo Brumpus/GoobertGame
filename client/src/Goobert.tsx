@@ -364,6 +364,7 @@ export default function Goobert(props: Goobert): React.JSX.Element {
     * pointer moves outside the Goobert's sprite.
     */
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+        if(props.isUi) return;
         if (props.sleeping > 0) {
             // Play the appropriate sound when waking a Goobert.
             if (props.isMutant) {
@@ -535,7 +536,8 @@ export default function Goobert(props: Goobert): React.JSX.Element {
             style={{
                 left: `${position.current.x}px`,
                 top: `${position.current.y}px`,
-                touchAction: "none"
+                touchAction: "none",
+                position: props.isUi ? "relative" : "absolute"
             }}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
