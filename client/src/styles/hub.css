@@ -21,7 +21,7 @@ img {
 /* ====BACKGROUND POSITIONING ====*/
 /* Forest Background fills entire browser */
 .hub {
-    background-image: url("../images/hub/gooberts_forest_background.jpg");
+    background-image: url("../images/hub/gooberts_forest_background.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -315,19 +315,28 @@ img {
 
 /* ==== GOOBERT SPRITE SHEETS ==== */
 #goobert-legs {
-    background-image: url("../images/goobert-parts/208-tamagotchi-legs.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-legs.webp");
 }
 
 #goobert-body {
-    background-image: url("../images/goobert-parts/208-tamagotchi-bodies.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-bodies.webp");
 }
 
 #goobert-mouth {
-    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.webp");
 }
 
 #goobert-eyes {
-    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.webp");
+}
+
+/* ===== GOOBERT WRAPPER ===== */
+.goobert-wrapper {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    overflow: visible;
+    z-index: 4;
 }
 
 /* ==== GOOBERT CONTAINER ==== */
@@ -344,8 +353,11 @@ img {
 }
 .goobert {
     position: absolute;
+    width: 64px;
+    height: 64px;
     z-index: 4;
     display: grid;
+    overflow: visible;
 }
 .accessory-front-container, .accessory-back-container {
     grid-row: 1;
@@ -424,4 +436,82 @@ img {
         width: 56px;
         height: 56px;
     }
+}
+
+/*=====HAMBURGER MENU=====*/
+.hub .burger-close-button, .hub .burger-open-button {
+    top: 20px;
+}
+.hub .burger-profile-button {
+    top: 70px;
+}
+.hub .burger-call-button {
+    top: 120px;
+}
+.hub .burger-club-button {
+    top: 170px;
+}
+.hub .burger-graveyard-button {
+    top: 220px;
+}
+.hub .burger-exit-button {
+    top: 270px;
+}
+
+.hub .hamburger-menu-container button {
+    position: absolute;
+    left: 80px;
+    z-index: 10;
+
+    display: flex;
+    align-items: left;
+    justify-content: left;
+
+    width: 200px;
+    height: 76px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    cursor: pointer;
+}
+.hub .hamburger-menu-container button img {
+    width: 130px;
+    height: 15px;
+    scale: 2;
+    image-rendering: pixelated;
+
+    background-image: url("../images/hub/hamburger-menu-options.webp");
+}
+.hub .burger-close-button img {
+    background-position-x: -130px;
+}
+.hub .burger-profile-button img {
+    background-position-x: -260px;
+}
+.hub .burger-call-button img {
+    background-position-x: -390px;
+}
+.hub .burger-club-button img {
+    background-position-x: -520px;
+}
+.hub .burger-graveyard-button img {
+    background-position-x: -650px;
+}
+.hub .burger-exit-button img {
+    background-position-x: -780px;
+}
+
+.hub .burger-background {
+    scale: 2;
+    position: absolute;
+    
+    top: 85px;
+    left: 45px;
+    z-index: 10;
 }

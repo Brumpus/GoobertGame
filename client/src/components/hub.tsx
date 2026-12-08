@@ -13,6 +13,7 @@ and navigate to different rooms.
 */
 export default function Hub(props: any): React.JSX.Element {
     let { doorRefs, summonGoobertsToHub } = useGooberts();
+    let [ hamburgerToggle, setBurger ] = useState(false);
 
     // Controls whether the exit confirmation popup is visible.
     const [showExitConfirmation, setShowExitConfirmation] = useState(false);
@@ -20,6 +21,97 @@ export default function Hub(props: any): React.JSX.Element {
 
     return (
         <main id="main" className="hub">
+            
+            {/*=====HAMBURGER MENU===== */}
+            <div className="hamburger-menu-container">
+                {(hamburgerToggle) ? (
+                    <div className="open-burger-menu">
+                        <img 
+                        className="burger-background"
+                        src={assetPath("images/hub/hamburger-outline.webp")}/>
+                    <button
+                        type="button"
+                        className="burger-close-button"
+                        onClick={() => {
+                            setBurger(false);
+                            console.log("Closed Burger Menu");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-profile-button"
+                        onClick={() => {
+                            console.log("Opened Profile");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-call-button"
+                        onClick={() => {
+                            bellRingSound.play();
+                            summonGoobertsToHub();
+                            console.log("Called All Gooberts");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-club-button"
+                        onClick={() => {
+                            console.log("Went to the Clurb");
+                            load(rooms.community);
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-graveyard-button"
+                        onClick={() => {
+                            console.log("Went to the Graveyard");
+                            load(rooms.graveyard);
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="burger-exit-button"
+                        onClick={() => {
+                            console.log("Exited the game");
+                            load(rooms.menu);
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                    </button>
+
+                    </div>
+                ) : (
+                    <button
+                        type="button"
+                        className="burger-open-button"
+                        onClick={() => {
+                            setBurger(true);
+                            console.log("Opened Burger Menu");
+                        }}>
+                        <img
+                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+
+                    </button>
+                )}
+
+            </div>
+
 
             {/*=====SUMMONING BELL=====*/}
             <button
@@ -33,7 +125,7 @@ export default function Hub(props: any): React.JSX.Element {
                 }}
             >
                 <img
-                    src={assetPath("images/hub/bell.png")}
+                    src={assetPath("images/hub/bell.webp")}
                     alt=""
                     className="hub-bell-image"
                 />
@@ -57,7 +149,7 @@ export default function Hub(props: any): React.JSX.Element {
                 style={{ cursor: "pointer" }}
             >
                 <img
-                    src={assetPath("images/hub/gooberts_tree.png")}
+                    src={assetPath("images/hub/gooberts_tree.webp")}
                     alt="CUSTOMIZE GOOBERT"
                     className="pixelated-tree"
                     id="goobert-tree"
@@ -109,7 +201,7 @@ export default function Hub(props: any): React.JSX.Element {
 
             {/* Game Room door */}
             <div className="game-door-container">
-                <img src={assetPath("images/hub/game-door.png")} alt="GAME" id="game-door"
+                <img src={assetPath("images/hub/game-door.webp")} alt="GAME" id="game-door"
 
                 ref={doorRefs.gameRoom}
                 
@@ -124,7 +216,7 @@ export default function Hub(props: any): React.JSX.Element {
 
             {/* Shop door */}
             <div className="shop-door-container">
-                <img src={assetPath("images/hub/shop-door.png")} alt="SHOP" id="shop-door"
+                <img src={assetPath("images/hub/shop-door.webp")} alt="SHOP" id="shop-door"
 
                 ref={doorRefs.shop}
                 
@@ -139,7 +231,7 @@ export default function Hub(props: any): React.JSX.Element {
 
             {/* Return to main menu door */}
             <div className="leave-door-container">
-                <img src={assetPath("images/hub/leave-door.png")} alt="LEAVE" id="leave-door"
+                <img src={assetPath("images/hub/leave-door.webp")} alt="LEAVE" id="leave-door"
 
                 ref={doorRefs.menu}
 

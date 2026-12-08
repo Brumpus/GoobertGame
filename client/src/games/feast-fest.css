@@ -43,7 +43,7 @@
     height: 32px;
 
     /* Elena's food and trash sprite sheet */
-    background-image: url("../images/games/food-and-trash.png");
+    background-image: url("../images/games/food-and-trash.webp");
 
     /* 6 columns x 4 rows, each sprite is 32x32 */
     background-size: 192px 128px;

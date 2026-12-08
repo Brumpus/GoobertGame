@@ -47,7 +47,7 @@ export default function GameRoom() {
             {/* Game Room Logo */}
             <div className="game-room-logo-wrap">
                 <img
-                    src="images/game-room/game-room-logo.png"
+                    src="images/game-room/game-room-logo.webp"
                     alt="Game Room"
                     className="game-room-logo"
                 />
@@ -79,7 +79,7 @@ export default function GameRoom() {
                     }}
                 >
                     <img
-                        src="images/game-room/snake-machine.png"
+                        src="images/game-room/snake-machine.webp"
                         alt="Play Snake"
                     />
                 </button>
@@ -106,7 +106,7 @@ export default function GameRoom() {
                     }}
                 >
                     <img
-                        src="images/game-room/flappy-goobert-machine.png"
+                        src="images/game-room/flappy-goobert-machine.webp"
                         alt="Play Flappy Goobert"
                     />
                 </button>
@@ -132,7 +132,7 @@ export default function GameRoom() {
                     }}
                 >
                     <img
-                        src="images/game-room/frogoobert-machine.png"
+                        src="images/game-room/frogoobert-machine.webp"
                         alt="Play Frogoobert"
                     />
                 </button>
@@ -158,7 +158,7 @@ export default function GameRoom() {
                     }}
                 >
                     <img
-                        src="images/game-room/pipelined-machine.png"
+                        src="images/game-room/pipelined-machine.webp"
                         alt="Pipelined - Coming Soon"
                     />
                 </button>
@@ -184,7 +184,7 @@ export default function GameRoom() {
                     }}
                 >
                     <img
-                        src="images/game-room/feast-fest-machine.png"
+                        src="images/game-room/feast-fest-machine.webp"
                         alt="Play Feast Fest"
                     />
                 </button>

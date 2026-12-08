@@ -82,7 +82,7 @@ export default function UIGoobertCard({goobert, onUiClose}: UIProps): React.JSX.
             onPointerMove={handleMouseOver}
             onPointerUp={handleMouseEnd}
         >
-            <img id="card-frame-back" src="images/goobert-parts/Transparent-BG.png" />
+            <img id="card-frame-back" src="images/goobert-parts/Transparent-BG.webp" />
             <GoobertElement
                 {...goobert}
                 isUi={true}
@@ -96,22 +96,22 @@ export default function UIGoobertCard({goobert, onUiClose}: UIProps): React.JSX.
             </div>
 
             <div className="ui-statbar-container">
-                <img id="ui-statbar-fullness" style={{width:statBarWidth * (goobert.fullness / 100)}} src="images/goobert-parts/Transparent-BG.png"/>
-                <img id="ui-statbar-awakeness" style={{width:statBarWidth * (goobert.awakeness / 100)}} src="images/goobert-parts/Transparent-BG.png"/>
-                <img id="ui-statbar-entertainment" style={{width:statBarWidth * (goobert.entertainment / 100)}} src="images/goobert-parts/Transparent-BG.png"/>
-                <img id="ui-statbar-cleanliness" style={{width:statBarWidth * (goobert.cleanliness / 100)}} src="images/goobert-parts/Transparent-BG.png"/>
+                <img id="ui-statbar-fullness" style={{width:statBarWidth * (goobert.fullness / 100)}} src="images/goobert-parts/Transparent-BG.webp"/>
+                <img id="ui-statbar-awakeness" style={{width:statBarWidth * (goobert.awakeness / 100)}} src="images/goobert-parts/Transparent-BG.webp"/>
+                <img id="ui-statbar-entertainment" style={{width:statBarWidth * (goobert.entertainment / 100)}} src="images/goobert-parts/Transparent-BG.webp"/>
+                <img id="ui-statbar-cleanliness" style={{width:statBarWidth * (goobert.cleanliness / 100)}} src="images/goobert-parts/Transparent-BG.webp"/>
             </div>
             
-            <img id="card-frame-front" src="images/goobert-parts/Transparent-BG.png" />
+            <img id="card-frame-front" src="images/goobert-parts/Transparent-BG.webp" />
             
             <div className="ui-icon-container">
-                <img id="ui-icon-fullness" src="images/goobert-parts/Transparent-BG.png"/>
-                <img id="ui-icon-awakeness" src="images/goobert-parts/Transparent-BG.png"/>
-                <img id="ui-icon-entertainment" src="images/goobert-parts/Transparent-BG.png"/>
-                <img id="ui-icon-cleanliness" src="images/goobert-parts/Transparent-BG.png"/>
+                <img id="ui-icon-fullness" src="images/goobert-parts/Transparent-BG.webp"/>
+                <img id="ui-icon-awakeness" src="images/goobert-parts/Transparent-BG.webp"/>
+                <img id="ui-icon-entertainment" src="images/goobert-parts/Transparent-BG.webp"/>
+                <img id="ui-icon-cleanliness" src="images/goobert-parts/Transparent-BG.webp"/>
             </div>
             
-            <img id="ui-card-xbutton" src="images/goobert-parts/Transparent-BG.png" onClick={onUiClose} />
+            <img id="ui-card-xbutton" src="images/goobert-parts/Transparent-BG.webp" onClick={onUiClose} />
             
             <div className="ui-goobert-name">
                 {goobert.name}

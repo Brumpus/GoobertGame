@@ -1,6 +1,6 @@
 .graveyard {
     min-height: 100vh;
-    background-image: linear-gradient(180deg, rgba(12, 12, 26, 0.05), rgba(10, 15, 16, 0.35)), url("../images/hub/gooberts_forest_background.jpg");
+    background-image: linear-gradient(180deg, rgba(12, 12, 26, 0.05), rgba(10, 15, 16, 0.35)), url("../images/hub/gooberts_forest_background.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

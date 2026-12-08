@@ -9,7 +9,7 @@ import "../styles/community-room.css"
 import { eyeEmotions } from "../globalTick";
 
 export interface Message {
-    // id: string;
+    user: string;
     text: string;
     timestamp: string;
 }
@@ -50,6 +50,23 @@ export default function CommunityRoom(props: any) {
     );
 }
 
+function Message() {
+    const {sendMessage, messages} = useServer();
+
+    return(
+        <div className="messages">
+            {messages.map((msg, i) => (
+                <div key={i} className="row message-row">
+                        
+                    <div className="message col-10"> <span className="chat-user-name">{msg.user}:
+                        </span>&nbsp;{msg.text}</div>
+                    <div className="message-time col-2">{msg.timestamp}</div>
+                </div>
+            ))}
+        </div>
+    )
+}
+
 function Chat() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [text, setText] = useState<string>('');
@@ -61,25 +78,15 @@ function Chat() {
         setIsVisible((prev) => !prev);
     };
 
-    
-
-    const messagesEndRef = useRef<HTMLDivElement | null>(null);
-
-    // Auto-scroll to the latest message
-    useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages]);
-
     const handleSendMessage = () => {
-        console.log("Sending message");
         if (!text.trim()) return;
 
         const newMessage: Message = {
-            // id: Date.now().toString(),
+            user: 'User',
             text: text.trim(),
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' , second: '2-digit'}),
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit'}),
         };
-        sendMessage("chat", newMessage); //ADD SERVER STUFF PARSEMESSAGE AND SERVERCONTEXT GOTTA SEND THE MESSAGE TO ALL USERS!!!
+        sendMessage("chat", newMessage); 
 
         
         setText('');
@@ -101,13 +108,14 @@ function Chat() {
     
     return (
         <div className="chat">
-                <button className="btn btn-danger message-btn" id="chat-button" type="button" onClick={handleToggle}>
+                <button className={`btn ${isVisible ? 'btn-danger': 'btn-warning'} message-btn`} id="chat-button" type="button" onClick={handleToggle}>
                     {isVisible ? 'Hide Chat' : 'Open Chat'}
                 </button>
 
                 {/* 3. Conditionally render the textbox */}
                 {isVisible && (
                     <div>
+                        <Message />
                         <div className="messenger input-group">
                             <input
                                 className="chat-messager"
@@ -124,16 +132,6 @@ function Chat() {
                                 onClick={handleSendMessage}>
                                     <i className="bi bi-send-fill"></i>
                                 </button>
-                        </div>
-                        <div 
-                            className="messages"
-                            ref={messagesRef}
-                        >
-                            {messages.map((msg, i) => (
-                                <div key={i} className="row">
-                                    <div className="message col-9">&nbsp;{msg.text} <span className="col-1"></span> <span className="message-time col-2">{msg.timestamp}</span></div>
-                                </div>
-                            ))}
                         </div>
                     </div>
                 )}

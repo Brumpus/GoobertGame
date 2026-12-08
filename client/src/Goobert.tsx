@@ -15,14 +15,15 @@ import { rooms } from "./App";
 import { getMutantAsset, MutantType } from "./Mutant";
 import { assetPath } from "./assetPath";
 
+import ThoughtBubble from "./components/thought-bubble";
 import { AccessoriesBack, AccessoriesFront } from "./Accessories";
 import useServer, { encodeDisplayGoobert } from "./ServerContext";
 import { handleEmotion } from "./globalTick";
 
-const BODY_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-bodies.png");
-const LEG_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-legs.png");
-const EYES_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-eyes.png");
-const MOUTH_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-mouths.png");
+const BODY_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-bodies.webp");
+const LEG_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-legs.webp");
+const EYES_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-eyes.webp");
+const MOUTH_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-mouths.webp");
 
 
 export const SPRITE_SIZE = 64;
@@ -544,6 +545,14 @@ export default function Goobert(props: Goobert): React.JSX.Element {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerCancel}
         >
+            {!props.isUi && !props.isMutant && (
+                <ThoughtBubble 
+                    fullness={props.fullness}
+                    awakeness={props.awakeness}
+                    entertainment={props.entertainment}
+                    cleanliness={props.cleanliness}/>
+            )}
+
             {(!props.isUi || props.styleGoobert) && <AccessoriesBack
                 hatType={props.hatType ?? 0}
                 hatStyle={props.hatStyle ?? 0}

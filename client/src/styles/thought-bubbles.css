@@ -1,0 +1,54 @@
+/* ===== GOOBERT THOUGHT BUBBLES ===== */
+
+.thought-bubble {
+    position: absolute;
+    bottom: 80px;
+    left: 32px;
+    transform: translateX(-50%);
+
+    /* MAIN THOUGHT BUBBLE */
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 8px 12px;
+
+    font-size: 12px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+
+    width: max-content;
+    max-width: 150px;
+    min-width: 70px;
+
+    z-index: 10;
+    
+    pointer-events: none;
+}
+
+/* Larger bubble beneath main thought bubble */
+.thought-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 45%;
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 50%;
+}
+
+/* smaller bubble below larger and main bubble */
+.thought-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -23px;
+    left: 35%;
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 50%;
+}

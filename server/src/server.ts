@@ -203,9 +203,7 @@ const parseMessage = (type: string, data: any) => {
             console.log("Disconnecting...", data);
             removeCommunityGoobert({pid: data, goobert: data});
         case "chat":
-            console.log(data)
             wss.clients.forEach((observer: WebSocket) => {
-                console.log(data)
                 observer.send(encodeMessage("chat", data));
                 });    
         break;

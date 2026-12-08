@@ -27,6 +27,12 @@ export const minigameMusic = new Howl({
     loop: true,
     volume: 0.2
 });
+// Background music to be played during the pipelined minigame
+export const pipegameMusic = new Howl({
+    src: [assetPath("audio/music/pipelined-theme.mp3")],
+    loop: true,
+    volume: 0.4
+});
 
 //-----------//
 // Index SFX //
@@ -246,4 +252,27 @@ export const mutantClickSound = new Howl({
     src: [assetPath("audio/sfx/mutant-click.ogg")],
     html5: true,
     volume: 0.7,
+});
+
+/*=========BEDROOM MUSIC========*/
+
+//it's music that plays in the bedroom, like a goobert lullaby idk
+export const goobertLullaby = new Howl({
+    src: [assetPath("audio/music/goobert-lullaby.mp3")],
+    loop: true,
+    volume: 0.2
+});
+
+/*=========GOOBERTIQUE MUSIC================*/
+export const shopMusic = new Howl({
+    src: [assetPath("audio/music/goobertique.mp3")],
+    loop: true,
+    volume: 0.4
+});
+
+/*=========arcade MUSIC================*/
+export const arcadeMusic = new Howl({
+    src: [assetPath("audio/music/goobercade.mp3")],
+    loop: true,
+    volume: 0.4
 });
