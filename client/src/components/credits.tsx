@@ -66,6 +66,7 @@ export default function Credits(props: CreditsProps) {
                     <h3>Hub Doors</h3>
                     <p style={{ color: "#22B8CF" }}>Quinton</p>
                     <p style={{ color: "#FF4D6D" }}>Annette</p>
+                    <p style={{ color: "#51CF66"}}>Katalina</p>
 
                     <h3>Game Room</h3>
                     <p style={{ color: "#4C6EF5" }}>Spencer</p>
