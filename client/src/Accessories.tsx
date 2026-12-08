@@ -2,7 +2,7 @@
 
 import React from "react";
 
-const TRANSPARENT = "images/goobert-parts/Transparent-BG.png";
+const TRANSPARENT = "images/goobert-parts/Transparent-BG.webp";
 
 
 
@@ -32,7 +32,7 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
             <img
                 src={TRANSPARENT}
                 style={{
-                    backgroundImage: `url(./images/accessories/masks.png)`,
+                    backgroundImage: `url(./images/accessories/masks.webp)`,
                     position: "absolute",
                     height: "96px",
                     width: "128px",
@@ -49,7 +49,7 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
             <img
                 src={TRANSPARENT}
                 style={{
-                    backgroundImage: `url(./images/accessories/hats-front.png)`,
+                    backgroundImage: `url(./images/accessories/hats-front.webp)`,
                     position: "absolute",
                     height: "96px",
                     width: "128px",
@@ -64,7 +64,7 @@ function AccessoriesFront(props: AccessoryProps): React.JSX.Element {
             <img
                 src={TRANSPARENT}
                 style={{
-                    backgroundImage: `url(./images/accessories/extra-front.png)`,
+                    backgroundImage: `url(./images/accessories/extra-front.webp)`,
                     position: "absolute",
                     height: "96px",
                     width: "128px",
@@ -97,7 +97,7 @@ function AccessoriesBack(props: AccessoryProps) : React.JSX.Element {
             <img
                 src={TRANSPARENT}
                 style={{
-                    backgroundImage: `url(./images/accessories/extra-back.png)`,
+                    backgroundImage: `url(./images/accessories/extra-back.webp)`,
                     position: "absolute",
                     height: "96px",
                     width: "128px",
@@ -112,7 +112,7 @@ function AccessoriesBack(props: AccessoryProps) : React.JSX.Element {
             <img
                 src={TRANSPARENT}
                 style={{
-                    backgroundImage: `url(./images/accessories/hats-back.png)`,
+                    backgroundImage: `url(./images/accessories/hats-back.webp)`,
                     position: "absolute",
                     height: "96px",
                     width: "128px",

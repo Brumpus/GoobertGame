@@ -20,10 +20,10 @@ import { AccessoriesBack, AccessoriesFront } from "./Accessories";
 import useServer, { encodeDisplayGoobert } from "./ServerContext";
 import { handleEmotion } from "./globalTick";
 
-const BODY_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-bodies.png");
-const LEG_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-legs.png");
-const EYES_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-eyes.png");
-const MOUTH_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-mouths.png");
+const BODY_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-bodies.webp");
+const LEG_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-legs.webp");
+const EYES_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-eyes.webp");
+const MOUTH_SPRITE_SHEET = assetPath("images/goobert-parts/208-tamagotchi-mouths.webp");
 
 
 export const SPRITE_SIZE = 64;

@@ -5,7 +5,7 @@
     min-height: 100vh;
     box-sizing: border-box;
 
-    background-image: url("../images/shop/accessory-room.png");
+    background-image: url("../images/shop/accessory-room.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -14,8 +14,8 @@
 /* DISPLAY GOOBERT */
 .dressing-goobert {
     position: absolute;
-    top: 55%;
-    left: 30%;
+    top: 50%;
+    left: 25%;
     transform: translate(-50%, -50%);
     transform: scale(4);
 }

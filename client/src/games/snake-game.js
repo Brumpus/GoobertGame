@@ -13,9 +13,9 @@ export function setFullnessReward(callback) {
 }
 
 const img = new Image();
-img.src = "../images/games/snake.png";
+img.src = "../images/games/snake.webp";
 const heads = new Image();
-heads.src = "../images/goobert-parts/208-tamagotchi-bodies.png";
+heads.src = "../images/goobert-parts/208-tamagotchi-bodies.webp";
 const newImg = document.createElement('canvas');
 
 let eyes;

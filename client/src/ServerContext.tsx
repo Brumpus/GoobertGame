@@ -35,9 +35,9 @@ export function ServerProvider({ children }: any) {
 
     const [messages, setMessages] = useState<Message[]>([
             {
-            // id: '1',
+            user: 'Server',
             text: 'Welcome to Club Goobert! Please chat respectfully',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit'}),
             },
         ]);
     
@@ -107,7 +107,6 @@ export function ServerProvider({ children }: any) {
                     }));
                 break;
                 case "chat":
-                    console.log(data.data)
                     setMessages((prev) => [...prev, data.data.data]);
                 break;
                 default:

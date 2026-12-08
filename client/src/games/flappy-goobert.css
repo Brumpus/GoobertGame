@@ -38,20 +38,20 @@ body {
     width: 64em;
     height: 64em;
 
-    background-image: url("../images/goobert-parts/208-tamagotchi-bodies.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-bodies.webp");
 }
 .eyes {
     position: relative;
     left: 0.8em;
 
-    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-eyes.webp");
 }
 .mouth {
     position: absolute;
     left: 0;
     top: 1em;
 
-    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.png");
+    background-image: url("../images/goobert-parts/208-tamagotchi-mouths.webp");
 }
 #main {
     max-width: 100%;
