@@ -15,6 +15,7 @@ import { rooms } from "./App";
 import { getMutantAsset, MutantType } from "./Mutant";
 import { assetPath } from "./assetPath";
 
+import ThoughtBubble from "./components/thought-bubble";
 import { AccessoriesBack, AccessoriesFront } from "./Accessories";
 import useServer, { encodeDisplayGoobert } from "./ServerContext";
 import { handleEmotion } from "./globalTick";
@@ -542,6 +543,14 @@ export default function Goobert(props: Goobert): React.JSX.Element {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerCancel}
         >
+            {!props.isUi && !props.isMutant && (
+                <ThoughtBubble 
+                    fullness={props.fullness}
+                    awakeness={props.awakeness}
+                    entertainment={props.entertainment}
+                    cleanliness={props.cleanliness}/>
+            )}
+
             {(!props.isUi || props.styleGoobert) && <AccessoriesBack
                 hatType={props.hatType ?? 0}
                 hatStyle={props.hatStyle ?? 0}

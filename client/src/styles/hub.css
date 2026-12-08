@@ -330,6 +330,15 @@ img {
     background-image: url("../images/goobert-parts/208-tamagotchi-eyes.webp");
 }
 
+/* ===== GOOBERT WRAPPER ===== */
+.goobert-wrapper {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    overflow: visible;
+    z-index: 4;
+}
+
 /* ==== GOOBERT CONTAINER ==== */
 .goobert-container {
     position: absolute;
@@ -344,8 +353,11 @@ img {
 }
 .goobert {
     position: absolute;
+    width: 64px;
+    height: 64px;
     z-index: 4;
     display: grid;
+    overflow: visible;
 }
 .accessory-front-container, .accessory-back-container {
     grid-row: 1;
