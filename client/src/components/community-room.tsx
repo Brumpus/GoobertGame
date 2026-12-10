@@ -115,7 +115,6 @@ function Chat() {
                 {/* 3. Conditionally render the textbox */}
                 {isVisible && (
                     <div>
-                        <Message />
                         <div className="messenger input-group">
                             <input
                                 className="chat-messager"
@@ -131,8 +130,9 @@ function Chat() {
                                 className="btn btn-primary"
                                 onClick={handleSendMessage}>
                                     <i className="bi bi-send-fill"></i>
-                                </button>
+                            </button>
                         </div>
+                        <Message />
                     </div>
                 )}
             </div>
