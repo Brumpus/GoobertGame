@@ -123,7 +123,7 @@ export default function SnakeGame(): React.JSX.Element {
             <div id="main" className="snake-board"></div>
 
             {/* Direction buttons for smaller screens and mobile devices */}
-            <div id="keys" className="d-block d-md-none">
+            <div id="keys" className="snake-controls">
 
                 {/* Move Snake upward */}
                 <i

@@ -59,3 +59,52 @@ body {
 .shower-floor {
     position: relative;
 }
+
+/*=====MOBILE AND TABLET COMPATIBILITY=====*/
+
+@media (max-width: 1024px) {
+
+    .pipelined {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+    }
+
+    .pipelined .shower {
+        flex-shrink: 0;
+    }
+
+    .pipelined .game-container {
+        min-width: 0;
+        max-width: 65vw;
+        padding: 8px;
+    }
+
+    .pipelined .pipe-game-pipe .btn {
+        width: 100%;
+    }
+
+    .pipelined .shower-lever {
+        flex-shrink: 0;
+        width: clamp(25px, 6vw, 64px);
+    }
+}
+
+/*=====PHONE DISPLAYS=====*/
+
+@media (max-width: 767px) {
+
+    .pipelined .shower {
+        zoom: 0.45;
+    }
+
+    .pipelined .game-container {
+        max-width: 60vw;
+        padding: 5px;
+        border-width: 3px;
+    }
+
+    .pipelined .game-container .row {
+        margin: 0;
+    }
+}

@@ -226,15 +226,24 @@
 
 @media (max-width: 480px) {
     .credits-scroll h1 {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
 
     .credits-scroll h2 {
-        font-size: 1.6rem;
+        font-size: 1.4rem;
+    }
+
+    .credits-scroll h3 {
+        font-size: 1.1rem;
     }
 
     .credits-scroll p {
-        font-size: 1.1rem;
+        font-size: 1rem;
+    }
+
+    .team-role {
+        font-size: 0.70em;
+        left: calc(50% + 50px);
     }
 
     .credits-back {

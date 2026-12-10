@@ -95,6 +95,8 @@ export default function Credits(props: CreditsProps) {
                     <p>moodmode / pixabay.com</p>
                     <h3>Title Music / Main Theme / Dungeon Dash</h3>
                     <p style={{ color: "#4C6EF5" }}>Spencer</p>
+                    <h3>Bedroom / Pipelined / Shop</h3>
+                    <p style={{ color: "#22B8CF" }}>Quinton</p>
 
                     <h2>Fonts</h2>
                     <p>Pixelify Sans / Google Fonts</p>

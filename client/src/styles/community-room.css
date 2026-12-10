@@ -67,3 +67,25 @@
 .message {
     overflow-wrap: break-word;
 }
+
+/*=====CLUB SCROLL PREVENTION=====*/
+
+#club {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+html:has(#club),
+body:has(#club),
+#content:has(#club) {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
