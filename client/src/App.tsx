@@ -112,7 +112,7 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 									? pipegameMusic
 										:location.pathname === rooms.bedroom
 										? goobertLullaby
-											:location.pathname === rooms.shop
+											:location.pathname === rooms.shop || location.pathname === rooms.dressingRoom
 											?shopMusic
 												:location.pathname === rooms.gameRoom
 												?arcadeMusic

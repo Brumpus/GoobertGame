@@ -115,7 +115,6 @@ function Chat() {
                 {/* 3. Conditionally render the textbox */}
                 {isVisible && (
                     <div>
-                        <Message />
                         <div className="messenger input-group">
                             <input
                                 className="chat-messager"
@@ -131,8 +130,9 @@ function Chat() {
                                 className="btn btn-primary"
                                 onClick={handleSendMessage}>
                                     <i className="bi bi-send-fill"></i>
-                                </button>
+                            </button>
                         </div>
+                        <Message />
                     </div>
                 )}
             </div>
@@ -153,7 +153,7 @@ function CommunityGoobert(props: DisplayGoobert) {
     }, [])
 
     useEffect(() => {
-        position.current = {x: props.x, y: props.y};
+        move(props.x, props.y);
     }, [props.x, props.y]);
 
 
@@ -220,8 +220,17 @@ function CommunityGoobert(props: DisplayGoobert) {
     };
 
     const move = (newX: number, newY: number) => {
-        let boundedX = Math.max(0, newX);
-        let boundedY = Math.max(0, newY);
+        const club = document.getElementById("club");
+
+        if (!club) return false;
+
+        // Calculate the maximum movement boundaries.
+        const maxX = Math.max(0, club.clientWidth - SPRITE_SIZE);
+        const maxY = Math.max(0, club.clientHeight - SPRITE_SIZE);
+
+        // Prevent Gooberts frm being dragged outside the Club.
+        const boundedX = Math.min(Math.max(0, newX), maxX);
+        const boundedY = Math.min(Math.max(0, newY), maxY);
 
         const nextPosition = {
             x: boundedX,
@@ -373,17 +382,33 @@ function CommunityGoobert(props: DisplayGoobert) {
         );
     };
 
+    /*=====CANCEL DRAGGING=====*/
 
+    const handlePointerCancel = () => {
+        setDragged(false);
+        movedRef.current = false;
+
+        sendMessage("update-goobert", encodeDisplayGoobert({
+            ...props,
+            ...props.accessories,
+            eyeExpression: eyeExpression,
+            isDragged: false,
+            x: position.current.x,
+            y: position.current.y
+        }));
+    };
 
     return (
         <div className="goobert" style={{
                 left: position.current.x,
                 top: position.current.y,
-                overflow: "visible"
+                overflow: "visible",
+                touchAction: "none"
             }}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
 
         >
             <AccessoriesBack {...props.accessories as AccessoryProps} />
@@ -398,4 +423,5 @@ function CommunityGoobert(props: DisplayGoobert) {
             }
         </div>
     );
+
 }

@@ -347,3 +347,65 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/*=====MOBILE AND TABLET COMPATIBILITY=====*/
+
+.shop {
+    min-height: 100dvh;
+}
+
+.shop-goobert-selector {
+    width: calc(100% - 32px);
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+
+.accessories-popup {
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 48px);
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+
+    .shop-goobert-selector {
+        padding: 15px;
+    }
+
+    .shop-goobert-selector h2 {
+        font-size: 22px;
+    }
+
+    .selector-welcome {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .selector-description {
+        font-size: 13px;
+        margin: 8px 0 12px;
+    }
+
+    .shop-goobert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 12px 0;
+    }
+
+    .shop-goobert-grid button {
+        min-width: 0;
+        min-height: 100px;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .shop-goobert-grid button span {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}

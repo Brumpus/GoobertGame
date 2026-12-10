@@ -340,7 +340,7 @@ export default function Pipelined() {
                 doorOpenSound.play();
                 load(rooms.gameRoom);
             }}>BACK TO GAME ROOM</button>
-            <div className="shower border border-black border-5 d-none d-md-block">
+            <div className="shower border border-black border-5">
                 <img src="../images/games/showerHead.webp" alt="" className="shower-head"/>
                 {gameWon ? (
                     <img src="../images/games/WaterAnim.webp" alt="" className="shower-water"/>

@@ -43,15 +43,34 @@ export function setHeight(amt: number): void {
 export function getGridSize() {
     const columns = Math.max(width + 1, 1);
     const rows = Math.max(height + 1, 1);
+
+    let availableWidth = window.innerWidth;
+    let availableHeight = window.innerHeight;
+
+    // Reserve space for Snake's mobile controls and UI.
+    const snakeScreen = document.querySelector(".snake-screen");
+
+    if (snakeScreen) {
+        availableWidth -= 24;
+        availableHeight -= 24;
+
+        if (window.matchMedia("(pointer: coarse)").matches ||
+            window.innerWidth <= 1024) {
+
+            availableHeight -= 200;
+        }
+    }
+
     const desired = Math.floor(
         Math.min(
-            window.innerWidth / columns,
-            window.innerHeight / rows
+            availableWidth / columns,
+            availableHeight / rows
         )
     );
 
     return Math.max(desired, 4);
 }
+
 export function setBodySize() {
     refreshGameBody();
     if (!body) return;
