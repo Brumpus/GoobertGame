@@ -365,8 +365,16 @@ export default function Goobert(props: Goobert): React.JSX.Element {
     };
 
     if(props.sleeping) {
-        // position.current.x = 500;
-        // position.current.y = 100;
+        const bedroom = document.querySelector(".bedroom");
+        if(bedroom) {
+            const beds = bedroom.querySelectorAll(
+                ".bedroom-bed-button"
+            );
+            const bed = beds[props.sleeping - 1]!.getBoundingClientRect()
+            position.current.x = bed.left + bed.width / 2 - 32;
+            position.current.y = bed.top + 30;
+        }
+
     }
 
 
@@ -466,9 +474,13 @@ export default function Goobert(props: Goobert): React.JSX.Element {
 
         if (doorKey) moveRooms(doorKey);
 
-        const beds = overlapsBed(position.current.x, position.current.y); 
-        if(Array.isArray(beds) && beds.length > 0) {
-            goToBed();
+        const bed = overlapsBed(position.current.x, position.current.y); 
+        if(Array.isArray(bed) && bed.length > 0) {
+            const bedroom = document.querySelector(".bedroom")!;
+            const beds = bedroom.querySelectorAll(
+                ".bedroom-bed-button"
+            );
+            goToBed(Array.from(beds).indexOf(bed[0]!));
         }
 
         
@@ -535,8 +547,9 @@ export default function Goobert(props: Goobert): React.JSX.Element {
         updatePosition(props.id, spawnX, spawnY);
 
     } 
-    const goToBed = () =>   {
-        updateProp(props.id, "sleeping", 1);
+    const goToBed = (bed: number) =>   {
+        console.log(bed);
+        updateProp(props.id, "sleeping", bed + 1);
     }
 
     
