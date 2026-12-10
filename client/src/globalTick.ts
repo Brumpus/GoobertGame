@@ -16,7 +16,7 @@ export type GameState = {
     saveSlot?: number
 }
 const FPS = 60
-const DRAIN_TIME = 20 * FPS; // Wait DRAIN_TIME frames between draining stats 
+const DRAIN_TIME = 5 * FPS; // Wait DRAIN_TIME frames between draining stats 
 const GOOBERT_VELOCITY = 4; // Pixels per frame
 const GROUND_LIMIT = 350; // Minimum Y value for goobert wandering
 

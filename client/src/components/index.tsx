@@ -49,9 +49,6 @@ export default function MainMenu(): React.JSX.Element {
         getUserByPid(pid).then((data) => {
             const initialized = data?.initialized;
 
-            // Debug save slot status.
-            console.log("Save slot status:", initialized);
-
             if (initialized)
                 setInitialized(initialized);
         });
@@ -131,7 +128,6 @@ export default function MainMenu(): React.JSX.Element {
                                 type="button"
                                 className="burger-profile-button"
                                 onClick={() => {
-                                    console.log(profileVisible);
                                     if(username) {
                                         setProfileVisible(3)
                                     } else {

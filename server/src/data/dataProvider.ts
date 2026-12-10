@@ -109,7 +109,7 @@ export const updateUser = async (req: any) => {
 }
 
 export const deleteGoobert = async (req: RequestBody) => {
-	const goobertId = req.data;
+	const goobertId = req.data.id;
 	remove(getUserSlot(req.pid, req.saveSlot), goobertId);
 
 	return getSaveState(req);

@@ -14,7 +14,16 @@ const randomThoughts: string[] = [
     "YOU CAN'T CATCH MEEEEEEE",
     "HO, HO, HO, MERRY CHRISTMAS",
     "I wish I had longer legs",
-    "WHY WAS I BORN..."
+    "WHY WAS I BORN...",
+    "Take 208!",
+    "...Dad?",
+    "God stays in heaven because he is afraid of us",
+    "Vote me for president!",
+    "He's just here for the money.",
+    "A new goobert has entered the island.",
+    "Can I haz cheeseburger",
+    "My name Jeff",
+    ": )"
 ]
 
 const hungryThoughts: string[] = [
@@ -44,7 +53,8 @@ const dirtyThoughts: string[] = [
     "CLEAN ME!!!",
     "What's that smell...",
     "Why is everyone avoiding me?",
-    "Do I reek?"
+    "Do I reek?",
+    "I fart in your general direction"
 ]
 
 interface ThoughtBubbleProps {

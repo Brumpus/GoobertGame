@@ -267,7 +267,7 @@ export default function Hub(props: any): React.JSX.Element {
             </div>
 
 
-            {profileVisible && 
+            {profileVisible > 0 && 
              (profileVisible < 3 ? 
                 <SignIn profileVisible={profileVisible} setProfileVisible={setProfileVisible} /> 
              : 

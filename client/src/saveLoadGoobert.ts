@@ -161,7 +161,6 @@ export async function getUserByPid(pid: string): Promise<{pid: string, username:
 
     // Get data from Server
     const data = await response.data;
-    console.log(data);
     if(data[0].profile) data[0].profile = JSON.parse(data[0].profile);
     return data[0];
 
@@ -318,12 +317,12 @@ export async function sendKill(pid: string, saveSlot: number, goobert: Goobert) 
     id: goobert.id,
     appearance: stringifyAppearance(goobert)
   }
-    const request: RequestBody = {
-      pid: pid,
-      saveSlot: saveSlot,
-      data: data
-    }
-    const json = JSON.stringify(request);
+  const request: RequestBody = {
+    pid: pid,
+    saveSlot: saveSlot,
+    data: data
+  }
+  const json = JSON.stringify(request);
   try {    
     const response = await axios.post(`${filePath}/graveyard`, {
     headers: {

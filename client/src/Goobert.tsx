@@ -578,6 +578,7 @@ export default function Goobert(props: Goobert): React.JSX.Element {
                     awakeness={props.awakeness}
                     entertainment={props.entertainment}
                     cleanliness={props.cleanliness}
+                    
                     sleeping={props.sleeping}
                 />
             )}

@@ -1,7 +1,7 @@
 import React, { use, useEffect, useRef, useState, type MouseEventHandler } from "react";
 import useServer, { encodeDisplayGoobert, parseDisplayGoobert } from "../ServerContext";
 import { createAccount, getUserByPid, getUserByUsername, updateProfile, updateUser, type DisplayGoobertData } from "../saveLoadGoobert";
-import Goobert, { DisplayGoobert, type Goobert as GoobertType } from "../Goobert";
+import Goobert, { DisplayGoobert, type Accessories, type Goobert as GoobertType } from "../Goobert";
 import useGooberts, { renderGoobert } from "../GoobertContext";
 import { load, rooms } from "../App";
 import { AccessoriesBack, AccessoriesFront } from "../Accessories";
@@ -217,7 +217,7 @@ function GoobertList(props: ListProps) {
                         <div className="list-element" 
                             onClick={(e) => {
                                 console.log(goobert);
-                                props.setUserGoobert({...goobert, x: 0, y: 0});
+                                props.setUserGoobert({...goobert, accessories: {...(goobert as Accessories)}, x: 0, y: 0});
                                 updateProfile(pid, goobert);
                                 props.close(e);
                             }}
