@@ -84,7 +84,9 @@ const selectAll = db.prepare(`
         mutant_type, 
         fullness, entertainment, awakeness, cleanliness,
 
-        appearance, accessories
+        appearance, accessories,
+
+        sleeping
     FROM gooberts
     WHERE user_slot = ?
 `);
@@ -106,18 +108,28 @@ export const getGraveyard = (user_slot: string) => {
 }
 const selectUser = db.prepare(`
     SELECT 
-        pid, initialized, username
+        pid, initialized, username, profile
     FROM users
     WHERE pid = ?
 `);
 const selectUsername = db.prepare(`
     SELECT 
-        pid, initialized, username
+        username
     FROM users
     WHERE username = ?
 `);
+const selectAccount = db.prepare(`
+    SELECT 
+        pid, initialized, username, profile
+    FROM users
+    WHERE username = ? AND password = ?
+`);
 export const getUser = (pid: string) => {
     let data = selectUser.all(pid);
+    return data;
+}
+export const getAccount = (username: string, password: string) => {
+    let data = selectAccount.all(username, password);
     return data;
 }
 
@@ -153,6 +165,9 @@ export const initializeUser = (pid: string, initialized: string) => {
     return updateOne.run(initialized, pid);
 };
 export const putAccount = (pid: string, username: string, password: string) => {
+    if (selectUsername.all(username).length > 0) {
+        return false;
+    }
     const updateOne = db.prepare(`
         UPDATE users
         SET username = ?, password = ?
@@ -160,6 +175,14 @@ export const putAccount = (pid: string, username: string, password: string) => {
     `);
     return updateOne.run(username, password, pid);
 };
+export const putProfile = (pid: string, profile: string) => {
+    const updateOne = db.prepare(`
+        UPDATE users
+        SET profile = ?
+        WHERE pid = ?
+    `);
+    return updateOne.run(profile, pid);
+}
 
 // DELETE
 const deleteOne = db.prepare(`

@@ -14,8 +14,7 @@ import PageController from "./PageController";
 import useGooberts, { GoobertProvider } from "./GoobertContext";
 import { assetPath } from "./assetPath";
 import useServer, { ServerProvider } from "./ServerContext";
-import Bedroom from "./components/bedroom";
-import Shop from "./components/shop";
+import { getUserByPid } from "./saveLoadGoobert";
 
 export type Room = {
 	room: React.JSX.Element
@@ -66,7 +65,16 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 	// Load most recently loaded save slot on page reload
 	useEffect(() => {
 		let slot = localStorage.getItem("currentSlot");
-		if(slot) loadSlot(parseInt(slot));
+		if(slot) {
+			getUserByPid(pid).then((data) => {
+				if(!data) return; // Pid not initialized
+				const initialized = data?.initialized;
+	
+				if (initialized && initialized.charAt(parseInt(slot) - 1) == "0" && room != rooms.menu) load(rooms.menu); // Don't allow players onto non-initialized save slots
+			});
+			loadSlot(parseInt(slot));
+		}
+
 	}, [pid]);
 
 	useEffect(() => {

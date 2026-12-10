@@ -6,11 +6,13 @@ import type { Message } from "./components/community-room";
 
 type ServerContextType = {
     pid: string;
+    username: string;
     communityGooberts: DisplayGoobert[];
     messages: Message[];
 
     saveGoobert: (goobert: Goobert) => void;
     sendMessage: (type: string, data: any) => void;
+    updateUser: (pid: string, username: string, initialized: string) => void;
 }
 const ServerContext = createContext< ServerContextType | null>(null);
 
@@ -19,6 +21,7 @@ export function ServerProvider({ children }: any) {
     const [pid, setPid] = useState("");
     const [ws, setWs] = useState<WebSocket>();
     const [initialized, setInitialized] = useState(false);
+    const [username, setUsername] = useState("");
     const [communityGooberts, setCommunityGooberts] = useState<DisplayGoobert[]>([]);
 
     (window as any).communityGooberts = communityGooberts;
@@ -26,6 +29,9 @@ export function ServerProvider({ children }: any) {
     // 1. Initialize the connection
     if(!initialized) {
         setWs(new WebSocket('http://localhost:3000'));
+        if(!username && localStorage.getItem("username")) {
+            setUsername(localStorage.getItem("username")!);
+        }
         setInitialized(true);
     }
 
@@ -72,8 +78,9 @@ export function ServerProvider({ children }: any) {
             switch (data.type) {
                 case "connect":
                     if(localStorage.getItem("pid") == undefined) {
+                        console.log(data.content, data.data.pid);
                         setPid(data.data.pid);
-                        localStorage.setItem("pid", data.content);
+                        localStorage.setItem("pid", data.data.pid);
                         createUser(data.data.pid);
                     } else {
                         const pid = localStorage.getItem("pid") as string;
@@ -129,11 +136,32 @@ export function ServerProvider({ children }: any) {
         saveGoobertToDatabase(pid, parseInt(saveSlot), goobert)
     }
 
+    const updateUser = (pid: string, username: string, initialized: string) => {
+        if(pid == "") {
+            // reset pid
+            // sendMessage("reset-pid", {});
+        } else {
+            if(pid) {
+                setPid(pid);
+                localStorage.setItem("pid", pid);
+            }
+    
+            setUsername(username);
+            localStorage.setItem("username", username);
+    
+            localStorage.setItem("initialized", initialized);
+        }
+        
+    }
+
     return (
         <ServerContext.Provider value={{
             pid,
+            username,
+
             saveGoobert,
             sendMessage,
+            updateUser,
             communityGooberts,
             messages
         }} >
@@ -163,7 +191,7 @@ export function encodeDisplayGoobert(goobert: Goobert | DisplayGoobert) {
     }
     return data;
 }
-function parseDisplayGoobert(goobert: DisplayGoobertData) {
+export function parseDisplayGoobert(goobert: DisplayGoobertData) {
     const appearance = parseAppearance(goobert.appearance);
     const accessories = parseAccessories(goobert.accessories);
     // console.log(accessories, goobert.accessories);

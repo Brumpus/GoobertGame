@@ -35,11 +35,11 @@ export type UserData = {
 
 
 const createUserTable = `CREATE TABLE IF NOT EXISTS users (
-    uid INTEGER PRIMARY KEY AUTOINCREMENT,
-    pid TEXT NOT NULL,
+    pid TEXT PRIMARY KEY NOT NULL,
     initialized TEXT NOT NULL,
     username TEXT,
-    password TEXT
+    password TEXT,
+    profile TEXT
 )`;
 db.exec(createUserTable);
 

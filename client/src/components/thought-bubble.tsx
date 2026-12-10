@@ -51,7 +51,8 @@ interface ThoughtBubbleProps {
     fullness: number,
     awakeness: number,
     entertainment: number,
-    cleanliness: number
+    cleanliness: number,
+    sleeping: number
 }
 
 /* ===== RANDOM THOUGHT =====*/
@@ -88,7 +89,7 @@ export function getStatThought(stats: ThoughtBubbleProps): string {
     // Picks random stat category
     const pickRandomStat = Math.floor(Math.random() * lowStatThoughts.length);
 
-    const chosenThought = lowStatThoughts[pickRandomStat] ?? [];
+    const chosenThought = stats.sleeping ? "Zzz" : lowStatThoughts[pickRandomStat] ?? [];
 
     // Randomly chooses thought from stat array
     const randomStatIndex = Math.floor(Math.random() * chosenThought.length);
@@ -97,21 +98,23 @@ export function getStatThought(stats: ThoughtBubbleProps): string {
 
 }
 
-export default function ThoughtBubble({ fullness, awakeness, entertainment, cleanliness}: ThoughtBubbleProps) {
+export default function ThoughtBubble({ fullness, awakeness, entertainment, cleanliness, sleeping}: ThoughtBubbleProps) {
     const [currentThought, setCurrentThought] = useState<string | null>(null);
 
     const statsRef = useRef({
         fullness,
         awakeness,
         entertainment,
-        cleanliness
+        cleanliness,
+        sleeping
     });
 
     statsRef.current = {
         fullness,
         awakeness,
         entertainment,
-        cleanliness
+        cleanliness,
+        sleeping
     }
 
     useEffect(() => {

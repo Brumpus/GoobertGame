@@ -50,14 +50,14 @@ export type DisplayGoobert = {
     isDragged: boolean;
 }
 export type Accessories = {
-    hatType?: number;
-    hatStyle?: number;
-    maskType?: number;
-    maskStyle?: number;
-    extraType?: number;
-    extraStyle?: number;
+    hatType: number;
+    hatStyle: number;
+    maskType: number;
+    maskStyle: number;
+    extraType: number;
+    extraStyle: number;
 }
-export type Goobert = DisplayGoobert & Accessories & GoobertStats & {
+export type Goobert = DisplayGoobert & GoobertStats & {
     room: string;
 
     isUi: boolean;
@@ -72,6 +72,13 @@ export type Goobert = DisplayGoobert & Accessories & GoobertStats & {
     bathe?: Function;
 
     onGoobertSelected?: Function;
+
+    hatType?: number;
+    hatStyle?: number;
+    maskType?: number;
+    maskStyle?: number;
+    extraType?: number;
+    extraStyle?: number;
 
     // State variables
     sleeping: number;
@@ -205,7 +212,7 @@ export default function Goobert(props: Goobert): React.JSX.Element {
             );
         });
     };
-    const overlapsBed = (x: number, y: number): boolean => {
+    const overlapsBed = (x: number, y: number): boolean | Element[] => {
         if (props.room !== rooms.bedroom) return false;
 
         const bedroom = document.querySelector(".bedroom");
@@ -217,11 +224,12 @@ export default function Goobert(props: Goobert): React.JSX.Element {
             ".bedroom-bed-button"
         );
 
-        return Array.from(beds).some(door => {
-            return overlaps(
+        return Array.from(beds).filter(door => {
+            if(overlaps(
                 goobertRect,
                 door.getBoundingClientRect()
-            );
+            )) return true;
+            return false;
         });
     };
 
@@ -356,6 +364,11 @@ export default function Goobert(props: Goobert): React.JSX.Element {
         return true;
     };
 
+    if(props.sleeping) {
+        // position.current.x = 500;
+        // position.current.y = 100;
+    }
+
 
    // =========== GOOBERT DRAGGING ===========
 
@@ -453,7 +466,8 @@ export default function Goobert(props: Goobert): React.JSX.Element {
 
         if (doorKey) moveRooms(doorKey);
 
-        if(overlapsBed(position.current.x, position.current.y)) {
+        const beds = overlapsBed(position.current.x, position.current.y); 
+        if(Array.isArray(beds) && beds.length > 0) {
             goToBed();
         }
 
@@ -550,7 +564,9 @@ export default function Goobert(props: Goobert): React.JSX.Element {
                     fullness={props.fullness}
                     awakeness={props.awakeness}
                     entertainment={props.entertainment}
-                    cleanliness={props.cleanliness}/>
+                    cleanliness={props.cleanliness}
+                    sleeping={props.sleeping}
+                />
             )}
 
             {(!props.isUi || props.styleGoobert) && <AccessoriesBack

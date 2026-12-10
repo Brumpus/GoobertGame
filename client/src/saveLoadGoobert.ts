@@ -3,6 +3,7 @@ import type { Corpse, Goobert } from './Goobert';
 import { body } from './games/games-global';
 import type { MutantType } from './Mutant';
 import type { Ref } from 'react';
+import { encodeDisplayGoobert } from './ServerContext';
 
 type RequestBody = {
 	pid: string;
@@ -119,16 +120,61 @@ export async function createAccount(pid: string, username: string, password: str
       body: json
     });
 
+    if(response.status == 403) {
+      console.log("username already taken");
+      return false;
+    }
+
+    return response.data[0];
+
   } catch(error) {
     // Server not running
     console.log(error);
   }
 }
+export async function updateProfile(pid: string, profile: Goobert) {
+  const goobert = JSON.stringify(encodeDisplayGoobert(profile));
+  const data = {pid: pid, profile: goobert};
+  const json = JSON.stringify(data);
+  try {    
+    const response = await axios.put(`${filePath}/users`, {
+      headers: {
+        Accept: "application/json"
+      },
+      body: json
+    });
+  } catch (error) {
+
+  }
+}
 (window as any).createUser = createUser;
-export async function getUserByPid(pid: string): Promise<{pid: string, username: string, initialized: string} | undefined> {
+export async function getUserByPid(pid: string): Promise<{pid: string, username: string, initialized: string, profile: DisplayGoobertData} | undefined> {
   try {
     const params = new URLSearchParams({
       pid: pid
+    });
+    const response = await axios.get(`${filePath}/users?${params.toString()}`, {
+    headers: {
+      Accept: "application/json"
+      }
+    });
+
+    // Get data from Server
+    const data = await response.data;
+    console.log(data);
+    if(data[0].profile) data[0].profile = JSON.parse(data[0].profile);
+    return data[0];
+
+  } catch(error) {
+    console.log(error);
+  }
+}
+(window as any).getUserByPid = getUserByPid;
+export async function getUserByUsername(username: string, password: string): Promise<{pid: string, username: string, initialized: string} | undefined> {
+  try {
+    const params = new URLSearchParams({
+      username: username,
+      password: password
     });
     const response = await axios.get(`${filePath}/users?${params.toString()}`, {
     headers: {
@@ -144,7 +190,7 @@ export async function getUserByPid(pid: string): Promise<{pid: string, username:
     console.log(error);
   }
 }
-(window as any).getUserByPid = getUserByPid;
+(window as any).getUserByUsername = getUserByUsername;
 export async function updateUser(pid: string, initialized: string) {
   const data = {pid: pid, initialized: initialized}
   const json = JSON.stringify(data);

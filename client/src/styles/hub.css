@@ -439,26 +439,26 @@ img {
 }
 
 /*=====HAMBURGER MENU=====*/
-.hub .burger-close-button, .hub .burger-open-button {
+.burger-close-button, .hub .burger-open-button {
     top: 20px;
 }
-.hub .burger-profile-button {
+.burger-profile-button {
     top: 70px;
 }
-.hub .burger-call-button {
+.burger-call-button {
     top: 120px;
 }
-.hub .burger-club-button {
+.burger-club-button {
     top: 170px;
 }
-.hub .burger-graveyard-button {
+.burger-graveyard-button {
     top: 220px;
 }
-.hub .burger-exit-button {
+.burger-exit-button {
     top: 270px;
 }
 
-.hub .hamburger-menu-container button {
+.hamburger-menu-container button {
     position: absolute;
     left: 80px;
     z-index: 10;
@@ -480,7 +480,7 @@ img {
 
     cursor: pointer;
 }
-.hub .hamburger-menu-container button img {
+.hamburger-menu-container button img {
     width: 130px;
     height: 15px;
     scale: 2;
@@ -488,30 +488,99 @@ img {
 
     background-image: url("../images/hub/hamburger-menu-options.webp");
 }
-.hub .burger-close-button img {
+.burger-close-button img {
     background-position-x: -130px;
 }
-.hub .burger-profile-button img {
+.burger-profile-button img {
     background-position-x: -260px;
 }
-.hub .burger-call-button img {
+.burger-call-button img {
     background-position-x: -390px;
 }
-.hub .burger-club-button img {
+.burger-club-button img {
     background-position-x: -520px;
 }
-.hub .burger-graveyard-button img {
+.burger-graveyard-button img {
     background-position-x: -650px;
 }
-.hub .burger-exit-button img {
+.burger-exit-button img {
     background-position-x: -780px;
 }
 
-.hub .burger-background {
+.burger-background {
     scale: 2;
     position: absolute;
     
     top: 85px;
     left: 45px;
     z-index: 10;
+}
+
+
+/* Profile stuff */
+#profile {
+    z-index: 100;
+    align-items: end;
+    background: #ffdb1e;
+    padding: 1em;
+    border-radius: 1em;
+
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+.profile-section {
+    justify-content: flex-end;
+    display: flex;
+    margin: 0.5em;
+}
+.profile-section input {
+    margin-left: 0.5em;
+}
+.profile-header {
+    text-align: center;
+}
+.profile-submit {
+    width: 30%;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+#password {
+    -webkit-text-security: disc; 
+}
+.sign-up-selector {
+    text-decoration: underline;
+    cursor: pointer;
+}
+.user-taken {
+    color: red;
+    text-align: center;
+    font-size: small;
+}
+#close-profile {
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    left: -8em;
+    top: -0.5em;
+}
+.profile-top > #close-profile {
+    left: -0.3em;
+    top: -2.7em;
+}
+#profile .icon {
+    background-color: blue;
+    padding: 0.75em;
+    overflow: hidden;
+    border-radius: 2em;
+    margin-right: 0.75em;
+}
+#profile .icon > .goobert {
+    scale: 1.5;
+}
+.profile-top {
+    display: flex;
+    align-items: center;
 }

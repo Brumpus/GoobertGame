@@ -303,7 +303,7 @@ function createTopPipe(pipe) {
     cell.style.backgroundSize = 
         gridSize + "px " + 
         gridSize + "px";
-    cell.style.backgroundPosition = "0 0";
+    cell.style.backgroundPosition = "0 0";    
 
     body.appendChild(cell);
 

@@ -451,9 +451,7 @@ export default function Pipelined() {
 };
 
 
-const PipeLever = ({checkAnswer, pullLever, pipes}: any) => {
-    console.log("creating pipe lever!");
-    
+const PipeLever = ({checkAnswer, pullLever, pipes}: any) => {    
     return(
         <div className="btn shower-lever" 
             style={{

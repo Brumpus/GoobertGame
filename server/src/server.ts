@@ -1,7 +1,7 @@
 import express, { Express, NextFunction, Request, Response } from "express";
 import http from "http";
 import { WebSocket, WebSocketServer } from "ws";
-import { createGoobert, createAccount, deleteGoobert, deleteGraveyard, getSaveState, getUser, postToGraveyard, updateGoobert, updateGoobertProperty, updateUser, createUser } from "./data/dataProvider";
+import { createGoobert, createAccount, deleteGoobert, deleteGraveyard, getSaveState, getUser, postToGraveyard, updateGoobert, updateGoobertProperty, updateUser, createUser, getUserByUsername } from "./data/dataProvider";
 import Database from "better-sqlite3";
 import goobertTick from "./goobertTick";
 import { removeSaveSlot } from "./data/manipulate";
@@ -35,12 +35,25 @@ app.get("/gooberts", async (request: Request, response: Response) =>{
     response.status(200).json(data);
 });
 app.get("/users", async (request: Request, response: Response) => {
-    console.log("Getting " + request.query.pid);
-    const pidString = request.query.pid;
-    const pid = pidString as string;
-
-    const data = await getUser(pid);
-    response.status(200).json(data);
+    if(request.query.pid) {
+        console.log("Getting " + request.query.pid);
+        const pidString = request.query.pid;
+        const pid = pidString as string;
+    
+        const data = await getUser(pid);
+        response.status(200).json(data);
+    } else if(request.query.username) {
+        console.log("Getting " + request.query.username);
+        const usernameString = request.query.username;
+        const username = usernameString as string;
+        const passwordString = request.query.password;
+        const password = passwordString as string;
+    
+        const data = await getUserByUsername(username, password);
+        response.status(200).json(data);
+    } else {
+        response.status(400).send("Bad request");
+    }
 });
 
 
@@ -83,6 +96,7 @@ app.post("/users", async (request: Request, response: Response) => {
     let result;
     if(req.username && req.password) {
         result = await createAccount(req.pid, req.username, req.password);
+        console.log("Created new user? ", result);
     } else {
         console.log("Creating User...");
         result = await createUser(req.pid);
@@ -95,9 +109,13 @@ app.post("/users", async (request: Request, response: Response) => {
 });
 app.put("/users", async (request: Request, response: Response) => {
     const req = await JSON.parse(request.body.body);
-    const data = updateUser(req);
+    const data = await updateUser(req);
 
-    response.status(201).json(data);
+    if(data) {
+        response.status(201).json(data);
+    } else {
+        response.status(403).json({message: "Username already taken."});
+    }
 });
 
 // ===== DELETE Save Data =====
@@ -176,7 +194,7 @@ wss.on("connection", (observer: WebSocket) => {
     observer.on("message", (message: string) => {
         const data = JSON.parse(message);
         pid = data.data.pid; // Update pid if user already has one
-        parseMessage(data.type, data.data);
+        parseMessage(data.type, data.data, observer);
     });
     observer.on("close", () => {
         removeGoobertByPid(pid);
@@ -191,7 +209,7 @@ const sendMessage = (user: WebSocket, type: string, data: any) => {
     user.send(encodeMessage(type, data));
 }
 
-const parseMessage = (type: string, data: any) => {
+const parseMessage = (type: string, data: any, observer: WebSocket) => {
     switch (type) {
         case "update-goobert":
             updateCommunityGoobert({pid: data.pid, goobert: data.data});
@@ -206,6 +224,13 @@ const parseMessage = (type: string, data: any) => {
             wss.clients.forEach((observer: WebSocket) => {
                 observer.send(encodeMessage("chat", data));
                 });    
+        break;
+        case "reset-pid":
+            removeGoobertByPid(data.pid);
+            let pid = "pid" + new Date().getTime();
+            observer.on("close", () => {
+                removeGoobertByPid(pid);
+            });
         break;
         default:
             break;

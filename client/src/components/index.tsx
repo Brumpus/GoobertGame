@@ -7,6 +7,8 @@ import { load, rooms } from "../App";
 import useGooberts from "../GoobertContext";
 import { getUserByPid, deleteSaveSlot } from "../saveLoadGoobert";
 import useServer from "../ServerContext";
+import Profile, { SignIn } from "./Profile";
+import { assetPath } from "../assetPath";
 
 /*
  * Gooberts Main Menu
@@ -17,7 +19,8 @@ import useServer from "../ServerContext";
 export default function MainMenu(): React.JSX.Element {
     let [screen, setScreen] = useState("menu");
     let { doorRefs, loadSlot, newGame } = useGooberts();
-    let { pid } = useServer();
+    let { pid, username } = useServer();
+    let [ profileVisible, setProfileVisible ] = useState(0);
 
     const [initialized, setInitialized] = useState("");
     const [selectedDeleteSlot, setSelectedDeleteSlot] = useState<number | null>(null);
@@ -120,6 +123,25 @@ export default function MainMenu(): React.JSX.Element {
 
                 {screen.includes("menu") ? (
                     <>
+                        <div className="hamburger-menu-container" style={{
+                            position: "absolute",
+                            top: "-3em"
+                        }}>
+                            <button
+                                type="button"
+                                className="burger-profile-button"
+                                onClick={() => {
+                                    console.log(profileVisible);
+                                    if(username) {
+                                        setProfileVisible(3)
+                                    } else {
+                                        setProfileVisible(1);
+                                    }
+                                }}>
+                                <img
+                                src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                            </button>
+                        </div>
                         {/* Animated Gooberts logo */}
                         <div className="row">
                             <div className="col text-center">
@@ -337,6 +359,13 @@ export default function MainMenu(): React.JSX.Element {
                     </button>
 
                 </div>
+            }
+
+            {profileVisible && 
+            (profileVisible < 3 ? 
+                <SignIn profileVisible={profileVisible} setProfileVisible={setProfileVisible} /> 
+            : 
+                <Profile setProfileVisible={setProfileVisible} />)
             }
 
             {/* Delete save confirmation popup */}

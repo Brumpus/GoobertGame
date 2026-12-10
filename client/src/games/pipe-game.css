@@ -27,9 +27,12 @@ body {
 }
 
 .shower-goobert{
-    position: relative;
     filter: drop-shadow(5px 15px 18px #070a0bc4);
     bottom: -256px;
+
+    position: absolute;
+    left: 0;
+    top: 0;
 }
 
 .shower-water {

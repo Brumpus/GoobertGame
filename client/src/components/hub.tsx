@@ -1,10 +1,12 @@
 "use strict";
-import React, { useState }from "react";
+import React, { useEffect, useRef, useState }from "react";
 import { load, rooms } from "../App";
 import { doorHoverSound, doorOpenSound, dungeonClickSound, dungeonHoverSound, treeSound, bellRingSound, graveyardHoverSound } from "./audio";
 import "../styles/hub.css";
 import useGooberts from "../GoobertContext";
 import { assetPath } from "../assetPath";
+import useServer from "../ServerContext";
+import Profile, { SignIn } from "./Profile";
 
 
 /* 
@@ -13,7 +15,10 @@ and navigate to different rooms.
 */
 export default function Hub(props: any): React.JSX.Element {
     let { doorRefs, summonGoobertsToHub } = useGooberts();
+    const { username } = useServer();
+
     let [ hamburgerToggle, setBurger ] = useState(false);
+    let [ profileVisible, setProfileVisible ] = useState(0);
 
     // Controls whether the exit confirmation popup is visible.
     const [showExitConfirmation, setShowExitConfirmation] = useState(false);
@@ -34,7 +39,6 @@ export default function Hub(props: any): React.JSX.Element {
                         className="burger-close-button"
                         onClick={() => {
                             setBurger(false);
-                            console.log("Closed Burger Menu");
                         }}>
                         <img
                         src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
@@ -44,7 +48,11 @@ export default function Hub(props: any): React.JSX.Element {
                         type="button"
                         className="burger-profile-button"
                         onClick={() => {
-                            console.log("Opened Profile");
+                            if(username) {
+                                setProfileVisible(3)
+                            } else {
+                                setProfileVisible(1);
+                            }
                         }}>
                         <img
                         src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
@@ -56,7 +64,6 @@ export default function Hub(props: any): React.JSX.Element {
                         onClick={() => {
                             bellRingSound.play();
                             summonGoobertsToHub();
-                            console.log("Called All Gooberts");
                         }}>
                         <img
                         src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
@@ -66,29 +73,30 @@ export default function Hub(props: any): React.JSX.Element {
                         type="button"
                         className="burger-club-button"
                         onClick={() => {
-                            console.log("Went to the Clurb");
                             load(rooms.community);
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                            ref={doorRefs.community}
+                            src={assetPath("images/goobert-parts/Transparent-BG.webp")}
+                        />
                     </button>
 
                     <button
                         type="button"
                         className="burger-graveyard-button"
                         onClick={() => {
-                            console.log("Went to the Graveyard");
                             load(rooms.graveyard);
                         }}>
                         <img
-                        src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
+                            src={assetPath("images/goobert-parts/Transparent-BG.webp")}
+                            ref={doorRefs.graveyard}
+                        />
                     </button>
 
                     <button
                         type="button"
                         className="burger-exit-button"
                         onClick={() => {
-                            console.log("Exited the game");
                             load(rooms.menu);
                         }}>
                         <img
@@ -102,7 +110,6 @@ export default function Hub(props: any): React.JSX.Element {
                         className="burger-open-button"
                         onClick={() => {
                             setBurger(true);
-                            console.log("Opened Burger Menu");
                         }}>
                         <img
                         src={assetPath("images/goobert-parts/Transparent-BG.webp")}/>
@@ -156,13 +163,12 @@ export default function Hub(props: any): React.JSX.Element {
                 />
 
                 {/*=====GRAVEYARD TRAIL ARROW=====*/}
-                <div className="graveyard-arrow-container">
+                {/* <div className="graveyard-arrow-container">
                     <img
                         src={assetPath("images/graveyard/graveyardArrow.webp")}
                         alt="Follow the trail to the Graveyard"
                         id="graveyard-arrow"
                         title="Follow the trail to the Graveyard"
-                        ref={doorRefs.community}
                         onMouseEnter={(event) => {
                             event.stopPropagation();
                             graveyardHoverSound.play();
@@ -181,7 +187,7 @@ export default function Hub(props: any): React.JSX.Element {
                             load(rooms.community);
                         }}
                     />
-                </div>
+                </div> */}
             </div>
 
             {/* Bedroom door */}
@@ -259,6 +265,14 @@ export default function Hub(props: any): React.JSX.Element {
                     load(rooms.dungeon);
                 }} />
             </div>
+
+
+            {profileVisible && 
+             (profileVisible < 3 ? 
+                <SignIn profileVisible={profileVisible} setProfileVisible={setProfileVisible} /> 
+             : 
+                <Profile setProfileVisible={setProfileVisible} />)
+            }
 
         </main>
     );

@@ -4,7 +4,7 @@ import { SPRITE_SIZE, type Corpse, type Goobert } from "./Goobert"
 import { arrived, randomTarget, step, type Bounds, type Point } from "./GoobertAI";
 import { MutantType } from "./Mutant";
 import { catchGoobert, chooseGoobert, findGoobert, getMutantSpeed } from "./MutantAI";
-import { sendKill, stringifyAccessories, stringifyAppearance, updateGoobert, updateGoobertProperty, type DisplayGoobertData } from "./saveLoadGoobert";
+import { sendKill, updateGoobert, updateGoobertProperty } from "./saveLoadGoobert";
 import { calculateStatDrain, saveLastActive } from "./OfflineProgress";
 
 export type GameState = {
@@ -74,7 +74,7 @@ const drainGooberts = (pid: string | undefined) => {
             return goobert;
         }
 
-        // Convertinfg the existing drain interval from frames to milliseconds.
+        // Converting the existing drain interval from frames to milliseconds.
         const elapsedMs = (DRAIN_TIME / FPS) * 1000;
 
         // Calculate stat loss using our seven day depletion rate.

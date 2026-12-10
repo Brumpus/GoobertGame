@@ -278,6 +278,9 @@ export function GoobertProvider({ children }: any) {
             });
 
             return previous.map(goobert => {
+                const saveSlot = localStorage.getItem("currentSlot");
+                if(saveSlot)
+                    updateGoobertProperty(pid, parseInt(saveSlot), goobert.id, "room", rooms.hub);
                 const position = positions.get(goobert.id);
                 return position
                     ? { ...goobert, room: rooms.hub, ...position }
@@ -366,6 +369,12 @@ export function GoobertProvider({ children }: any) {
             // Randomize Position
             newGoobert.x = Math.floor(Math.random() * window.innerWidth);
             newGoobert.y = Math.floor(Math.random() * window.innerHeight);
+
+            if(newGoobert.sleeping > 0) {
+                newGoobert.y = 360;
+
+                // newGoobert.x = 
+            }
 
             newGoobert.isMutant = 
                 newGoobert.fullness <= 0 || newGoobert.awakeness <= 0 || newGoobert.cleanliness <= 0 || newGoobert.entertainment <= 0;

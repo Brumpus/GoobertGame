@@ -1,5 +1,5 @@
 import { CorpseData, UserData } from "./initialize";
-import {  db, get, getGraveyard, getUser as findUser, initializeUser, post, postDeath, postAccount, put, remove, validProperties, removeGraveyard, postUser, putAccount } from "./manipulate";
+import {  db, get, getGraveyard, getUser as findUser, initializeUser, post, postDeath, postAccount, put, remove, validProperties, removeGraveyard, postUser, putAccount, getAccount, putProfile } from "./manipulate";
 
 export type RequestBody = {
 	pid: string;
@@ -17,6 +17,9 @@ export const getSaveState = async (req: RequestBody) => {
 }
 export const getUser = async (pid: string) => {
 	return findUser(pid);
+}
+export const getUserByUsername = async (username: string, password: string) => {
+	return getAccount(username, password);
 }
 
 
@@ -85,13 +88,24 @@ export const updateGoobert = async (req: RequestBody) => {
 	return getSaveState(req);
 }
 export const updateUser = async (req: any) => {
+	console.log("Updating user");
+	let result;
 	if(req.initialized) {
 		initializeUser(req.pid, req.initialized);
+		result = true;
 	} else if(req.username && req.password) {
-		putAccount(req.pid, req.username, req.password);
+		result = putAccount(req.pid, req.username, req.password);
+	}
+	if(req.profile) {
+		putProfile(req.pid, req.profile);
+		result = true;
 	}
 
-	return getUser(req.pid);
+	if(result) {
+		return getUser(req.pid);
+	} else {
+		return false;
+	}
 }
 
 export const deleteGoobert = async (req: RequestBody) => {

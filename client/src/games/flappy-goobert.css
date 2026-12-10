@@ -23,9 +23,23 @@ body {
     z-index: 2;
 }
 .pipe {
-    background-size: 400px 480px;
+    /* background-size: 400px 480px; */
     background-color: green;
+    isolation: isolate; 
 }
+/* 
+.pipe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../images/games/eye.webp");
+    background-size: 100% 100%;
+    background-position: center;
+    transform: rotate(90deg);
+
+}
+*/
 .water {
     background-color: rgba(0,0,255,0.5);
     z-index: 5;
