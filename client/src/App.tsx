@@ -16,6 +16,7 @@ import { assetPath } from "./assetPath";
 import useServer, { ServerProvider } from "./ServerContext";
 import Bedroom from "./components/bedroom";
 import Shop from "./components/shop";
+import DressingRoom from "./components/dressing-room";
 
 export type Room = {
 	room: React.JSX.Element
@@ -104,7 +105,7 @@ const TopElement = (props: TopElementProps): React.JSX.Element => {
 									? pipegameMusic
 										:location.pathname === rooms.bedroom
 										? goobertLullaby
-											:location.pathname === rooms.shop
+											:location.pathname === rooms.shop || location.pathname === rooms.dressingRoom
 											?shopMusic
 												:location.pathname === rooms.gameRoom
 												?arcadeMusic
