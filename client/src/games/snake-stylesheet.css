@@ -154,3 +154,62 @@ body {
         width: 90%
     }
 }
+
+/*=====MOBILE AND TABLET COMPATIBILITY=====*/
+
+.snake-screen {
+    position: relative;
+    overflow: hidden;
+}
+
+.snake-screen .snake-controls {
+    display: none;
+}
+
+/* Touchscreen devices and smaller displays */
+@media (pointer: coarse), (max-width: 1024px) {
+
+    .snake-screen {
+        flex-direction: column;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 80px 12px 120px;
+    }
+
+    .snake-screen .snake-board {
+        flex-shrink: 0;
+    }
+
+    .snake-screen .snake-controls {
+        display: block;
+        bottom: 10px;
+        width: 210px;
+        height: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .snake-screen .key {
+        width: 60px;
+        height: 45px;
+        opacity: 0.85;
+        font-size: 1.5rem;
+    }
+
+    .snake-screen .fullness-label {
+        top: 12px;
+        right: 12px;
+        left: auto;
+        transform: none;
+        width: 110px;
+        font-size: 0.85rem;
+    }
+
+    .snake-screen #goober-percentage {
+        width: 100%;
+    }
+
+    .snake-screen .game-return-btn {
+        font-size: 0.85rem;
+    }
+}
